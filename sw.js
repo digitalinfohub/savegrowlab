@@ -1,10 +1,10 @@
 /* SaveGrow Lab service worker — offline shell + fresh-first pages */
-const CACHE = 'sgl-v2';
+const CACHE = 'sgl-v8';
 const CORE = [
-  '/', '/tools/', '/guides/', '/savemoney/', '/budget/',
-  '/assets/site.css', '/assets/site.js', '/assets/SGLOGO.png',
-  '/assets/icons/icon-192.png', '/assets/icons/icon-512.png', '/assets/qr-home.png',
-  '/about.html', '/editorial-standards.html', '/updates.html'
+  '/', '/tools/', '/guides/', '/editorial-standards.html', '/updates.html', '/blog/', '/autopilot/', '/invest/', '/challenges/', '/savemoney/', '/budget/',
+  '/tools/energy-cost/', '/tools/mortgage-overpayment/',
+  '/assets/site.css', '/assets/site.js', '/assets/ads.js', '/assets/SGLOGO.png',
+  '/assets/icons/icon-192.png', '/assets/icons/icon-512.png', '/assets/qr-home.png'
 ];
 
 self.addEventListener('install', (event) => {

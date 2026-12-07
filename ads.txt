@@ -1,7 +1,1 @@
-# SaveGrow Lab — ads.txt
-# Google AdSense authorised seller.
 google.com, pub-5443646750699471, DIRECT, f08c47fec0942fa0
-#
-# Advertising may also be served by Adsterra, a direct network that does not
-# require an ads.txt record. Add any future partner's authorised seller line
-# before enabling it; never publish a placeholder ID.
