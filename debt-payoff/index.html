@@ -12,7 +12,8 @@
   <meta name="format-detection" content="telephone=no">
   <title>Debt Payoff Calculator UK — Months to Clear &amp; Interest Saved | SaveGrow Lab</title>
   <meta name="description" content="Work out how long a credit card or loan will take to clear, how much interest you will pay, and how much an extra monthly payment saves you.">
-  <meta name="author" content="SaveGrow Lab Editorial Team (Digital Infohub)">
+  <meta name="author" content="Ryan, SaveGrow Lab">
+  <meta name="google-adsense-account" content="ca-pub-5443646750699471">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://savegrowlab.co.uk/debt-payoff/">
   <meta property="og:type" content="website">
@@ -39,6 +40,12 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
+  "author": {
+    "@type": "Person",
+    "name": "Ryan",
+    "url": "https://savegrowlab.co.uk/about.html"
+  },
+  "dateModified": "2026-12-07",
   "name": "Debt Payoff Planner",
   "url": "https://savegrowlab.co.uk/debt-payoff/",
   "applicationCategory": "FinanceApplication",
@@ -186,6 +193,8 @@
       <a class="nav-item" href="/#install">📲 Install the app</a>
       <div class="nav-sep"></div>
       <a class="nav-item" href="/about.html">About us</a>
+      <a class="nav-item" href="/editorial-standards.html">Editorial standards</a>
+      <a class="nav-item" href="/updates.html">Site updates</a>
       <a class="nav-item" href="/contact.html">Contact</a>
       <a class="nav-item" href="/privacy-policy.html">Privacy policy</a>
       <a class="nav-item" href="/terms-and-conditions.html">Terms &amp; conditions</a>
@@ -232,6 +241,7 @@
       </form>
         <article class="article-page" id="guide" style="padding-top:14px">
           <div class="kicker">The guide behind the tool</div>
+          <div class="byline"><span>By <a href="/about.html">Ryan</a>, founder and editor</span><span>Last updated 7 December 2026</span><span><a href="/editorial-standards.html">How we check this page</a></span></div>
 
       <h2 id="why">Why minimum payments feel endless</h2>
       <p>Card minimum payments are usually a small percentage of the balance, which means they fall as you pay it down. The balance shrinks, so the payment shrinks, so the balance shrinks more slowly. On a £3,000 balance at 22.9% APR, paying only the minimum can take well over a decade and cost more in interest than the original spend.</p>
@@ -252,10 +262,37 @@
       <h2 id="freeing-cash">Finding the extra payment</h2>
       <p>Most people find the overpayment in three places: subscriptions they stopped using (run the <a href="/subscriptions/">audit</a>), a phone contract that is out of term, and the weekly lifestyle number. £50 a month found in those three places can cut a card payoff by years.</p>
       <p>Keep a small emergency buffer while you pay debt. Without one, the next car repair goes back on the card and you undo the progress. The <a href="/emergency-fund/">emergency fund calculator</a> sizes that buffer, and the <a href="/guides/debt-snowball-vs-avalanche.html">full comparison guide</a> goes deeper.</p>
-          <h2 id="faq">Frequently asked questions</h2>
+                <h2 id="method">How the payoff date is calculated</h2>
+      <p>The calculator converts the annual rate to a monthly rate, then solves for the number of months needed to reduce the balance to zero with a fixed payment. It assumes the rate stays constant and you do not borrow again. The formula is n = −ln(1 − rB/P) ÷ ln(1 + r), where B is the balance, P the monthly payment and r the monthly interest rate.</p>
+      <p>APR and the monthly rate are not identical: APR includes some fees and assumes annual compounding. The calculator uses a simplified monthly rate, so treat the date as an estimate, not a statement from your lender.</p>
+
+      <h2 id="example">A worked example</h2>
+      <p>£3,000 at 22% APR with £150 a month clears in about 25 months and costs roughly £770 in interest. At £200 a month it clears in about 18 months and costs roughly £540. The extra £50 saves about seven months and £230 — a useful way to see what a small increase actually buys.</p>
+      <table class="article-table">
+        <thead><tr><th>Balance</th><th>Rate</th><th>Monthly</th><th>Approx. months</th><th>Approx. interest</th></tr></thead>
+        <tbody>
+          <tr><td>£3,000</td><td>22%</td><td>£150</td><td>25</td><td>£770</td></tr>
+          <tr><td>£3,000</td><td>22%</td><td>£200</td><td>18</td><td>£540</td></tr>
+          <tr><td>£1,500</td><td>18%</td><td>£100</td><td>17</td><td>£210</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="traps">0% and balance-transfer traps</h2>
+      <p>A 0% period can help, but the transfer fee is real and the rate after the offer may be higher than your current one. Check the fee, the length of the offer and the post-offer rate. Do not spend on the old card, and do not assume the minimum payment will clear the balance before the offer ends. If you are missing payments or being contacted by a collection agency, use free advice rather than a calculator: <a href="https://www.stepchange.org/" target="_blank" rel="noopener noreferrer">StepChange</a> or <a href="https://nationaldebtline.org/" target="_blank" rel="noopener noreferrer">National Debtline</a>.</p>
+      <h2 id="faq">Frequently asked questions</h2>
 <div class="faq"><details class="faq-item"><summary>Does this include credit card fees?</summary><p>No. It models interest only. Annual fees and late charges make the real cost higher.</p></details><details class="faq-item"><summary>Why does the calculator say I will never clear it?</summary><p>If the monthly payment is less than the monthly interest, the balance cannot fall. Increase the payment above that threshold first.</p></details><details class="faq-item"><summary>Should I clear debt before saving?</summary><p>Keep a small starter buffer, then prioritise any debt above roughly 10% APR. Guaranteed interest saved usually beats uncertain investment returns.</p></details><details class="faq-item"><summary>Can I use this for a mortgage?</summary><p>Technically yes, but mortgages are long and have early-repayment charges. Use it for cards, overdrafts, store finance and personal loans.</p></details></div>
 <h2>Related tools and guides</h2>
   <div class="link-grid"><a href="/guides/debt-snowball-vs-avalanche.html">Guide: debt snowball vs avalanche</a><a href="/emergency-fund/">Emergency fund calculator</a><a href="/budget/">Budget planner</a><a href="/subscriptions/">Subscription audit</a></div>
+        <section class="sources" aria-labelledby="sources">
+          <h2 id="sources">Sources and further reading</h2>
+          <p>The rules and figures on this page are published by these official sources. Rates and thresholds change, so confirm the current figure before you act.</p>
+          <ol>
+            <li><a href="https://www.stepchange.org/" target="_blank" rel="noopener noreferrer">StepChange — free debt advice</a> — Free, confidential debt advice and practical solutions.</li>
+            <li><a href="https://nationaldebtline.org/" target="_blank" rel="noopener noreferrer">National Debtline</a> — Free independent debt advice for England, Wales and Scotland.</li>
+            <li><a href="https://www.fca.org.uk/consumers" target="_blank" rel="noopener noreferrer">Financial Conduct Authority — consumers</a> — Regulatory guidance on savings, credit and investments.</li>
+          </ol>
+          <p class="review-note">Written and edited by <a href="/about.html">Ryan</a> · <a href="/editorial-standards.html">How we research and check pages</a> · <a href="/contact.html">Report an error</a></p>
+        </section>
 <div class="share-row">
     <span class="label">Send this tool to someone</span>
     <button class="share-btn" type="button" data-share="native">↗ Share</button>
@@ -278,12 +315,12 @@
         </div>
         <div class="footer-col"><h4>Popular tools</h4><a href="/savemoney/">Savings goal</a><a href="/budget/">Budget planner</a><a href="/emergency-fund/">Emergency fund</a><a href="/compound-interest/">Compound interest</a><a href="/trip-budget/">Holiday budget</a></div>
         <div class="footer-col"><h4>Learn</h4><a href="/guides/">All guides</a><a href="/money-health-check/">Money health check</a><a href="/glossary.html">Glossary</a><a href="/assistant.html">Ask Penny</a><a href="/#install">Install as app</a></div>
-        <div class="footer-col"><h4>Site</h4><a href="/about.html">About us</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy policy</a><a href="/terms-and-conditions.html">Terms & conditions</a></div>
+        <div class="footer-col"><h4>Site</h4><a href="/about.html">About us</a><a href="/editorial-standards.html">Editorial standards</a><a href="/updates.html">Site updates</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy policy</a><a href="/terms-and-conditions.html">Terms & conditions</a></div>
       </div>
       <div class="footer-bottom">
         <div>
           &copy; <span data-year>2026</span> SaveGrow Lab (Digital Infohub). All rights reserved.<br>
-          Advertising is served by Adsterra. We are reviewing other ad partners and will update our policy before using them.
+          SaveGrow Lab is supported by advertising. Ads may be served by Google AdSense and Adsterra; our <a href="/privacy-policy.html">privacy policy</a> explains cookies and how to control them.
         </div>
         <div class="fineprint">
           <strong>Disclaimer:</strong> SaveGrow Lab provides general educational information and planning tools, not personalised financial advice. Investments can fall as well as rise. Calculator results are estimates based on rounded assumptions and the figures you enter. Check current tax rules with HMRC and the FCA before making significant decisions. See our <a href="/terms-and-conditions.html">terms</a>.

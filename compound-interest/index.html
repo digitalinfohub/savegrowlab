@@ -12,7 +12,8 @@
   <meta name="format-detection" content="telephone=no">
   <title>Compound Interest Calculator UK — Monthly Contributions &amp; Growth | SaveGrow Lab</title>
   <meta name="description" content="See what your savings become over time. Compare compound growth with simple interest, add monthly contributions, and view the growth curve year by year.">
-  <meta name="author" content="SaveGrow Lab Editorial Team (Digital Infohub)">
+  <meta name="author" content="Ryan, SaveGrow Lab">
+  <meta name="google-adsense-account" content="ca-pub-5443646750699471">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://savegrowlab.co.uk/compound-interest/">
   <meta property="og:type" content="website">
@@ -39,6 +40,12 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
+  "author": {
+    "@type": "Person",
+    "name": "Ryan",
+    "url": "https://savegrowlab.co.uk/about.html"
+  },
+  "dateModified": "2026-12-07",
   "name": "Compound Interest Calculator",
   "url": "https://savegrowlab.co.uk/compound-interest/",
   "applicationCategory": "FinanceApplication",
@@ -186,6 +193,8 @@
       <a class="nav-item" href="/#install">📲 Install the app</a>
       <div class="nav-sep"></div>
       <a class="nav-item" href="/about.html">About us</a>
+      <a class="nav-item" href="/editorial-standards.html">Editorial standards</a>
+      <a class="nav-item" href="/updates.html">Site updates</a>
       <a class="nav-item" href="/contact.html">Contact</a>
       <a class="nav-item" href="/privacy-policy.html">Privacy policy</a>
       <a class="nav-item" href="/terms-and-conditions.html">Terms &amp; conditions</a>
@@ -236,6 +245,7 @@
       </form>
         <article class="article-page" id="guide" style="padding-top:14px">
           <div class="kicker">The guide behind the tool</div>
+          <div class="byline"><span>By <a href="/about.html">Ryan</a>, founder and editor</span><span>Last updated 7 December 2026</span><span><a href="/editorial-standards.html">How we check this page</a></span></div>
 
       <h2 id="simple-vs-compound">Compound vs simple, in one sentence</h2>
       <p>Simple interest pays you on your original money. Compound interest pays you on your original money <em>and</em> on the interest already added. The difference looks trivial in year one and enormous by year twenty, because each year’s growth becomes part of the base for the next.</p>
@@ -258,10 +268,38 @@
 
       <h2 id="fees">Fees compound too</h2>
       <p>A 1% annual platform fee does not sound like much, but it is charged on the whole balance every year and it compounds against you. On a £50,000 pot it is £500 in the first year and more thereafter. Check the ongoing charge figure on any fund before investing. Our <a href="/guides/compound-interest-explained.html">compound interest guide</a> works through the maths with UK rates, AER and fees.</p>
-          <h2 id="faq">Frequently asked questions</h2>
+                <h2 id="formula">The formula, stated plainly</h2>
+      <p>For a lump sum plus regular contributions at the end of each month, the future value is:</p>
+      <p><strong>FV = P × (1 + r)<sup>n</sup> + C × [((1 + r)<sup>n</sup> − 1) ÷ r]</strong></p>
+      <p>P is the starting amount, C is the monthly contribution, r is the monthly rate (AER converted to a monthly rate) and n is the number of months. The first term grows the lump sum; the second grows the contributions. If r is zero, the second term becomes C × n.</p>
+
+      <h2 id="example">A worked example</h2>
+      <p>£200 a month at 5% AER for 10 years, compounded monthly: contributions total £24,000, and the projected balance is about £31,100, of which roughly £7,100 is growth. At 3% AER the same contributions project to about £27,900. Over 20 years at 5%, the balance is about £82,200 on £48,000 of contributions — the later years do most of the work.</p>
+      <table class="article-table">
+        <thead><tr><th>Monthly</th><th>Rate</th><th>Years</th><th>Contributions</th><th>Projected balance</th></tr></thead>
+        <tbody>
+          <tr><td>£200</td><td>5%</td><td>10</td><td>£24,000</td><td>~£31,100</td></tr>
+          <tr><td>£200</td><td>3%</td><td>10</td><td>£24,000</td><td>~£27,900</td></tr>
+          <tr><td>£200</td><td>5%</td><td>20</td><td>£48,000</td><td>~£82,200</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="ignores">What the projection ignores</h2>
+      <p>It ignores tax, platform and fund fees, inflation and changes in the rate. A 1% annual fee on the 20-year example reduces the balance by thousands. Inflation means the real purchasing power is lower than the nominal figure. Investments can fall as well as rise; a savings rate is not a guaranteed investment return. Use the projection to understand the shape of compounding, not to promise an outcome.</p>
+      <h2 id="faq">Frequently asked questions</h2>
 <div class="faq"><details class="faq-item"><summary>What rate should I use?</summary><p>For cash savings, use the rate you can actually get today, not a promotional one. For investments, many planners use 4–6% after fees — and acknowledge that returns arrive unevenly.</p></details><details class="faq-item"><summary>Does this include tax?</summary><p>No. UK savings interest may be taxable above your Personal Savings Allowance, and investments have their own rules. An ISA shelters returns, which is why the <a href="/guides/isa-vs-savings-account-uk.html">ISA comparison</a> matters.</p></details><details class="faq-item"><summary>Why is my total lower than expected?</summary><p>Check the rate, the number of years, and whether you entered a monthly contribution. The calculator compounds monthly and adds contributions at the end of each month.</p></details><details class="faq-item"><summary>Can compounding work against me?</summary><p>Yes — credit card interest compounds. Use the <a href="/debt-payoff/">debt planner</a> to see how much a high APR costs over time.</p></details></div>
 <h2>Related tools and guides</h2>
   <div class="link-grid"><a href="/guides/compound-interest-explained.html">Guide: compound interest explained</a><a href="/guides/investing-for-beginners-uk.html">Guide: investing for beginners</a><a href="/guides/isa-vs-savings-account-uk.html">ISA vs savings account</a><a href="/savemoney/">Savings goal calculator</a></div>
+        <section class="sources" aria-labelledby="sources">
+          <h2 id="sources">Sources and further reading</h2>
+          <p>The rules and figures on this page are published by these official sources. Rates and thresholds change, so confirm the current figure before you act.</p>
+          <ol>
+            <li><a href="https://www.fca.org.uk/consumers" target="_blank" rel="noopener noreferrer">Financial Conduct Authority — consumers</a> — Regulatory guidance on savings, credit and investments.</li>
+            <li><a href="https://www.bankofengland.co.uk/monetary-policy/inflation" target="_blank" rel="noopener noreferrer">Bank of England — inflation</a> — What inflation is and how it changes the value of money.</li>
+            <li><a href="https://www.gov.uk/apply-tax-free-interest-on-savings" target="_blank" rel="noopener noreferrer">GOV.UK — tax on savings interest</a> — Personal Savings Allowance and how savings interest is taxed.</li>
+          </ol>
+          <p class="review-note">Written and edited by <a href="/about.html">Ryan</a> · <a href="/editorial-standards.html">How we research and check pages</a> · <a href="/contact.html">Report an error</a></p>
+        </section>
 <div class="share-row">
     <span class="label">Send this tool to someone</span>
     <button class="share-btn" type="button" data-share="native">↗ Share</button>
@@ -284,12 +322,12 @@
         </div>
         <div class="footer-col"><h4>Popular tools</h4><a href="/savemoney/">Savings goal</a><a href="/budget/">Budget planner</a><a href="/emergency-fund/">Emergency fund</a><a href="/compound-interest/">Compound interest</a><a href="/trip-budget/">Holiday budget</a></div>
         <div class="footer-col"><h4>Learn</h4><a href="/guides/">All guides</a><a href="/money-health-check/">Money health check</a><a href="/glossary.html">Glossary</a><a href="/assistant.html">Ask Penny</a><a href="/#install">Install as app</a></div>
-        <div class="footer-col"><h4>Site</h4><a href="/about.html">About us</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy policy</a><a href="/terms-and-conditions.html">Terms & conditions</a></div>
+        <div class="footer-col"><h4>Site</h4><a href="/about.html">About us</a><a href="/editorial-standards.html">Editorial standards</a><a href="/updates.html">Site updates</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy policy</a><a href="/terms-and-conditions.html">Terms & conditions</a></div>
       </div>
       <div class="footer-bottom">
         <div>
           &copy; <span data-year>2026</span> SaveGrow Lab (Digital Infohub). All rights reserved.<br>
-          Advertising is served by Adsterra. We are reviewing other ad partners and will update our policy before using them.
+          SaveGrow Lab is supported by advertising. Ads may be served by Google AdSense and Adsterra; our <a href="/privacy-policy.html">privacy policy</a> explains cookies and how to control them.
         </div>
         <div class="fineprint">
           <strong>Disclaimer:</strong> SaveGrow Lab provides general educational information and planning tools, not personalised financial advice. Investments can fall as well as rise. Calculator results are estimates based on rounded assumptions and the figures you enter. Check current tax rules with HMRC and the FCA before making significant decisions. See our <a href="/terms-and-conditions.html">terms</a>.
