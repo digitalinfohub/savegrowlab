@@ -1,5 +1,5 @@
 /* SaveGrow Lab service worker — offline shell + fresh-first pages */
-const CACHE = 'sgl-v7';
+const CACHE = 'sgl-v8';
 const CORE = [
   '/', '/tools/', '/guides/', '/blog/', '/autopilot/', '/invest/', '/challenges/', '/savemoney/', '/budget/',
   '/tools/energy-cost/', '/tools/mortgage-overpayment/',
