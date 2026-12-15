@@ -337,7 +337,7 @@
     {
       id: 'takehome', kw: ['take-home', 'take home', 'take home pay', 'net pay', 'after tax', 'tax code', 'income tax', 'national insurance', 'student loan', 'student loans', 'payslip', 'gross pay', 'salary calculator', 'how much tax'],
       reply: 'Income Tax, National Insurance and any student loan come out before your pay lands. On a £35,000 salary in England, Wales or Northern Ireland you would take home about £2,393 a month in 2026/27. Put your own salary, region, pension and student loan plan into the calculator for a full breakdown.',
-      links: [{ label: 'Open the take-home pay calculator', href: TOOL_PAGES.takehome }, { label: 'Guide: your payslip, decoded', href: '/guides/understand-your-payslip-uk.html' }, { label: 'Guide: the employer pension match', href: '/guides/workplace-pension-employer-match.html' }],
+      links: [{ label: 'Open the take-home pay calculator', href: TOOL_PAGES.takehome }, { label: 'Guide: your payslip, decoded', href: '/guides/understand-your-payslip-uk.html' }, { label: 'Guide: student loan repayment', href: '/guides/student-loan-repayment-uk.html' }, { label: 'Guide: the employer pension match', href: '/guides/workplace-pension-employer-match.html' }],
       chips: []
     },
     {
