@@ -2,6 +2,15 @@
 
 A compact record of each improvement cycle so future work does not repeat topics or undo earlier fixes. Newest first.
 
+## Tax figures centralised — 15 December 2026
+
+- Merged cycle 2 into `main` (`d22af3a`) and pushed it live.
+- Added `assets/tax-figures.js` as the tax module and single source for 2026/27 Income Tax (rUK and Scottish bands), employee National Insurance, student loan thresholds and rates, tax allowances, domestic energy VAT, April 2027 savings and property rates, and Self Assessment / Making Tax Digital dates. It also owns take-home calculation, formatting and DOM hydration; `site.js` calls `SGLTax`. It loads before `site.js` on all 74 script pages and is in `sw.js` CORE (`sgl-v21`).
+- `assets/site.js` now builds the take-home calculator, energy VAT and Penny’s take-home, tax-year-end, trading-allowance and energy replies from the module. `SG.calcTakeHomePay` is exposed for checks. Static HTML holds matching fallbacks for no-JS and crawlers; unknown data paths warn in the console instead of failing silently. The taper zero point is derived, future savings/property rates share one object, and the three Plan 1/4/5 interest rows are separate.
+- Labelled statutory figures on the take-home tool, student loan guide, tax-year-end checklist post, payslip, pension, ISA, LISA, investment fees, side-income and pay-rise pages (plus domestic energy VAT).
+- Added `scripts/check-tax-figures.js`: verifies 345 labels, 3 generated tables, the plan select, key worked examples, FAQ JSON-LD and internal data relationships. Run with `node scripts/check-tax-figures.js` after changing a tax figure.
+- Verified: Node syntax and the tax checker; Playwright hydration across all 13 labelled pages (0 mismatches, 0 empty labels); take-home outputs for default, Scotland, 5% pension, Plan 1, Plan 2 and taper; query prefill; copy result; Penny replies; energy VAT; service worker `sgl-v21` cache includes `tax-figures.js`.
+
 ## Cycle 2 — 15 December 2026
 
 **Phase 1 · Breadcrumbs, streak, Penny and validation fixes**

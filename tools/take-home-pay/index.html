@@ -219,7 +219,7 @@
         <span class="eyebrow"><i></i>Take-home pay calculator</span>
         <h1>What does your salary really pay?</h1>
         <p class="hero-copy">Enter your gross salary to see the monthly amount that reaches your account after Income Tax, National Insurance, pension and student loan.</p>
-        <div class="tool-points"><span class="chip">✓ 2026/27 rates</span><span class="chip">✓ England, Wales, NI and Scotland</span><span class="chip">✓ Pension and student loan</span></div>
+        <div class="tool-points"><span class="chip">✓ <span data-tax-figure="year">2026/27</span> rates</span><span class="chip">✓ England, Wales, NI and Scotland</span><span class="chip">✓ Pension and student loan</span></div>
       </section>
       <div class="tool-page">
 
@@ -246,7 +246,7 @@
               </div>
               <div class="field">
                 <label for="thPlan">Student loan plan</label>
-                <select id="thPlan" name="plan">
+                <select id="thPlan" name="plan" data-tax-plan-options>
                   <option value="none" selected>No student loan</option>
                   <option value="plan1">Plan 1 — before September 2012, or Northern Ireland</option>
                   <option value="plan2">Plan 2 — England 2012–2023, or Wales from 2012</option>
@@ -258,7 +258,7 @@
               </div>
             </div>
             <div class="calc-actions">
-              <span class="subtle">Assumes a standard 1257L tax code. The defaults are an example, not a quote.</span>
+              <span class="subtle">Assumes a standard <span data-tax-figure="standardTaxCode">1257L</span> tax code. The defaults are an example, not a quote.</span>
               <button class="btn primary" type="submit">Work out my take-home pay</button>
             </div>
           </div>
@@ -274,18 +274,18 @@
           <div class="byline"><span>By <a href="/about.html">Ryan</a>, founder and editor</span><span>Last updated 15 December 2026</span><span><a href="/editorial-standards.html">How we check this page</a></span></div>
 
           <h2 id="deductions">What comes out of your pay</h2>
-          <p>Your salary is the amount your employer agrees to pay you before deductions. What lands in your account is smaller because Income Tax, National Insurance and any pension or student loan come out first. In the 2026/27 tax year, the main rates and thresholds are:</p>
+          <p>Your salary is the amount your employer agrees to pay you before deductions. What lands in your account is smaller because Income Tax, National Insurance and any pension or student loan come out first. In the <span data-tax-figure="year">2026/27</span> tax year, the main rates and thresholds are:</p>
             <table class="article-table">
-              <thead><tr><th>Deduction</th><th>2026/27 rate</th><th>How it works</th></tr></thead>
+              <thead><tr><th>Deduction</th><th><span data-tax-figure="year">2026/27</span> rate</th><th>How it works</th></tr></thead>
               <tbody>
-                <tr><td>Income Tax (England, Wales &amp; Northern Ireland)</td><td>20% / 40% / 45%</td><td>20% on taxable pay up to £37,700, 40% up to £125,140 and 45% above. The standard Personal Allowance is £12,570.</td></tr>
-                <tr><td>Scottish Income Tax</td><td>19% to 48%</td><td>Six bands on taxable pay: starter 19%, basic 20%, intermediate 21%, higher 42%, advanced 45% and top 48%.</td></tr>
-                <tr><td>National Insurance</td><td>8% / 2%</td><td>8% on earnings from £12,570 to £50,270, then 2% above £50,270. These rates apply across the UK.</td></tr>
+                <tr><td>Income Tax (England, Wales &amp; Northern Ireland)</td><td><span data-tax-figure="incomeTax.rUK.bands.0.rate" data-tax-format="pct">20%</span> / <span data-tax-figure="incomeTax.rUK.bands.1.rate" data-tax-format="pct">40%</span> / <span data-tax-figure="incomeTax.rUK.bands.2.rate" data-tax-format="pct">45%</span></td><td><span data-tax-figure="incomeTax.rUK.bands.0.rate" data-tax-format="pct">20%</span> on taxable pay up to <span data-tax-figure="incomeTax.rUK.bands.0.upTo" data-tax-format="gbp0">£37,700</span>, <span data-tax-figure="incomeTax.rUK.bands.1.rate" data-tax-format="pct">40%</span> up to <span data-tax-figure="incomeTax.rUK.bands.1.upTo" data-tax-format="gbp0">£125,140</span> and <span data-tax-figure="incomeTax.rUK.bands.2.rate" data-tax-format="pct">45%</span> above. The standard Personal Allowance is <span data-tax-figure="incomeTax.personalAllowance" data-tax-format="gbp0">£12,570</span>.</td></tr>
+                <tr><td>Scottish Income Tax</td><td><span data-tax-figure="incomeTax.scotland.bands.0.rate" data-tax-format="pct">19%</span> to <span data-tax-figure="incomeTax.scotland.bands.5.rate" data-tax-format="pct">48%</span></td><td>Six bands on taxable pay: <span data-tax-figure="incomeTax.scotland.bands" data-tax-format="band-rates">starter 19%, basic 20%, intermediate 21%, higher 42%, advanced 45% and top 48%</span>.</td></tr>
+                <tr><td>National Insurance</td><td><span data-tax-figure="nationalInsurance.employee.mainRate" data-tax-format="pct">8%</span> / <span data-tax-figure="nationalInsurance.employee.upperRate" data-tax-format="pct">2%</span></td><td><span data-tax-figure="nationalInsurance.employee.mainRate" data-tax-format="pct">8%</span> on earnings from <span data-tax-figure="nationalInsurance.employee.primaryThreshold" data-tax-format="gbp0">£12,570</span> to <span data-tax-figure="nationalInsurance.employee.upperEarningsLimit" data-tax-format="gbp0">£50,270</span>, then <span data-tax-figure="nationalInsurance.employee.upperRate" data-tax-format="pct">2%</span> above <span data-tax-figure="nationalInsurance.employee.upperEarningsLimit" data-tax-format="gbp0">£50,270</span>. These rates apply across the UK.</td></tr>
                 <tr><td>Pension (salary sacrifice)</td><td>Your chosen %</td><td>Comes out before Income Tax and National Insurance, so it reduces both.</td></tr>
-                <tr><td>Student loan</td><td>9% / 6%</td><td>9% of earnings above your plan threshold, or 6% for a Postgraduate Loan.</td></tr>
+                <tr><td>Student loan</td><td><span data-tax-figure="studentLoans.plans.plan1.rate" data-tax-format="pct">9%</span> / <span data-tax-figure="studentLoans.plans.postgrad.rate" data-tax-format="pct">6%</span></td><td><span data-tax-figure="studentLoans.plans.plan1.rate" data-tax-format="pct">9%</span> of earnings above your plan threshold, or <span data-tax-figure="studentLoans.plans.postgrad.rate" data-tax-format="pct">6%</span> for a Postgraduate Loan.</td></tr>
               </tbody>
             </table>
-          <p>Above £100,000, the Personal Allowance falls by £1 for every £2 you earn above that level, and disappears at £125,140. That creates an effective 60% marginal Income Tax rate on pay between £100,000 and £125,140 in England, Wales and Northern Ireland. National Insurance also applies to that pay.</p>
+          <p>Above <span data-tax-figure="incomeTax.taper.threshold" data-tax-format="gbp0">£100,000</span>, the Personal Allowance falls by £1 for every £2 you earn above that level, and disappears at <span data-tax-figure="incomeTax.taper.zeroAt" data-tax-format="gbp0">£125,140</span>. That creates an effective 60% marginal Income Tax rate on pay between <span data-tax-figure="incomeTax.taper.threshold" data-tax-format="gbp0">£100,000</span> and <span data-tax-figure="incomeTax.taper.zeroAt" data-tax-format="gbp0">£125,140</span> in <span data-tax-figure="incomeTax.rUK.label">England, Wales and Northern Ireland</span>. National Insurance also applies to that pay.</p>
 
           <h2 id="example">Worked example: £35,000 in England</h2>
           <p>Take a £35,000 salary with the standard £12,570 Personal Allowance and no pension or student loan. Taxable pay is £35,000 − £12,570 = £22,430. That sits inside the basic-rate band, so Income Tax is 20% of £22,430 = £4,486. Employee National Insurance is 8% of the same £22,430 = £1,794.40.</p>
@@ -305,11 +305,11 @@
           <p><strong>Example.</strong> On a £35,000 salary, a 5% salary sacrifice pension is £1,750 a year. Taxable pay falls to £33,250 − £12,570 = £20,680. Income Tax becomes £4,136 and National Insurance becomes £1,654.40. Take-home pay is £35,000 − £1,750 − £4,136 − £1,654.40 = £27,459.60 a year, or £2,288.30 a month. The £1,750 pension costs £1,260 of take-home pay because £490 of Income Tax and National Insurance is saved.</p>
           <p>Your employer may add its own contribution on top, which this calculator does not include. Read the <a href="/guides/workplace-pension-employer-match.html">employer pension match guide</a> to check what you are entitled to.</p>
 
-          <h2 id="scotland">Scottish Income Tax in 2026/27</h2>
-          <p>If you live in Scotland, Income Tax uses six bands. The Personal Allowance is still £12,570 and still tapers above £100,000. National Insurance and student loans use the same UK-wide rules as elsewhere. The bands below apply to taxable pay after the Personal Allowance:</p>
+          <h2 id="scotland">Scottish Income Tax in <span data-tax-figure="year">2026/27</span></h2>
+          <p>If you live in Scotland, Income Tax uses six bands. The Personal Allowance is still <span data-tax-figure="incomeTax.personalAllowance" data-tax-format="gbp0">£12,570</span> and still tapers above <span data-tax-figure="incomeTax.taper.threshold" data-tax-format="gbp0">£100,000</span>. National Insurance and student loans use the same UK-wide rules as elsewhere. The bands below apply to taxable pay after the Personal Allowance:</p>
             <table class="article-table">
-              <thead><tr><th>Band</th><th>Taxable income 2026/27</th><th>Rate</th></tr></thead>
-              <tbody>
+              <thead><tr><th>Band</th><th>Taxable income <span data-tax-figure="year">2026/27</span></th><th>Rate</th></tr></thead>
+              <tbody data-tax-bands="scotland">
                 <tr><td>Starter</td><td>£1 to £3,967</td><td>19%</td></tr>
                 <tr><td>Basic</td><td>£3,968 to £16,956</td><td>20%</td></tr>
                 <tr><td>Intermediate</td><td>£16,957 to £31,092</td><td>21%</td></tr>
@@ -320,16 +320,16 @@
             </table>
           <p>On a £35,000 salary in Scotland, Income Tax is £4,501.07 and take-home pay is £28,704.53 a year, or £2,392.04 a month — about £15 a year less than the same salary in England, Wales or Northern Ireland. Choose Scotland in the calculator to apply these bands to your own salary.</p>
 
-          <h2 id="student">Student loans in 2026/27</h2>
+          <h2 id="student">Student loans in <span data-tax-figure="year">2026/27</span></h2>
           <p>Student loan repayments are based on your earnings before tax, not on how much you owe. You repay a percentage of earnings above your plan's threshold:</p>
             <table class="article-table">
-              <thead><tr><th>Plan</th><th>Who it usually applies to</th><th>2026/27 threshold</th><th>Rate</th></tr></thead>
-              <tbody>
-                <tr><td>Plan 1</td><td>Started before 1 September 2012, or any Student Finance Northern Ireland loan</td><td>£26,900</td><td>9%</td></tr>
-                <tr><td>Plan 2</td><td>England: started 1 September 2012 to 31 July 2023. Wales: started from 1 September 2012</td><td>£29,385</td><td>9%</td></tr>
-                <tr><td>Plan 4</td><td>Funded by SAAS in Scotland</td><td>£33,795</td><td>9%</td></tr>
-                <tr><td>Plan 5</td><td>Started from 1 August 2023 in England</td><td>£25,000</td><td>9%</td></tr>
-                <tr><td>Postgraduate</td><td>Master's or doctoral course in England or Wales (from 2016 and 2018)</td><td>£21,000</td><td>6%</td></tr>
+              <thead><tr><th>Plan</th><th>Who it usually applies to</th><th><span data-tax-figure="year">2026/27</span> threshold</th><th>Rate</th></tr></thead>
+              <tbody data-tax-plans="takehome">
+                <tr><td>Plan 1</td><td>Applied to Student Finance England before 1 September 2012, or Student Finance Northern Ireland (undergraduate or postgraduate)</td><td>£26,900</td><td>9%</td></tr>
+                <tr><td>Plan 2</td><td>Student Finance England course started 1 September 2012 to 31 July 2023, or Student Finance Wales course started on or after 1 September 2012</td><td>£29,385</td><td>9%</td></tr>
+                <tr><td>Plan 4</td><td>Student Awards Agency Scotland (SAAS), undergraduate or postgraduate</td><td>£33,795</td><td>9%</td></tr>
+                <tr><td>Plan 5</td><td>Student Finance England undergraduate, PGCE, Advanced Learner Loan or Lifelong Learning Entitlement course started on or after 1 August 2023</td><td>£25,000</td><td>9%</td></tr>
+                <tr><td>Postgraduate loan</td><td>Postgraduate master’s or doctoral course through Student Finance England or Student Finance Wales</td><td>£21,000</td><td>6%</td></tr>
               </tbody>
             </table>
           <p><strong>Example.</strong> On £35,000 with a Plan 2 loan, 9% of £35,000 − £29,385 = £5,615 is £505.35 a year. Payroll rounds the monthly deduction down to the whole pound: 9% of (£2,916.67 − £2,448) = £42.18, so £42 is taken each month, or £504 a year. The calculator uses the annual threshold estimate, giving take-home pay of £28,214.25 a year or £2,351.19 a month; with £42 a month deducted, take-home would be about £2,351.30 a month.</p>
@@ -344,18 +344,18 @@
 
           <h2 id="limits">What the calculator leaves out</h2>
           <ul>
-            <li><strong>Your tax code.</strong> The calculator assumes the standard 1257L code. A company car, medical insurance, underpaid tax from an earlier year or a second job can change your code and your tax.</li>
+            <li><strong>Your tax code.</strong> The calculator assumes the standard <span data-tax-figure="standardTaxCode">1257L</span> code. A company car, medical insurance, underpaid tax from an earlier year or a second job can change your code and your tax.</li>
             <li><strong>Other income.</strong> Savings interest, dividends, rental profit and self-employed income are not included. They have separate rules and are not taxed through PAYE in the same way.</li>
             <li><strong>Other pension arrangements.</strong> Any pension you enter is treated as salary sacrifice. Net pay arrangements give Income Tax relief but do not reduce National Insurance. Relief-at-source schemes work differently again. Employer contributions are not included.</li>
             <li><strong>Salary sacrifice limits.</strong> Salary sacrifice cannot reduce your pay below the National Minimum Wage. The calculator does not check this.</li>
             <li><strong>Pay-period rounding.</strong> Payroll works out tax and National Insurance each pay period. Student loan deductions are rounded down to whole pounds each pay period, so your payslip can differ by a few pounds and overpayments can be refunded.</li>
-            <li><strong>Multiple loans.</strong> If you have two undergraduate plans (for example Plan 1 and Plan 2), choose the one with the lowest threshold: repayments are 9% of earnings above that threshold, which is £26,900 for Plan 1 plus Plan 2. A Postgraduate Loan alongside another plan is not modelled: it is repaid at 6% above £21,000 plus 9% above the other plan’s threshold. Read the <a href="/guides/student-loan-repayment-uk.html">student loan repayment guide</a> for the combined rules.</li>
+            <li><strong>Multiple loans.</strong> If you have two undergraduate plans (for example Plan 1 and Plan 2), choose the one with the lowest threshold: repayments are <span data-tax-figure="studentLoans.plans.plan1.rate" data-tax-format="pct">9%</span> of earnings above that threshold, which is <span data-tax-figure="studentLoans.plans.plan1.threshold" data-tax-format="gbp0">£26,900</span> for Plan 1 plus Plan 2. A Postgraduate Loan alongside another plan is not modelled: it is repaid at <span data-tax-figure="studentLoans.plans.postgrad.rate" data-tax-format="pct">6%</span> above <span data-tax-figure="studentLoans.plans.postgrad.threshold" data-tax-format="gbp0">£21,000</span> plus <span data-tax-figure="studentLoans.plans.plan1.rate" data-tax-format="pct">9%</span> above the other plan’s threshold. Read the <a href="/guides/student-loan-repayment-uk.html">student loan repayment guide</a> for the combined rules.</li>
           </ul>
 
           <h2 id="faq">Frequently asked questions</h2>
           <div class="faq">
             <details class="faq-item" open><summary>How much is £35,000 after tax in 2026/27?</summary><p>In England, Wales or Northern Ireland, a £35,000 salary with the standard £12,570 Personal Allowance has £22,430 of taxable pay. Income Tax is £4,486 and employee National Insurance is £1,794.40, leaving £28,719.60 a year, or about £2,393 a month. A pension, student loan or different tax code changes that figure.</p></details>
-            <details class="faq-item"><summary>Does the calculator include Scottish Income Tax?</summary><p>Yes. Choose Scotland and it applies the 2026/27 Scottish bands of 19%, 20%, 21%, 42%, 45% and 48%. National Insurance, the Personal Allowance and student loan thresholds are the same across the UK.</p></details>
+            <details class="faq-item"><summary>Does the calculator include Scottish Income Tax?</summary><p>Yes. Choose Scotland and it applies the <span data-tax-figure="year">2026/27</span> Scottish bands of <span data-tax-figure="incomeTax.scotland.bands.0.rate" data-tax-format="pct">19%</span>, <span data-tax-figure="incomeTax.scotland.bands.1.rate" data-tax-format="pct">20%</span>, <span data-tax-figure="incomeTax.scotland.bands.2.rate" data-tax-format="pct">21%</span>, <span data-tax-figure="incomeTax.scotland.bands.3.rate" data-tax-format="pct">42%</span>, <span data-tax-figure="incomeTax.scotland.bands.4.rate" data-tax-format="pct">45%</span> and <span data-tax-figure="incomeTax.scotland.bands.5.rate" data-tax-format="pct">48%</span>. National Insurance, the Personal Allowance and student loan thresholds are the same across the UK.</p></details>
             <details class="faq-item"><summary>How does a salary sacrifice pension change my take-home pay?</summary><p>Salary sacrifice reduces your pay before Income Tax and National Insurance, so a contribution costs less than its headline percentage. This calculator treats any pension contribution you enter as salary sacrifice. Net pay and relief-at-source pensions give Income Tax relief in different ways and do not reduce National Insurance.</p></details>
             <details class="faq-item"><summary>Is the result exactly what my payslip will show?</summary><p>Not always. Payroll calculates tax and National Insurance per pay period, and your tax code may include adjustments for benefits, underpaid tax or a previous job. Student loan deductions are rounded down each pay period and can be refunded later. Treat the result as a close estimate, not a payslip.</p></details>
             <details class="faq-item"><summary>Does the calculator include tax on savings or dividends?</summary><p>No. It only models pay from employment. Interest and dividends have their own allowances and rates, and tax on them is not deducted through PAYE. The ISA and savings guides explain those rules.</p></details>
@@ -370,7 +370,7 @@
             <li><a href="https://www.gov.uk/repaying-your-student-loan/what-you-pay" target="_blank" rel="noopener noreferrer">GOV.UK — Repaying your student loan: how much you repay</a> — repayment thresholds and rates by plan.</li>
             <li><a href="https://www.gov.uk/national-insurance-rates-letters" target="_blank" rel="noopener noreferrer">GOV.UK — National Insurance rates and categories</a> — employee contribution rates.</li>
           </ol>
-          <p class="review-note">Written and edited by <a href="/about.html">Ryan</a> · <a href="/editorial-standards.html">How we research and check pages</a> · <a href="/contact.html">Report an error</a> · Figures checked 15 December 2026.</p>
+          <p class="review-note">Written and edited by <a href="/about.html">Ryan</a> · <a href="/editorial-standards.html">How we research and check pages</a> · <a href="/contact.html">Report an error</a> · Figures checked <span data-tax-figure="checked">15 December 2026</span>.</p>
 
           <h2>Related tools and guides</h2>
           <div class="link-grid"><a href="/budget/">Budget planner</a><a href="/savemoney/">Savings goal calculator</a><a href="/compound-interest/">Compound interest calculator</a><a href="/guides/understand-your-payslip-uk.html">Guide: your payslip, decoded</a><a href="/guides/student-loan-repayment-uk.html">Guide: student loan repayment</a><a href="/guides/workplace-pension-employer-match.html">Guide: the employer pension match</a><a href="/guides/budgeting-guide-uk.html">Guide: a UK budget that survives real life</a></div>
@@ -419,6 +419,7 @@
     <a href="/blog/"> <b aria-hidden="true">✍️</b> Blog</a><a href="/assistant.html"> <b aria-hidden="true">💬</b> Penny</a>
   </nav>
   <script src="/assets/ads.js" defer></script>
+  <script src="/assets/tax-figures.js" defer></script>
   <script src="/assets/site.js" defer></script>
 </body>
 </html>

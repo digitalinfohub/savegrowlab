@@ -185,7 +185,7 @@
         <span class="eyebrow"><i></i>Energy cost calculator</span>
         <h1>What your energy actually costs</h1>
         <p class="hero-copy">Unit rates are quoted in pence per kWh, standing charges in pence per day, and your bill arrives as one number. Enter your usage and rates to see the monthly and annual cost split apart — and what a price rise would add.</p>
-        <div class="tool-points"><span class="chip">✓ Electricity and gas</span><span class="chip">✓ Standing charge included</span><span class="chip">✓ 5% VAT applied</span></div>
+        <div class="tool-points"><span class="chip">✓ Electricity and gas</span><span class="chip">✓ Standing charge included</span><span class="chip">✓ <span data-tax-figure="vat.domesticEnergyRate" data-tax-format="pct">5%</span> VAT applied</span></div>
       </section>
       <div class="tool-page">
 
@@ -236,7 +236,7 @@
           <div class="byline"><span>By <a href="/about.html">Ryan</a>, founder and editor</span><span>Last updated 15 December 2026</span><span><a href="/editorial-standards.html">How we check this page</a></span></div>
 
           <h2 id="split">A bill is three numbers, not one</h2>
-          <p>Every domestic energy bill is built from the same parts: a <strong>standing charge</strong> you pay whatever you use, a <strong>unit rate</strong> for each kWh consumed, and <strong>VAT at 5%</strong> for domestic supplies. Suppliers quote the first two separately because they move independently — a cheap unit rate with a high standing charge is expensive for a low user and cheap for a family.</p>
+          <p>Every domestic energy bill is built from the same parts: a <strong>standing charge</strong> you pay whatever you use, a <strong>unit rate</strong> for each kWh consumed, and <strong>VAT at <span data-tax-figure="vat.domesticEnergyRate" data-tax-format="pct">5%</span></strong> for domestic supplies. Suppliers quote the first two separately because they move independently — a cheap unit rate with a high standing charge is expensive for a low user and cheap for a family.</p>
           <p>That is why "the cheapest tariff" is not a single answer. If you use very little gas because you heat with electricity, a tariff with a low standing charge wins even if the unit rate is average. If you use a lot, the unit rate dominates. This calculator shows both lines so the comparison is honest.</p>
 
           <h2 id="kwh">Where your kWh go</h2>
@@ -268,7 +268,7 @@
 
           <h2 id="faq">Frequently asked questions</h2>
           <div class="faq">
-            <details class="faq-item"><summary>Is VAT included?</summary><p>Yes, the result adds 5% VAT, which is the domestic rate for gas and electricity. Business supplies are treated differently.</p></details>
+            <details class="faq-item"><summary>Is VAT included?</summary><p>Yes, the result adds <span data-tax-figure="vat.domesticEnergyRate" data-tax-format="pct">5%</span> VAT, which is the domestic rate for gas and electricity. Business supplies are treated differently.</p></details>
             <details class="faq-item"><summary>Why is my bill higher in winter?</summary><p>Usage, not the rate. Heating and lighting rise sharply from October to March, while the standing charge stays constant. Compare months of similar weather, not December with June.</p></details>
             <details class="faq-item"><summary>Does the standing charge apply if I use nothing?</summary><p>Yes, while the supply is connected. Some suppliers offer zero-standing-charge tariffs with higher unit rates; whether that is cheaper depends entirely on your usage.</p></details>
             <details class="faq-item"><summary>What is a typical household usage?</summary><p>Regulator figures exist for low, medium and high usage, but they are averages. Use your own meter readings — the calculator is only as good as the numbers you put in.</p></details>
@@ -322,6 +322,7 @@
     <a href="/blog/"> <b aria-hidden="true">✍️</b> Blog</a><a href="/assistant.html"> <b aria-hidden="true">💬</b> Penny</a>
   </nav>
   <script src="/assets/ads.js" defer></script>
+  <script src="/assets/tax-figures.js" defer></script>
   <script src="/assets/site.js" defer></script>
 </body>
 </html>

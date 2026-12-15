@@ -21,6 +21,14 @@
   function gbp0(n) { return money0.format(Number.isFinite(n) ? n : 0); }
   SG.gbp = gbp; SG.gbp0 = gbp0;
 
+  /* ---------- tax module bridge (single source: /assets/tax-figures.js) ---------- */
+  var Tax = window.SGLTax || null;
+  var TAX = Tax ? Tax.figures : null;
+  var calcTakeHomePay = Tax ? Tax.calcTakeHome : function () { return null; };
+  function pctText(n) { return Tax ? Tax.pct(n) : ''; }
+  SG.taxFigures = TAX;
+  SG.calcTakeHomePay = calcTakeHomePay;
+
   var store = {
     get: function (key, fallback) {
       try { var raw = localStorage.getItem('sg_' + key); return raw ? JSON.parse(raw) : fallback; }
@@ -326,6 +334,8 @@
   var GREETING = "Hi, I'm Penny — your money-saving assistant. I ask a few quick questions, then turn your answers into a monthly number you can actually use. What are you saving for?";
 
   var QUICK_CHIPS = ['Holiday', 'Emergency fund', 'Pay off debt', 'Budget my pay', 'Just looking'];
+  var tradingAllowanceText = TAX ? gbp0(TAX.allowances.tradingAllowance) + ' ' : '';
+  var energyVatText = TAX ? pctText(TAX.vat.domesticEnergyRate) + ' ' : '';
 
   var RULES = [
     {
@@ -336,7 +346,11 @@
     },
     {
       id: 'takehome', kw: ['take-home', 'take home', 'take home pay', 'net pay', 'after tax', 'tax code', 'income tax', 'national insurance', 'student loan', 'student loans', 'payslip', 'gross pay', 'salary calculator', 'how much tax'],
-      reply: 'Income Tax, National Insurance and any student loan come out before your pay lands. On a £35,000 salary in England, Wales or Northern Ireland you would take home about £2,393 a month in 2026/27. Put your own salary, region, pension and student loan plan into the calculator for a full breakdown.',
+      reply: (function () {
+        var example = calcTakeHomePay(35000, 0, 'ruk', 'none');
+        if (!example) return 'Income Tax, National Insurance and any student loan come out before your pay lands. Put your salary, region, pension and student loan plan into the calculator for a full breakdown.';
+        return 'Income Tax, National Insurance and any student loan come out before your pay lands. On a £35,000 salary in England, Wales or Northern Ireland you would take home about ' + gbp0(example.takeMonthly) + ' a month in ' + TAX.year + '. Put your own salary, region, pension and student loan plan into the calculator for a full breakdown.';
+      })(),
       links: [{ label: 'Open the take-home pay calculator', href: TOOL_PAGES.takehome }, { label: 'Guide: your payslip, decoded', href: '/guides/understand-your-payslip-uk.html' }, { label: 'Guide: student loan repayment', href: '/guides/student-loan-repayment-uk.html' }, { label: 'Guide: the employer pension match', href: '/guides/workplace-pension-employer-match.html' }],
       chips: []
     },
@@ -396,7 +410,7 @@
     },
     {
       id: 'energy', kw: ['energy', 'electricity', 'gas', 'kwh', 'standing charge', 'unit rate', 'tariff', 'ofgem', 'meter reading'],
-      reply: 'An energy bill is usage plus a fixed standing charge, then 5% VAT. Check your kWh and pence-per-kWh rates before switching — the standing charge often decides a close comparison.',
+      reply: 'An energy bill is usage plus a fixed standing charge, then ' + energyVatText + 'VAT. Check your kWh and pence-per-kWh rates before switching — the standing charge often decides a close comparison.',
       links: [{ label: 'Open the energy cost calculator', href: TOOL_PAGES.energy }, { label: 'Guide: cut your energy bills', href: '/guides/cut-energy-bills-uk.html' }],
       chips: []
     },
@@ -414,7 +428,7 @@
     },
     {
       id: 'earn', kw: ['pay rise', 'raise', 'salary', 'earn more', 'side hustle', 'side income', 'second job', 'promotion', 'freelance', 'overtime'],
-      reply: 'Cutting costs has a floor; income does not. Ask for a specific number with three evidenced outcomes, or add one small income stream — and check the £1,000 trading allowance before you start.',
+      reply: 'Cutting costs has a floor; income does not. Ask for a specific number with three evidenced outcomes, or add one small income stream — and check the ' + tradingAllowanceText + 'trading allowance before you start.',
       links: [{ label: 'Guide: earning more in the UK', href: '/guides/earn-more-uk-side-income.html' }, { label: 'The pay-rise script, word for word', href: '/post/pay-rise-script.html' }],
       chips: ['How do I ask?']
     },
@@ -450,7 +464,11 @@
     },
     {
       id: 'taxyearend', kw: ['tax year end', 'tax-year-end', 'before 5 april', 'before april', 'use it or lose it', 'isa allowance', 'pension annual allowance', 'tax year', 'tax year checklist'],
-      reply: 'The 2026/27 tax year ends on 5 April 2027. Check your ISA allowance (£20,000), pension annual allowance (£60,000), Capital Gains Tax exempt amount (£3,000), dividend allowance (£500) and Marriage Allowance (£1,260) before then. Unused ISA, CGT and dividend allowances do not carry forward.',
+      reply: (function () {
+        if (!TAX) return 'Check your ISA, pension, Capital Gains Tax and dividend allowances before the tax year ends. Unused ISA, CGT and dividend allowances do not carry forward.';
+        var a = TAX.allowances;
+        return 'The ' + TAX.year + ' tax year ends on ' + TAX.ends + '. Check your ISA allowance (' + gbp0(a.isa) + '), pension annual allowance (' + gbp0(a.pensionAnnualAllowance) + '), Capital Gains Tax exempt amount (' + gbp0(a.capitalGainsTax.exemptAmount) + '), dividend allowance (' + gbp0(a.dividendAllowance) + ') and Marriage Allowance (' + gbp0(a.marriageAllowance.transfer) + ') before then. Unused ISA, CGT and dividend allowances do not carry forward.';
+      })(),
       links: [{ label: 'Read the tax-year-end checklist', href: '/post/tax-year-end-money-checklist.html' }, { label: 'Guide: Cash ISA vs Stocks & Shares ISA', href: '/guides/cash-isa-vs-stocks-and-shares-isa.html' }, { label: 'Open the take-home pay calculator', href: TOOL_PAGES.takehome }],
       chips: []
     }
@@ -1063,6 +1081,7 @@
       var box = $('[data-result]', form);
       applyQuery(form);
       function calc() {
+        if (!TAX) return errorBox(box, 'Tax figures could not load. Refresh the page and try again.');
         var elec = readField(form, 'elec') || 0;
         var gas = readField(form, 'gas') || 0;
         var elecRate = readField(form, 'elecRate');
@@ -1076,11 +1095,12 @@
         var days = 365 / 12;
         var usage = (elec * elecRate + gas * gasRate) / 100;
         var fixed = standing / 100 * days;
-        var month = (usage + fixed) * 1.05;
+        var vatRate = TAX.vat.domesticEnergyRate;
+        var month = (usage + fixed) * (1 + vatRate / 100);
         var year = month * 12;
         var riseCost = year * rise / 100;
         headingText(box, 'Your energy costs about', gbp0(month) + ' a month',
-          'That is ' + gbp0(year) + ' a year including 5% VAT. Usage adds ' + gbp0(usage) + ' a month and the standing charge adds ' + gbp0(fixed) + '.' +
+          'That is ' + gbp0(year) + ' a year including ' + pctText(vatRate) + ' VAT. Usage adds ' + gbp0(usage) + ' a month and the standing charge adds ' + gbp0(fixed) + '.' +
           (rise > 0 ? ' A ' + rise + '% price rise would add about ' + gbp0(riseCost) + ' a year.' : ''),
           [stat('Monthly', gbp0(month)), stat('Annual', gbp0(year)), stat('Per day', gbp0(month / days))],
           'Standing charges are half the comparison when you switch — see <a href="/guides/cut-energy-bills-uk.html">how to cut your energy bills</a>.');
@@ -1199,56 +1219,30 @@
     takehome: function (form) {
       var box = $('[data-result]', form);
       applyQuery(form);
-      var RUK_BANDS = [[37700, 0.20], [125140, 0.40], [Infinity, 0.45]];
-      var SCOT_BANDS = [[3967, 0.19], [16956, 0.20], [31092, 0.21], [62430, 0.42], [125140, 0.45], [Infinity, 0.48]];
-      var PLAN_INFO = {
-        none: null,
-        plan1: { label: 'Plan 1', threshold: 26900, rate: 0.09 },
-        plan2: { label: 'Plan 2', threshold: 29385, rate: 0.09 },
-        plan4: { label: 'Plan 4', threshold: 33795, rate: 0.09 },
-        plan5: { label: 'Plan 5', threshold: 25000, rate: 0.09 },
-        postgrad: { label: 'Postgraduate loan', threshold: 21000, rate: 0.06 }
-      };
-      function taxOn(taxable, bands) {
-        var tax = 0, lower = 0;
-        bands.forEach(function (b) {
-          if (taxable > lower) tax += (Math.min(taxable, b[0]) - lower) * b[1];
-          lower = b[0];
-        });
-        return tax;
-      }
       function calc() {
+        if (!TAX) return errorBox(box, 'Tax figures could not load. Refresh the page and try again.');
         var salary = readField(form, 'salary');
         var pensionRaw = readField(form, 'pension');
         var pensionPct = Number.isFinite(pensionRaw) ? pensionRaw : 0;
         var regionEl = form.querySelector('[name="region"]');
         var region = regionEl && regionEl.value === 'scotland' ? 'scotland' : 'ruk';
         var planEl = form.querySelector('[name="plan"]');
-        var planKey = planEl && PLAN_INFO[planEl.value] !== undefined ? planEl.value : 'none';
+        var planKey = planEl && TAX.studentLoans.plans[planEl.value] ? planEl.value : 'none';
         if (!Number.isFinite(salary) || salary <= 0 || salary > 10000000) return errorBox(box, 'Enter an annual salary above £0 (up to £10,000,000).');
         if (pensionPct < 0 || pensionPct > 60) return errorBox(box, 'Enter a pension contribution between 0% and 60% of salary, or 0 if none.');
-        var pension = salary * pensionPct / 100;
-        var earnings = salary - pension;
-        var allowance = Math.max(0, 12570 - Math.max(0, (earnings - 100000) / 2));
-        var taxable = Math.max(0, earnings - allowance);
-        var tax = taxOn(taxable, region === 'scotland' ? SCOT_BANDS : RUK_BANDS);
-        var ni = Math.max(0, Math.min(earnings, 50270) - 12570) * 0.08 + Math.max(0, earnings - 50270) * 0.02;
-        var plan = PLAN_INFO[planKey];
-        var student = plan ? Math.max(0, earnings - plan.threshold) * plan.rate : 0;
-        var takeAnnual = salary - pension - tax - ni - student;
-        if (!Number.isFinite(takeAnnual)) return errorBox(box, 'Those numbers are too large to calculate. Try a lower salary.');
-        var takeMonthly = takeAnnual / 12;
-        var deductionsPct = salary > 0 ? (salary - takeAnnual) / salary * 100 : 0;
-        var stats = [stat('Annual take-home', gbp0(takeAnnual)), stat('Income Tax', gbp0(tax)), stat('National Insurance', gbp0(ni))];
-        if (pension > 0) stats.push(stat('Pension', gbp0(pension)));
-        if (student > 0) stats.push(stat('Student loan', gbp0(student)));
-        var meta = 'That is about ' + gbp0(takeAnnual) + ' a year from a ' + gbp0(salary) + ' salary. Total deductions are ' + gbp0(salary - takeAnnual) + ' (' + deductionsPct.toFixed(1) + '% of gross pay).' +
+        var r = calcTakeHomePay(salary, pensionPct, region, planKey);
+        if (!r || !Number.isFinite(r.takeAnnual)) return errorBox(box, 'Those numbers are too large to calculate. Try a lower salary.');
+        var stats = [stat('Annual take-home', gbp0(r.takeAnnual)), stat('Income Tax', gbp0(r.tax)), stat('National Insurance', gbp0(r.ni))];
+        if (r.pension > 0) stats.push(stat('Pension', gbp0(r.pension)));
+        if (r.student > 0) stats.push(stat('Student loan', gbp0(r.student)));
+        var it = TAX.incomeTax;
+        var meta = 'That is about ' + gbp0(r.takeAnnual) + ' a year from a ' + gbp0(salary) + ' salary. Total deductions are ' + gbp0(salary - r.takeAnnual) + ' (' + r.deductionsPct.toFixed(1) + '% of gross pay).' +
           (region === 'scotland' ? ' Scottish Income Tax bands applied.' : '') +
-          (earnings > 100000 && earnings < 125140 ? ' Your Personal Allowance tapers above £100,000, so the effective tax rate is higher in this band.' : '') +
-          (plan && student > 0 ? ' ' + plan.label + ' repayment is ' + (plan.rate * 100) + '% of earnings above ' + gbp0(plan.threshold) + '.' : '') +
-          (pension > 0 ? ' Pension is treated as salary sacrifice.' : '');
-        headingText(box, 'Estimated monthly take-home pay', gbp(takeMonthly), meta, stats,
-          'Next, see where it goes with the <a href="/budget/?income=' + Math.round(takeMonthly) + '">budget planner</a>, or read <a href="/guides/understand-your-payslip-uk.html">your payslip, decoded</a>.');
+          (r.earnings > it.taper.threshold && r.earnings < it.taper.zeroAt ? ' Your Personal Allowance tapers above ' + gbp0(it.taper.threshold) + ', so the effective tax rate is higher in this band.' : '') +
+          (r.plan && r.student > 0 ? ' ' + r.plan.label + ' repayment is ' + pctText(r.plan.rate) + ' of earnings above ' + gbp0(r.plan.threshold) + '.' : '') +
+          (r.pension > 0 ? ' Pension is treated as salary sacrifice.' : '');
+        headingText(box, 'Estimated monthly take-home pay', gbp(r.takeMonthly), meta, stats,
+          'Next, see where it goes with the <a href="/budget/?income=' + Math.round(r.takeMonthly) + '">budget planner</a>, or read <a href="/guides/understand-your-payslip-uk.html">your payslip, decoded</a>.');
       }
       bindSubmit(form, calc);
       calc();
@@ -2317,6 +2311,7 @@
   function init() {
     setupNav();
     setupPWA();
+    if (Tax) Tax.hydrate(document);
     setupShare();
     renderStreak();
     renderPlan();

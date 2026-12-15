@@ -254,13 +254,13 @@
         <table class="article-table">
           <thead><tr><th>Wrapper</th><th>Current headline allowance</th><th>Tax on growth</th><th>Access</th></tr></thead>
           <tbody>
-            <tr><td>Stocks &amp; Shares ISA</td><td>£20,000 a year</td><td>None</td><td>Any time</td></tr>
-            <tr><td>Lifetime ISA</td><td>£4,000 a year (counts towards the ISA limit)</td><td>None, plus 25% bonus</td><td>First home or age 60; 25% charge otherwise</td></tr>
-            <tr><td>Workplace / personal pension</td><td>£60,000 annual allowance, tapered for high earners</td><td>None inside; taxed as income on withdrawal</td><td>Age 55–57+, rising</td></tr>
+            <tr><td>Stocks &amp; Shares ISA</td><td><span data-tax-figure="allowances.isa" data-tax-format="gbp0">£20,000</span> a year</td><td>None</td><td>Any time</td></tr>
+            <tr><td>Lifetime ISA</td><td><span data-tax-figure="allowances.lifetimeIsa" data-tax-format="gbp0">£4,000</span> a year (counts towards the ISA limit)</td><td>None, plus <span data-tax-figure="allowances.lifetimeIsaBonusRate" data-tax-format="pct">25%</span> bonus</td><td>First home or age 60; 25% charge otherwise</td></tr>
+            <tr><td>Workplace / personal pension</td><td><span data-tax-figure="allowances.pensionAnnualAllowance" data-tax-format="gbp0">£60,000</span> annual allowance, tapered for high earners</td><td>None inside; taxed as income on withdrawal</td><td>Age 55–57+, rising</td></tr>
             <tr><td>General investment account</td><td>No limit</td><td>Capital gains and dividends can be taxed</td><td>Any time</td></tr>
           </tbody>
         </table>
-        <p>Outside a wrapper, the annual Capital Gains Tax exempt amount is currently £3,000 and the dividend allowance £500. The Personal Savings Allowance depends on your tax band. These figures move with budgets — check <a href="https://www.gov.uk" target="_blank" rel="noopener noreferrer nofollow">gov.uk</a> before relying on them.</p>
+        <p>Outside a wrapper, the annual Capital Gains Tax exempt amount is currently <span data-tax-figure="allowances.capitalGainsTax.exemptAmount" data-tax-format="gbp0">£3,000</span> and the dividend allowance <span data-tax-figure="allowances.dividendAllowance" data-tax-format="gbp0">£500</span>. The Personal Savings Allowance depends on your tax band. These figures move with budgets — check <a href="https://www.gov.uk" target="_blank" rel="noopener noreferrer nofollow">gov.uk</a> before relying on them.</p>
         <p>One practical rule: use the ISA allowance before a general account. It costs nothing to shelter the money and you cannot recover an unused year. For goals before retirement, an ISA usually beats a pension on flexibility. For retirement, a pension's tax relief and employer match usually beat the ISA. The <a href="/guides/workplace-pension-employer-match.html">pension guide</a> covers that trade-off properly.</p>
 
         <h2 id="check">How to check a platform in 15 minutes</h2>
@@ -283,7 +283,7 @@
         <div class="callout"><strong>The 80/20 of investing costs:</strong> choose one low-cost global tracker, hold it in the right wrapper, and stop trading. Most of the fee damage comes from layering an expensive platform on an expensive fund and paying dealing charges to tinker.</div>
 
         <h2 id="faq">Fees and tax questions</h2>
-        <div class="faq"><details class="faq-item" open><summary>Is a 1% fee really that bad?</summary><p>On its own it is survivable. Combined with inflation and a mediocre fund it can consume a large share of your real return. The example above shows £15,658 lost over 20 years versus a 0.2% charge on the same investments.</p></details><details class="faq-item"><summary>What is a good all-in fee?</summary><p>For a simple global tracker on a DIY platform, roughly 0.2–0.5% all-in is competitive. Managed services charge more because they provide more, but you should be able to name what you are buying.</p></details><details class="faq-item"><summary>Do I pay tax inside an ISA?</summary><p>No income tax or capital gains tax on investments held in an ISA. Stamp duty and some withholding taxes can still apply inside funds, which is one reason the OCF is not the whole story.</p></details><details class="faq-item"><summary>How much can I put in an ISA?</summary><p>The current annual ISA allowance is £20,000 across all ISA types, with a separate £4,000 limit for a Lifetime ISA. Unused allowance does not roll over.</p></details><details class="faq-item"><summary>Should I move an old pension to a cheaper platform?</summary><p>Sometimes, but check exit fees, guaranteed annuity rates, protected pension ages and any employer contributions you would lose. A transfer is not automatically an improvement.</p></details></div>
+        <div class="faq"><details class="faq-item" open><summary>Is a 1% fee really that bad?</summary><p>On its own it is survivable. Combined with inflation and a mediocre fund it can consume a large share of your real return. The example above shows £15,658 lost over 20 years versus a 0.2% charge on the same investments.</p></details><details class="faq-item"><summary>What is a good all-in fee?</summary><p>For a simple global tracker on a DIY platform, roughly 0.2–0.5% all-in is competitive. Managed services charge more because they provide more, but you should be able to name what you are buying.</p></details><details class="faq-item"><summary>Do I pay tax inside an ISA?</summary><p>No income tax or capital gains tax on investments held in an ISA. Stamp duty and some withholding taxes can still apply inside funds, which is one reason the OCF is not the whole story.</p></details>          <details class="faq-item"><summary>How much can I put in an ISA?</summary><p>The current annual ISA allowance is <span data-tax-figure="allowances.isa" data-tax-format="gbp0">£20,000</span> across all ISA types, with a separate <span data-tax-figure="allowances.lifetimeIsa" data-tax-format="gbp0">£4,000</span> limit for a Lifetime ISA. Unused allowance does not roll over.</p></details><details class="faq-item"><summary>Should I move an old pension to a cheaper platform?</summary><p>Sometimes, but check exit fees, guaranteed annuity rates, protected pension ages and any employer contributions you would lose. A transfer is not automatically an improvement.</p></details></div>
 
         <div class="cta-panel">
           <div><h3>Put your own numbers in.</h3><p>The investing starter shows the mix, the range of outcomes and what your fee costs over your horizon.</p></div>
@@ -349,6 +349,7 @@
     <a href="/assistant.html"> <b aria-hidden="true">💬</b> Penny</a>
   </nav>
   <script src="/assets/ads.js" defer></script>
+  <script src="/assets/tax-figures.js" defer></script>
   <script src="/assets/site.js" defer></script>
 </body>
 </html>
