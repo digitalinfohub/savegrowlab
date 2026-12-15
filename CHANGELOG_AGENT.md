@@ -10,6 +10,8 @@ A compact record of each improvement cycle so future work does not repeat topics
 - Labelled statutory figures on the take-home tool, student loan guide, tax-year-end checklist post, payslip, pension, ISA, LISA, investment fees, side-income and pay-rise pages (plus domestic energy VAT).
 - Added `scripts/check-tax-figures.js`: verifies 345 labels, 3 generated tables, the plan select, key worked examples, FAQ JSON-LD and internal data relationships. Run with `node scripts/check-tax-figures.js` after changing a tax figure.
 - Verified: Node syntax and the tax checker; Playwright hydration across all 13 labelled pages (0 mismatches, 0 empty labels); take-home outputs for default, Scotland, 5% pension, Plan 1, Plan 2 and taper; query prefill; copy result; Penny replies; energy VAT; service worker `sgl-v21` cache includes `tax-figures.js`.
+- Merged the tax centralisation branch into `main` (`8e35bb2`) and pushed it live.
+- Added `.github/workflows/tax-check.yml`: GitHub Actions runs `node scripts/check-tax-figures.js` on every push, using Node 24 and a read-only token.
 
 ## Cycle 2 — 15 December 2026
 
