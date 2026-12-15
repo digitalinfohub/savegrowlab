@@ -312,6 +312,12 @@
       chips: ['Split my pay']
     },
     {
+      id: 'bnpl', kw: ['buy now pay later', 'bnpl', 'klarna', 'clearpay', 'zilch', 'deferred payment', 'instalments', 'installments', 'missed payment'],
+      reply: 'Buy Now Pay Later is interest-free only if you pay on time — the real cost is next month’s pay. Since 15 July 2026, third-party BNPL has been regulated by the FCA. List every active plan and add the next three paydays to your budget before you buy anything else.',
+      links: [{ label: 'Read: the true cost of Buy Now Pay Later', href: '/post/buy-now-pay-later-true-cost.html' }, { label: 'Open the budget planner', href: TOOL_PAGES.budget }, { label: 'Open the debt payoff planner', href: TOOL_PAGES.debt }],
+      chips: []
+    },
+    {
       id: 'debt', kw: ['debt', 'loan', 'credit card', 'overdraft', 'repay', 'apr', 'borrow', 'interest charge'],
       reply: 'High-rate debt grows faster than savings do, so it usually comes first. I can estimate how long yours will take to clear.',
       links: [{ label: 'Open the debt payoff planner', href: TOOL_PAGES.debt }, { label: 'Guide: snowball vs avalanche', href: '/guides/debt-snowball-vs-avalanche.html' }],
