@@ -64,38 +64,6 @@
   }
 }
   </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Why do budgets fail in week three?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Because a plan with no slack meets an ordinary irregular cost and appears broken. A broken budget gets abandoned rather than repaired."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Should I restart my budget if I overspend?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Move the overspend out of the following week and keep the automation running rather than declaring the month a write-off."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much buffer should a budget include?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Even a small line, around £40, is enough to absorb normal variation without breaking the plan."
-      }
-    }
-  ]
-}
-  </script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -213,6 +181,21 @@
 
         <h2>Where the numbers fit</h2>
         <p>Run the <a href="/budget/">budget planner</a> to see your split, then check the essentials percentage. If housing and bills take more than about 70% of take-home, the fix is structural — income, housing or a fixed cost — and no amount of category trimming will solve it. That is not a failure of budgeting; it is budgeting telling you the truth.</p>
+
+        <h2>Your week-three repair checklist</h2>
+        <div data-checklist="week-three-repair">
+          <div class="checklist">
+            <label class="check"><input type="checkbox" data-check="test"><span><b>Run the week-three test:</b> what happens if you overspend by £80?</span></label>
+            <label class="check"><input type="checkbox" data-check="repair"><span><b>Repair, do not restart:</b> move the overspend out of next week.</span></label>
+            <label class="check"><input type="checkbox" data-check="onecut"><span><b>Cut one category, not five</b> — pick the one you will not miss.</span></label>
+            <label class="check"><input type="checkbox" data-check="automate"><span><b>Keep the savings standing order</b> running, even at a reduced amount.</span></label>
+          </div>
+          <div class="progress-inline">
+            <div class="pi-top"><span>Your week-three repair checklist</span><span data-check-count></span></div>
+            <div class="bar"><i data-check-bar></i></div>
+          </div>
+        </div>
+        <p class="small muted">This checklist saves on this device only. Nothing is uploaded.</p>
 
         <div class="read-next">
           <a href="/guides/budgeting-guide-uk.html"><span>Next</span><b>The budgeting guide</b><p>Percentages, priorities and the categories that matter.</p></a>

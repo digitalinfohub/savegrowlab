@@ -1073,7 +1073,7 @@
         var aerRaw = readField(form, 'aer');
         var aer = Number.isFinite(aerRaw) ? aerRaw : 0;
         if (!Number.isFinite(amount) || amount <= 0) return errorBox(box, 'Enter an amount above £0.');
-        if (!Number.isFinite(yearsRaw) || yearsRaw < 1 || yearsRaw > 60) return errorBox(box, 'Enter a number of years between 1 and 60.');
+        if (!Number.isFinite(yearsRaw) || yearsRaw < 1 || yearsRaw > 60 || Math.abs(yearsRaw - Math.round(yearsRaw)) > 0.0001) return errorBox(box, 'Enter a whole number of years between 1 and 60.');
         if (!Number.isFinite(infl) || infl < 0 || infl > 25) return errorBox(box, 'Enter an inflation rate between 0% and 25%.');
         if (aer < 0 || aer > 25) return errorBox(box, 'Enter a savings rate between 0% and 25%, or leave it blank.');
         var years = Math.round(yearsRaw);

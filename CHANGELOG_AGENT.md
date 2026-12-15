@@ -29,7 +29,7 @@ A compact record of each improvement cycle so future work does not repeat topics
 
 **Phase 6 · New blog post**
 - New post: [The True Cost of Buy Now Pay Later on Everyday Purchases](/post/buy-now-pay-later-true-cost.html). Covers late fees, credit-file reporting, the £82-a-month stacked-payment example, what changed when FCA regulation of Deferred Payment Credit began on 15 July 2026, when BNPL is acceptable, a five-step reset and a device-saved checklist (`data-checklist="bnpl-reset"`). Registered in `/blog/`, homepage highlights, Penny's new `bnpl` rule, `sitemap.xml` and `sw.js`. Fixed the blog hub's stale "7 posts" chip to 13.
-- Site updates log and review log updated; `sw.js` cache bumped to `sgl-v12`.
+- Site updates log and review log updated; `sw.js` cache bumped to `sgl-v13`.
 
 ## Earlier shipped commits (this workspace)
 - `1b6625b` fix: HTML structure, date alignment and calculator validation hardening.
