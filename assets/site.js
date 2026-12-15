@@ -319,6 +319,7 @@
     energy: '/tools/energy-cost/',
     overpayment: '/tools/mortgage-overpayment/',
     inflation: '/tools/inflation/',
+    takehome: '/tools/take-home-pay/',
     quiz: '/money-health-check/'
   };
   var NAME = 'Penny';
@@ -331,6 +332,12 @@
       id: 'inflation', kw: ['inflation', 'purchasing power', 'cost of living', 'prices rising', 'prices rise', 'real value', 'buying power', 'cpi', 'erosion', 'worth less'],
       reply: 'Inflation quietly shrinks what each pound buys. At 3% a year, £10,000 buys about £7,441 worth of today’s goods in ten years. Put your own rate and timeline into the calculator to see the gap.',
       links: [{ label: 'Open the inflation calculator', href: TOOL_PAGES.inflation }, { label: 'Guide: Cash ISA vs Stocks & Shares ISA', href: '/guides/cash-isa-vs-stocks-and-shares-isa.html' }, { label: 'Guide: compound interest explained', href: '/guides/compound-interest-explained.html' }],
+      chips: []
+    },
+    {
+      id: 'takehome', kw: ['take-home', 'take home', 'take home pay', 'net pay', 'after tax', 'tax code', 'income tax', 'national insurance', 'student loan', 'student loans', 'payslip', 'gross pay', 'salary calculator', 'how much tax'],
+      reply: 'Income Tax, National Insurance and any student loan come out before your pay lands. On a £35,000 salary in England, Wales or Northern Ireland you would take home about £2,393 a month in 2026/27. Put your own salary, region, pension and student loan plan into the calculator for a full breakdown.',
+      links: [{ label: 'Open the take-home pay calculator', href: TOOL_PAGES.takehome }, { label: 'Guide: your payslip, decoded', href: '/guides/understand-your-payslip-uk.html' }, { label: 'Guide: the employer pension match', href: '/guides/workplace-pension-employer-match.html' }],
       chips: []
     },
     {
@@ -568,6 +575,7 @@
     energy: 'Want to see what your electricity, gas and standing charge cost each month? Open the energy calculator and enter your kWh.',
     overpayment: 'Want to know what overpaying your mortgage saves? Enter your balance, rate and term in the overpayment calculator.',
     inflation: 'Want to see what inflation does to your savings? The inflation calculator shows what a sum will really be worth.',
+    takehome: 'Want to know what a salary is worth after tax? Enter the gross figure in the take-home pay calculator.',
     quiz: 'Six questions, one score. Want to find the weakest part of your money setup?',
     home: 'What are you saving for? I’ll turn it into a monthly amount in three questions.',
     assistant: 'What are you saving for? Pick a starting point or just type a question.'
@@ -1177,6 +1185,64 @@
           '<div class="chart-legend"><span>Today: ' + gbp0(amount) + '</span><span>Year ' + years + ': ' + gbp0(realValue) + '</span></div>' +
           '<div class="mini-note">Purchasing power of ' + gbp0(amount) + ' in today’s money' + (aer > 0 ? '. Savings interest is shown gross, before tax and fees.' : '. No interest assumed.') + '</div>' +
           '<div class="next-step">Inflation is why long-term savings need growth: <a href="/guides/compound-interest-explained.html">how compound interest works</a>, or compare <a href="/guides/cash-isa-vs-stocks-and-shares-isa.html">Cash ISA vs Stocks &amp; Shares ISA</a>.</div>';
+      }
+      bindSubmit(form, calc);
+      calc();
+    },
+
+    takehome: function (form) {
+      var box = $('[data-result]', form);
+      applyQuery(form);
+      var RUK_BANDS = [[37700, 0.20], [125140, 0.40], [Infinity, 0.45]];
+      var SCOT_BANDS = [[3967, 0.19], [16956, 0.20], [31092, 0.21], [62430, 0.42], [125140, 0.45], [Infinity, 0.48]];
+      var PLAN_INFO = {
+        none: null,
+        plan1: { label: 'Plan 1', threshold: 26900, rate: 0.09 },
+        plan2: { label: 'Plan 2', threshold: 29385, rate: 0.09 },
+        plan4: { label: 'Plan 4', threshold: 33795, rate: 0.09 },
+        plan5: { label: 'Plan 5', threshold: 25000, rate: 0.09 },
+        postgrad: { label: 'Postgraduate loan', threshold: 21000, rate: 0.06 }
+      };
+      function taxOn(taxable, bands) {
+        var tax = 0, lower = 0;
+        bands.forEach(function (b) {
+          if (taxable > lower) tax += (Math.min(taxable, b[0]) - lower) * b[1];
+          lower = b[0];
+        });
+        return tax;
+      }
+      function calc() {
+        var salary = readField(form, 'salary');
+        var pensionRaw = readField(form, 'pension');
+        var pensionPct = Number.isFinite(pensionRaw) ? pensionRaw : 0;
+        var regionEl = form.querySelector('[name="region"]');
+        var region = regionEl && regionEl.value === 'scotland' ? 'scotland' : 'ruk';
+        var planEl = form.querySelector('[name="plan"]');
+        var planKey = planEl && PLAN_INFO[planEl.value] !== undefined ? planEl.value : 'none';
+        if (!Number.isFinite(salary) || salary <= 0 || salary > 10000000) return errorBox(box, 'Enter an annual salary above £0 (up to £10,000,000).');
+        if (pensionPct < 0 || pensionPct > 60) return errorBox(box, 'Enter a pension contribution between 0% and 60% of salary, or 0 if none.');
+        var pension = salary * pensionPct / 100;
+        var earnings = salary - pension;
+        var allowance = Math.max(0, 12570 - Math.max(0, (earnings - 100000) / 2));
+        var taxable = Math.max(0, earnings - allowance);
+        var tax = taxOn(taxable, region === 'scotland' ? SCOT_BANDS : RUK_BANDS);
+        var ni = Math.max(0, Math.min(earnings, 50270) - 12570) * 0.08 + Math.max(0, earnings - 50270) * 0.02;
+        var plan = PLAN_INFO[planKey];
+        var student = plan ? Math.max(0, earnings - plan.threshold) * plan.rate : 0;
+        var takeAnnual = salary - pension - tax - ni - student;
+        if (!Number.isFinite(takeAnnual)) return errorBox(box, 'Those numbers are too large to calculate. Try a lower salary.');
+        var takeMonthly = takeAnnual / 12;
+        var deductionsPct = salary > 0 ? (salary - takeAnnual) / salary * 100 : 0;
+        var stats = [stat('Annual take-home', gbp0(takeAnnual)), stat('Income Tax', gbp0(tax)), stat('National Insurance', gbp0(ni))];
+        if (pension > 0) stats.push(stat('Pension', gbp0(pension)));
+        if (student > 0) stats.push(stat('Student loan', gbp0(student)));
+        var meta = 'That is about ' + gbp0(takeAnnual) + ' a year from a ' + gbp0(salary) + ' salary. Total deductions are ' + gbp0(salary - takeAnnual) + ' (' + deductionsPct.toFixed(1) + '% of gross pay).' +
+          (region === 'scotland' ? ' Scottish Income Tax bands applied.' : '') +
+          (earnings > 100000 && earnings < 125140 ? ' Your Personal Allowance tapers above £100,000, so the effective tax rate is higher in this band.' : '') +
+          (plan && student > 0 ? ' ' + plan.label + ' repayment is ' + (plan.rate * 100) + '% of earnings above ' + gbp0(plan.threshold) + '.' : '') +
+          (pension > 0 ? ' Pension is treated as salary sacrifice.' : '');
+        headingText(box, 'Estimated monthly take-home pay', gbp(takeMonthly), meta, stats,
+          'Next, see where it goes with the <a href="/budget/?income=' + Math.round(takeMonthly) + '">budget planner</a>, or read <a href="/guides/understand-your-payslip-uk.html">your payslip, decoded</a>.');
       }
       bindSubmit(form, calc);
       calc();
