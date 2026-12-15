@@ -1,11 +1,12 @@
 /* SaveGrow Lab service worker — offline shell + fresh-first pages */
-const CACHE = 'sgl-v10';
+const CACHE = 'sgl-v11';
 const CORE = [
   '/', '/tools/', '/guides/', '/blog/', '/editorial-standards.html', '/updates.html',
   '/autopilot/', '/invest/', '/challenges/', '/savemoney/', '/budget/', '/emergency-fund/',
   '/compound-interest/', '/trip-budget/', '/quickmaths/', '/debt-payoff/', '/savings-pace/',
   '/subscriptions/', '/money-health-check/',
   '/tools/energy-cost/', '/tools/mortgage-overpayment/', '/tools/inflation/',
+  '/guides/cash-isa-vs-stocks-and-shares-isa.html',
   '/assets/site.css', '/assets/site.js', '/assets/ads.js', '/assets/SGLOGO.png',
   '/assets/icons/icon-192.png', '/assets/icons/icon-512.png', '/assets/qr-home.png'
 ];

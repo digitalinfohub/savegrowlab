@@ -290,7 +290,7 @@
     {
       id: 'inflation', kw: ['inflation', 'purchasing power', 'cost of living', 'prices rising', 'prices rise', 'real value', 'buying power', 'cpi', 'erosion', 'worth less'],
       reply: 'Inflation quietly shrinks what each pound buys. At 3% a year, £10,000 buys about £7,441 worth of today’s goods in ten years. Put your own rate and timeline into the calculator to see the gap.',
-      links: [{ label: 'Open the inflation calculator', href: TOOL_PAGES.inflation }, { label: 'Guide: compound interest explained', href: '/guides/compound-interest-explained.html' }],
+      links: [{ label: 'Open the inflation calculator', href: TOOL_PAGES.inflation }, { label: 'Guide: Cash ISA vs Stocks & Shares ISA', href: '/guides/cash-isa-vs-stocks-and-shares-isa.html' }, { label: 'Guide: compound interest explained', href: '/guides/compound-interest-explained.html' }],
       chips: []
     },
     {
@@ -320,7 +320,7 @@
     {
       id: 'compound', kw: ['compound', 'interest', 'aer', 'growth', 'invest', 'etf', 'stocks', 'shares', 'isa', 'pension', 'risk'],
       reply: 'Compound growth rewards time more than amount. Small monthly contributions over many years beat big lump sums added late.',
-      links: [{ label: 'Open the compound interest calculator', href: TOOL_PAGES.compound }, { label: 'Investing starter: mix and fees', href: '/invest/' }, { label: 'Guide: compound interest with real numbers', href: '/guides/compound-interest-explained.html' }, { label: 'Guide: investing for beginners', href: '/guides/investing-for-beginners-uk.html' }],
+      links: [{ label: 'Open the compound interest calculator', href: TOOL_PAGES.compound }, { label: 'Investing starter: mix and fees', href: '/invest/' }, { label: 'Guide: compound interest with real numbers', href: '/guides/compound-interest-explained.html' }, { label: 'Guide: Cash ISA vs Stocks & Shares ISA', href: '/guides/cash-isa-vs-stocks-and-shares-isa.html' }, { label: 'Guide: investing for beginners', href: '/guides/investing-for-beginners-uk.html' }],
       chips: []
     },
     {
@@ -1112,7 +1112,7 @@
           '<div class="chart" aria-hidden="true">' + bars + '</div>' +
           '<div class="chart-legend"><span>Today: ' + gbp0(amount) + '</span><span>Year ' + years + ': ' + gbp0(realValue) + '</span></div>' +
           '<div class="mini-note">Purchasing power of ' + gbp0(amount) + ' in today’s money' + (aer > 0 ? '. Savings interest is shown gross, before tax and fees.' : '. No interest assumed.') + '</div>' +
-          '<div class="next-step">Inflation is why long-term savings need growth: <a href="/guides/compound-interest-explained.html">how compound interest works</a>, or check <a href="/guides/isa-vs-savings-account-uk.html">ISA vs savings account</a>.</div>';
+          '<div class="next-step">Inflation is why long-term savings need growth: <a href="/guides/compound-interest-explained.html">how compound interest works</a>, or compare <a href="/guides/cash-isa-vs-stocks-and-shares-isa.html">Cash ISA vs Stocks &amp; Shares ISA</a>.</div>';
       }
       bindSubmit(form, calc);
       calc();
