@@ -2,6 +2,31 @@
 
 A compact record of each improvement cycle so future work does not repeat topics or undo earlier fixes. Newest first.
 
+## Cycle 2 — 15 December 2026
+
+**Phase 1 · Breadcrumbs, streak, Penny and validation fixes**
+- Aligned BreadcrumbList names with visible breadcrumbs on 46 files and shortened five truncated crumb labels; glossary trail is now Home › Glossary.
+- Money-minute streak now counts only days logged through the button; legacy `done` state preserved. Penny inputs have unique IDs, a real label and `name="message"`.
+- Debt calculator splits the "more than 60 years" message from "never falls"; quick maths rejects negative prices; holiday budget requires whole days/people; subscription audit rejects negative costs.
+
+**Phase 2 · UX and accessibility**
+- Added a copy-result button and clipboard fallback to every calculator (`.result-tools`, `resultSummary`, `setupResultTools`).
+- Navigation drawer and Penny panel now trap focus, close on Escape and restore focus; opening Penny closes nudges and pop-ups. Added reduced-motion-friendly scrolling.
+
+**Phase 3 · Social metadata and structured data**
+- Added `og:image:alt` to 24 pages and `twitter:image:alt` to every indexable page; corrected the banknote photo alt.
+- Added HowTo JSON-LD to the mortgage overpayment, autopilot and investing pages; cache `sgl-v16`.
+
+**Phase 4 · New calculator**
+- New tool: [Take-Home Pay Calculator UK 2026/27](/tools/take-home-pay/) (`data-tool="takehome"`). Inputs: salary, region (England/Wales/NI or Scotland), salary sacrifice pension % and student loan plan (1, 2, 4, 5, postgraduate). Applies the £12,570 Personal Allowance and £100,000 taper, rUK and six Scottish bands, employee NI 8%/2% and student loan 9%/6% thresholds; validates salary and pension. Registered in `/tools/`, homepage, assistant, related guides, Penny (`takehome` rule and context), `sitemap.xml` and `sw.js` (`sgl-v17`). Tool count is now 17.
+
+**Phase 5 · New guide**
+- New guide: [Student Loan Repayment UK 2026/27](/guides/student-loan-repayment-uk.html). Covers plan eligibility, 2026/27 thresholds, payroll rounding, bonuses and multiple jobs, combined plans, interest rates and the 6% cap, refunds, write-off dates and overpayment trade-offs; Article, BreadcrumbList and FAQPage schema plus six official GOV.UK sources. Registered in `/guides/`, homepage and tool counts, theme links, take-home tool, Penny, `sitemap.xml` and `sw.js` (`sgl-v18`). Guide count is now 30.
+
+**Phase 6 · New blog post**
+- New post: [The Tax-Year-End Money Checklist: 10 Jobs Before 5 April](/post/tax-year-end-money-checklist.html). Covers 2026/27 ISA, pension, CGT, dividend, savings and Marriage Allowance figures, tax-code checks, Self Assessment timing, April 2027 changes and a device-saved checklist (`data-checklist="tax-year-end"`); BlogPosting, BreadcrumbList and FAQPage schema. Registered in `/blog/`, homepage highlights, Penny (`taxyearend` rule), `sitemap.xml` and `sw.js` (`sgl-v19`). Post count is now 14.
+- Site updates log and review log entries added.
+
 ## Cycle — 15 December 2026
 
 **Phase 1 · Audit and bug fixes**
