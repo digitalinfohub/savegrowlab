@@ -215,7 +215,9 @@
       <div class="tool-page">
 
       <form class="tool-panel" data-tool="savings" novalidate>
-        <div class="prefill-note" data-prefill-note></div>
+        <div class="calc-layout">
+          <div class="calc-inputs">
+<div class="prefill-note" data-prefill-note></div>
         <div class="field-grid">
           <div class="field">
             <label for="svTarget">Savings target (£)</label>
@@ -243,9 +245,13 @@
           <span class="subtle">Private by design — no account, no upload.</span>
           <button class="btn primary" type="submit">Calculate my monthly saving</button>
         </div>
-        <div class="result" data-result role="status" aria-live="polite"></div>
-        <div class="mt-12" data-plan-save hidden>
+          </div>
+          <div class="calc-output">
+            <div class="result" data-result role="status" aria-live="polite"></div>
+            <div class="mt-12" data-plan-save hidden>
           <button class="btn secondary sm" type="button" data-save-plan>💾 Save this plan to my device</button>
+        </div>
+          </div>
         </div>
         <p class="disclaimer">Estimates assume equal contributions at the end of each month and a constant interest rate. Real rates move. This is a planning aid, not financial advice.</p>
       </form>

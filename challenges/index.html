@@ -125,7 +125,9 @@
       </section>
       <div class="tool-page">
         <form class="tool-panel" data-tool="challenge" novalidate>
-          <div class="field-grid">
+        <div class="calc-layout">
+          <div class="calc-inputs">
+<div class="field-grid">
             <div class="field">
               <label for="chTarget">Challenge total (£)</label>
               <input id="chTarget" name="target" type="number" min="50" step="50" inputmode="decimal" value="1000">
@@ -149,9 +151,13 @@
             <span class="subtle">Tap a week to mark it saved. Progress stays on this device.</span>
             <button class="btn primary" type="submit">Generate my challenge</button>
           </div>
-          <div class="result" data-result role="status" aria-live="polite"></div>
-          <p class="disclaimer">This is a savings schedule, not an interest-bearing product. Keep the money in a separate account so ticking a box means the cash actually moved.</p>
-        </form>
+          </div>
+          <div class="calc-output">
+            <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="disclaimer">This is a savings schedule, not an interest-bearing product. Keep the money in a separate account so ticking a box means the cash actually moved.</p>
+      </form>
 
         <article class="article-page" id="guide" style="padding-top:14px">
           <div class="kicker">Make the challenge work</div>

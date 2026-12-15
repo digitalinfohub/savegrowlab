@@ -149,7 +149,9 @@
       </section>
       <div class="tool-page">
         <form class="tool-panel" data-tool="autopilot" novalidate>
-          <div class="prefill-note" data-prefill-note></div>
+        <div class="calc-layout">
+          <div class="calc-inputs">
+<div class="prefill-note" data-prefill-note></div>
           <div class="field-grid">
             <div class="field">
               <label for="apIncome">Monthly take-home pay (£)</label>
@@ -192,9 +194,13 @@
             <span class="subtle">Nothing leaves this page. Your plan is calculated in your browser.</span>
             <button class="btn primary" type="submit">Build my autopilot plan</button>
           </div>
-          <div class="result" data-result role="status" aria-live="polite"></div>
-          <p class="disclaimer">Estimates assume a constant APR and no new borrowing. Minimum payments change with the balance; treat the debt timeline as a guide. General education, not regulated advice.</p>
-        </form>
+          </div>
+          <div class="calc-output">
+            <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="disclaimer">Estimates assume a constant APR and no new borrowing. Minimum payments change with the balance; treat the debt timeline as a guide. General education, not regulated advice.</p>
+      </form>
 
         <article class="article-page" id="guide" style="padding-top:14px">
           <div class="kicker">How the rules work</div>

@@ -215,7 +215,9 @@
       <div class="tool-page">
 
       <form class="tool-panel" data-tool="compound" novalidate>
-        <div class="prefill-note" data-prefill-note></div>
+        <div class="calc-layout">
+          <div class="calc-inputs">
+<div class="prefill-note" data-prefill-note></div>
         <div class="tabs" role="tablist" aria-label="Interest type">
           <button class="tab active" type="button" data-mode="compound">Compound interest</button>
           <button class="tab" type="button" data-mode="simple">Simple interest</button>
@@ -242,7 +244,11 @@
           <span class="subtle">Assumes contributions at month-end, rate compounded monthly.</span>
           <button class="btn primary" type="submit">Show my growth</button>
         </div>
-        <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+          <div class="calc-output">
+            <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+        </div>
         <p class="disclaimer">Projections are illustrative. Investment returns are not guaranteed and can be negative.</p>
       </form>
         <article class="article-page" id="guide" style="padding-top:14px">

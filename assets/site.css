@@ -804,3 +804,44 @@ body.nudge-visible .penny-fab{opacity:0;pointer-events:none}
 @media(min-width:700px){.trust-grid{grid-template-columns:repeat(3,1fr)}}
 
 .trust-card span{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:700;color:var(--green-2)}
+
+/* ---------- Calculator workbench (wrapped forms + desktop side-by-side) ---------- */
+.calc-inputs,.calc-output{min-width:0}
+.result-value,.result-stat b,.mini-value{font-variant-numeric:tabular-nums}
+.result{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+@media(min-width:1024px){
+  .tool-page{max-width:1080px}
+  .tool-panel{padding:22px}
+  .tool-panel[data-tool="savings"] .calc-layout,
+  .tool-panel[data-tool="budget"] .calc-layout,
+  .tool-panel[data-tool="emergency"] .calc-layout,
+  .tool-panel[data-tool="energy"] .calc-layout,
+  .tool-panel[data-tool="overpayment"] .calc-layout,
+  .tool-panel[data-tool="compound"] .calc-layout,
+  .tool-panel[data-tool="trip"] .calc-layout,
+  .tool-panel[data-tool="debt"] .calc-layout,
+  .tool-panel[data-tool="invest"] .calc-layout,
+  .tool-panel[data-tool="inflation"] .calc-layout{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:22px;align-items:start;
+  }
+  .tool-panel[data-tool="savings"] .calc-output,
+  .tool-panel[data-tool="budget"] .calc-output,
+  .tool-panel[data-tool="emergency"] .calc-output,
+  .tool-panel[data-tool="energy"] .calc-output,
+  .tool-panel[data-tool="overpayment"] .calc-output,
+  .tool-panel[data-tool="compound"] .calc-output,
+  .tool-panel[data-tool="trip"] .calc-output,
+  .tool-panel[data-tool="debt"] .calc-output,
+  .tool-panel[data-tool="invest"] .calc-output,
+  .tool-panel[data-tool="inflation"] .calc-output{position:sticky;top:88px}
+  .tool-panel[data-tool="savings"] .calc-output .result,
+  .tool-panel[data-tool="budget"] .calc-output .result,
+  .tool-panel[data-tool="emergency"] .calc-output .result,
+  .tool-panel[data-tool="energy"] .calc-output .result,
+  .tool-panel[data-tool="overpayment"] .calc-output .result,
+  .tool-panel[data-tool="compound"] .calc-output .result,
+  .tool-panel[data-tool="trip"] .calc-output .result,
+  .tool-panel[data-tool="debt"] .calc-output .result,
+  .tool-panel[data-tool="invest"] .calc-output .result,
+  .tool-panel[data-tool="inflation"] .calc-output .result{margin-top:0}
+}

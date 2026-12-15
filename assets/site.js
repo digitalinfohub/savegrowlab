@@ -276,6 +276,9 @@
     debt: '/debt-payoff/',
     pace: '/savings-pace/',
     subscriptions: '/subscriptions/',
+    energy: '/tools/energy-cost/',
+    overpayment: '/tools/mortgage-overpayment/',
+    inflation: '/tools/inflation/',
     quiz: '/money-health-check/'
   };
   var NAME = 'Penny';
@@ -330,6 +333,18 @@
       id: 'subscriptions', kw: ['subscription', 'subscriptions', 'netflix', 'spotify', 'recurring', 'direct debit', 'free trial', 'membership'],
       reply: 'Subscriptions are designed to be forgotten. List every recurring payment once, multiply by 12, and cancel the one you would not buy again today.',
       links: [{ label: 'Open the subscription audit', href: TOOL_PAGES.subscriptions }, { label: 'Guide: the subscription audit', href: '/guides/subscription-audit-guide.html' }],
+      chips: []
+    },
+    {
+      id: 'energy', kw: ['energy', 'electricity', 'gas', 'kwh', 'standing charge', 'unit rate', 'tariff', 'ofgem', 'meter reading'],
+      reply: 'An energy bill is usage plus a fixed standing charge, then 5% VAT. Check your kWh and pence-per-kWh rates before switching — the standing charge often decides a close comparison.',
+      links: [{ label: 'Open the energy cost calculator', href: TOOL_PAGES.energy }, { label: 'Guide: cut your energy bills', href: '/guides/cut-energy-bills-uk.html' }],
+      chips: []
+    },
+    {
+      id: 'mortgage', kw: ['mortgage', 'overpay', 'overpayment', 'remortgage', 'early repayment', 'erc', 'home loan'],
+      reply: 'Overpaying cuts interest first, then the term. Check your early repayment charge and annual overpayment allowance before paying extra — most lenders allow a set percentage each year.',
+      links: [{ label: 'Open the mortgage overpayment calculator', href: TOOL_PAGES.overpayment }, { label: 'Guide: mortgage overpayments', href: '/guides/mortgage-overpayments-uk.html' }],
       chips: []
     },
     {
@@ -498,6 +513,9 @@
     subscriptions: 'How many subscriptions are you paying for? I can show the yearly total.',
     challenges: 'How much do you want to save, and by when? A weekly schedule is easier to finish than a monthly intention.',
     pace: 'Several goals competing for the same pay? I can help you choose what to fund first.',
+    energy: 'Want to see what your electricity, gas and standing charge cost each month? Open the energy calculator and enter your kWh.',
+    overpayment: 'Want to know what overpaying your mortgage saves? Enter your balance, rate and term in the overpayment calculator.',
+    inflation: 'Want to see what inflation does to your savings? The inflation calculator shows what a sum will really be worth.',
     quiz: 'Six questions, one score. Want to find the weakest part of your money setup?',
     home: 'What are you saving for? I’ll turn it into a monthly amount in three questions.',
     assistant: 'What are you saving for? Pick a starting point or just type a question.'
@@ -1926,6 +1944,7 @@
     if (!path) return 'home';
     if (path.indexOf('/post/') === 0) return 'post';
     if (path.indexOf('/guides/') === 0) return 'guides';
+    if (path.indexOf('/tools') === 0) return path === '/tools' ? 'tools' : (document.body.getAttribute('data-penny-context') === 'home' ? 'tools' : (document.body.getAttribute('data-penny-context') || 'tools'));
     if (path === '/challenges') return 'challenges';
     if (path === '/autopilot' || path === '/invest') return path.slice(1);
     if (['/budget', '/savemoney', '/emergency-fund', '/compound-interest', '/subscriptions', '/debt-payoff', '/savings-pace', '/trip-budget', '/quickmaths', '/tools'].indexOf(path) !== -1) return 'tools';

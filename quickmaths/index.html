@@ -215,7 +215,9 @@
       <div class="tool-page">
 
       <form class="tool-panel" data-tool="quickmaths" novalidate>
-        <div class="tabs" role="tablist" aria-label="Choose a calculation">
+        <div class="calc-layout">
+          <div class="calc-inputs">
+<div class="tabs" role="tablist" aria-label="Choose a calculation">
           <button class="tab active" type="button" data-qm-tab="split">Split a bill</button>
           <button class="tab" type="button" data-qm-tab="discount">Discount</button>
           <button class="tab" type="button" data-qm-tab="unit">Unit price</button>
@@ -259,7 +261,11 @@
           <span class="subtle">Answers update from the numbers on screen.</span>
           <button class="btn primary" type="submit">Do the maths</button>
         </div>
-        <div class="result" data-result role="status" aria-live="polite" hidden></div>
+          </div>
+          <div class="calc-output">
+            <div class="result" data-result role="status" aria-live="polite" hidden></div>
+          </div>
+        </div>
       </form>
         <article class="article-page" id="guide" style="padding-top:14px">
           <div class="kicker">The guide behind the tool</div>

@@ -125,7 +125,9 @@
       </section>
       <div class="tool-page">
         <form class="tool-panel" data-tool="invest" novalidate>
-          <div class="field-grid">
+        <div class="calc-layout">
+          <div class="calc-inputs">
+<div class="field-grid">
             <div class="field">
               <label for="ivMonthly">Monthly contribution (£)</label>
               <input id="ivMonthly" name="monthly" type="number" min="0" step="10" inputmode="decimal" value="100">
@@ -195,9 +197,13 @@
             <span class="subtle">Illustrative assumptions only. Markets can fall and past returns do not predict future ones.</span>
             <button class="btn primary" type="submit">Show my mix and projection</button>
           </div>
-          <div class="result" data-result role="status" aria-live="polite"></div>
-          <p class="disclaimer">Returns shown are fixed assumptions used for comparison, not forecasts. Fees vary by platform and fund; check the key investor information document before investing. If you are unsure, speak to a regulated adviser.</p>
-        </form>
+          </div>
+          <div class="calc-output">
+            <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="disclaimer">Returns shown are fixed assumptions used for comparison, not forecasts. Fees vary by platform and fund; check the key investor information document before investing. If you are unsure, speak to a regulated adviser.</p>
+      </form>
 
         <article class="article-page" id="guide" style="padding-top:14px">
           <div class="kicker">The thinking behind the tool</div>

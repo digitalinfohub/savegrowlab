@@ -215,7 +215,9 @@
       <div class="tool-page">
 
       <form class="tool-panel" data-tool="trip" novalidate>
-        <div class="prefill-note" data-prefill-note></div>
+        <div class="calc-layout">
+          <div class="calc-inputs">
+<div class="prefill-note" data-prefill-note></div>
         <div class="field-grid">
           <div class="field">
             <label for="tbTransport">Transport (£, whole group)</label>
@@ -250,7 +252,11 @@
           <span class="subtle">Buffer is applied to everything, including food.</span>
           <button class="btn primary" type="submit">Work out my trip budget</button>
         </div>
-        <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+          <div class="calc-output">
+            <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+        </div>
         <p class="disclaimer">Estimates only. Airport parking, visas, insurance and spending money are easy to forget — add them to activities.</p>
       </form>
         <article class="article-page" id="guide" style="padding-top:14px">

@@ -215,7 +215,9 @@
       <div class="tool-page">
 
       <form class="tool-panel" data-tool="emergency" novalidate>
-        <div class="prefill-note" data-prefill-note></div>
+        <div class="calc-layout">
+          <div class="calc-inputs">
+<div class="prefill-note" data-prefill-note></div>
         <div class="field-grid">
           <div class="field">
             <label for="efSaved">Emergency savings (£)</label>
@@ -238,7 +240,11 @@
           <span class="subtle">Counts cash only — not investments or property.</span>
           <button class="btn primary" type="submit">Check my coverage</button>
         </div>
-        <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+          <div class="calc-output">
+            <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+        </div>
         <p class="disclaimer">An emergency fund is insurance, not an investment. Being smaller than ideal is fine; having nothing is not.</p>
       </form>
         <article class="article-page" id="guide" style="padding-top:14px">

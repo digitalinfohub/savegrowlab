@@ -121,7 +121,7 @@
      crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-5443646750699471">
 </head>
-<body data-penny-context="home">
+<body data-penny-context="overpayment">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -173,7 +173,9 @@
       <div class="tool-page">
 
       <form class="tool-panel" data-tool="overpayment" novalidate>
-        <div class="prefill-note" data-prefill-note></div>
+        <div class="calc-layout">
+          <div class="calc-inputs">
+<div class="prefill-note" data-prefill-note></div>
         <div class="field-grid">
           <div class="field">
             <label for="moBalance">Balance outstanding (£)</label>
@@ -196,7 +198,11 @@
           <span class="subtle">Check your early repayment allowance before paying extra.</span>
           <button class="btn primary" type="submit">Compare the two paths</button>
         </div>
-        <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+          <div class="calc-output">
+            <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+        </div>
         <p class="disclaimer">Assumes a fixed rate for the whole term and interest charged monthly. Real mortgages recalculate on rate changes, so treat this as a comparison, not a statement.</p>
       </form>
 

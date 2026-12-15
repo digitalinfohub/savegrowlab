@@ -121,7 +121,7 @@
      crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-5443646750699471">
 </head>
-<body data-penny-context="home">
+<body data-penny-context="energy">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -173,7 +173,9 @@
       <div class="tool-page">
 
       <form class="tool-panel" data-tool="energy" novalidate>
-        <div class="prefill-note" data-prefill-note></div>
+        <div class="calc-layout">
+          <div class="calc-inputs">
+<div class="prefill-note" data-prefill-note></div>
         <div class="field-grid">
           <div class="field">
             <label for="enElec">Electricity used (kWh per month)</label>
@@ -204,7 +206,11 @@
           <span class="subtle">Use figures from your latest bill or your tariff's unit rate.</span>
           <button class="btn primary" type="submit">Work out my bill</button>
         </div>
-        <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+          <div class="calc-output">
+            <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+        </div>
         <p class="disclaimer">Estimates only. Your supplier's rounding, seasonal usage and any discounts will change the final figure.</p>
       </form>
 

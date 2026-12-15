@@ -215,7 +215,9 @@
       <div class="tool-page">
 
       <form class="tool-panel" data-tool="pace" novalidate>
-        <div class="field-grid">
+        <div class="calc-layout">
+          <div class="calc-inputs">
+<div class="field-grid">
           <div class="field">
             <label for="spBudget">Monthly amount you can save (£)</label>
             <input id="spBudget" name="budget" type="number" min="0" step="10" inputmode="decimal" value="300">
@@ -231,7 +233,11 @@
           <span class="subtle">Each goal is calculated separately, then added up.</span>
           <button class="btn primary" type="submit">Compare my goals</button>
         </div>
-        <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+          <div class="calc-output">
+            <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+        </div>
       </form>
         <article class="article-page" id="guide" style="padding-top:14px">
           <div class="kicker">The guide behind the tool</div>
