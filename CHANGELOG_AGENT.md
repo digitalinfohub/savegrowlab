@@ -27,6 +27,11 @@ A compact record of each improvement cycle so future work does not repeat topics
 - New post: [The Tax-Year-End Money Checklist: 10 Jobs Before 5 April](/post/tax-year-end-money-checklist.html). Covers 2026/27 ISA, pension, CGT, dividend, savings and Marriage Allowance figures, tax-code checks, Self Assessment timing, April 2027 changes and a device-saved checklist (`data-checklist="tax-year-end"`); BlogPosting, BreadcrumbList and FAQPage schema. Registered in `/blog/`, homepage highlights, Penny (`taxyearend` rule), `sitemap.xml` and `sw.js` (`sgl-v19`). Post count is now 14.
 - Site updates log and review log entries added.
 
+**Audit fixes**
+- Corrected take-home tool plan labels and notes for Northern Ireland and Wales, combined-plan guidance and payroll-rounding example; aligned the student loan guide's annual rounding example.
+- Fixed tax-year-end post wording on CGT banding, the pension annual allowance versus 100% of earnings relief cap, dividend banding and property-rate scope; added Making Tax Digital for Income Tax deadlines.
+- Corrected compound-interest social image alts, fixed the blog featured image alt, and removed unused table wrappers from the three new pages. Service worker cache bumped to `sgl-v20`.
+
 ## Cycle — 15 December 2026
 
 **Phase 1 · Audit and bug fixes**

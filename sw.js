@@ -1,5 +1,5 @@
 /* SaveGrow Lab service worker — offline shell + fresh-first pages */
-const CACHE = 'sgl-v19';
+const CACHE = 'sgl-v20';
 const CORE = [
   '/', '/tools/', '/guides/', '/blog/', '/editorial-standards.html', '/updates.html',
   '/autopilot/', '/invest/', '/challenges/', '/savemoney/', '/budget/', '/emergency-fund/',

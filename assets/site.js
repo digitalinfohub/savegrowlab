@@ -450,7 +450,7 @@
     },
     {
       id: 'taxyearend', kw: ['tax year end', 'tax-year-end', 'before 5 april', 'before april', 'use it or lose it', 'isa allowance', 'pension annual allowance', 'tax year', 'tax year checklist'],
-      reply: 'The 2026/27 tax year ends on 5 April 2027. Check your ISA allowance (£20,000), pension annual allowance (£60,000 or 100% of earnings), Capital Gains Tax exempt amount (£3,000), dividend allowance (£500) and Marriage Allowance (£1,260) before then. Unused ISA, CGT and dividend allowances do not carry forward.',
+      reply: 'The 2026/27 tax year ends on 5 April 2027. Check your ISA allowance (£20,000), pension annual allowance (£60,000), Capital Gains Tax exempt amount (£3,000), dividend allowance (£500) and Marriage Allowance (£1,260) before then. Unused ISA, CGT and dividend allowances do not carry forward.',
       links: [{ label: 'Read the tax-year-end checklist', href: '/post/tax-year-end-money-checklist.html' }, { label: 'Guide: Cash ISA vs Stocks & Shares ISA', href: '/guides/cash-isa-vs-stocks-and-shares-isa.html' }, { label: 'Open the take-home pay calculator', href: TOOL_PAGES.takehome }],
       chips: []
     }
