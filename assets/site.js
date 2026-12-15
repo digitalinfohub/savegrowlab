@@ -42,6 +42,25 @@
     return Number.isFinite(n) ? n : NaN;
   }
   function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+  var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function focusable(container) {
+    return $$(FOCUSABLE, container).filter(function (el) {
+      return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    });
+  }
+  function trapTab(e, container) {
+    if (e.key !== 'Tab') return;
+    var items = focusable(container);
+    if (!items.length) { e.preventDefault(); return; }
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (document.activeElement === last || !container.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+  }
+  function scrollSoft(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  }
 
   /* ---------- toast ---------- */
   var toastEl;
@@ -66,21 +85,26 @@
     var openBtn = $('#menuBtn');
     var closeBtn = $('#navClose');
     if (!drawer) return;
+    var lastFocus = null;
     function open() {
+      lastFocus = document.activeElement;
       drawer.classList.add('open');
       document.body.classList.add('no-scroll');
       if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
-      var first = $('a, button', drawer);
+      var first = focusable(drawer)[0] || $('a, button', drawer);
       if (first) first.focus();
     }
     function close() {
       drawer.classList.remove('open');
       document.body.classList.remove('no-scroll');
-      if (openBtn) { openBtn.setAttribute('aria-expanded', 'false'); openBtn.focus(); }
+      if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+      var back = lastFocus && document.contains(lastFocus) && typeof lastFocus.focus === 'function' ? lastFocus : openBtn;
+      if (back) back.focus();
     }
     if (openBtn) openBtn.addEventListener('click', open);
     if (closeBtn) closeBtn.addEventListener('click', close);
     drawer.addEventListener('click', function (e) { if (e.target === drawer) close(); });
+    drawer.addEventListener('keydown', function (e) { if (drawer.classList.contains('open')) trapTab(e, drawer); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) close(); });
   }
   SG.toggleMenu = setupNav;
@@ -115,7 +139,7 @@
         var help = $('#installHelp');
         if (help) {
           help.classList.add('open');
-          help.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          scrollSoft(help);
         }
         toast('Open your browser menu and choose “Add to Home Screen”.');
       });
@@ -762,20 +786,31 @@
   }
 
   /* Floating launcher + panel */
-  var panelRoot, panelPressed;
+  var panelRoot, panelPressed, panelLastFocus = null;
   function ensurePanel() {
     if (panelRoot) return panelRoot;
     var panel = document.createElement('div');
     panel.className = 'penny-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', 'Ask Penny, the SaveGrow money assistant');
     panel.innerHTML = '<div class="penny-panel-inner penny" data-penny-floating></div>';
     document.body.appendChild(panel);
     panel.addEventListener('click', function (e) { if (e.target === panel) closePanel(); });
+    panel.addEventListener('keydown', function (e) { if (panel.classList.contains('open')) trapTab(e, panel); });
     panelRoot = panel;
     createPenny($('[data-penny-floating]', panel), { panel: true });
     return panel;
   }
   function openPenny() {
     ensurePanel();
+    panelLastFocus = document.activeElement;
+    $$('.nudge.show').forEach(function (el) {
+      var close = $('[data-nudge-close]', el);
+      if (close) close.click(); else el.classList.remove('show');
+    });
+    var pop = $('.penny-pop.open');
+    if (pop) pop.classList.remove('open');
     panelRoot.classList.add('open');
     document.body.classList.add('no-scroll');
     setTimeout(function () {
@@ -787,11 +822,16 @@
     if (!panelRoot) return;
     panelRoot.classList.remove('open');
     document.body.classList.remove('no-scroll');
+    var back = panelLastFocus && document.contains(panelLastFocus) && typeof panelLastFocus.focus === 'function' ? panelLastFocus : null;
+    if (back) back.focus();
   }
   SG.openPenny = openPenny;
   SG.closePenny = closePanel;
 
   function setupPenny() {
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panelRoot && panelRoot.classList.contains('open')) closePanel();
+    });
     // Delegated so buttons rendered later (saved plan card, etc.) still work.
     document.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-open-penny]');
@@ -1863,6 +1903,64 @@
     });
   }
 
+  function resultSummary(box) {
+    var lines = [];
+    var labelEl = $('.result-label', box);
+    var valueEl = $('.result-value', box);
+    if (labelEl && valueEl) lines.push(labelEl.textContent.trim() + ': ' + valueEl.textContent.replace(/\s+/g, ' ').trim());
+    else if (valueEl) lines.push(valueEl.textContent.replace(/\s+/g, ' ').trim());
+    var meta = $('.result-meta', box);
+    if (meta) lines.push(meta.textContent.replace(/\s+/g, ' ').trim());
+    $$('.result-grid .result-stat, .stat-strip > div', box).forEach(function (item) {
+      var parts = [];
+      Array.prototype.forEach.call(item.children, function (child) {
+        var t = child.textContent.replace(/\s+/g, ' ').trim();
+        if (t) parts.push(t);
+      });
+      if (parts.length) lines.push(parts.join(' '));
+    });
+    var mini = $('.mini-note', box);
+    if (mini && mini.textContent.trim()) lines.push(mini.textContent.replace(/\s+/g, ' ').trim());
+    var legend = $('.chart-legend', box);
+    if (legend) {
+      var legendParts = $$('span', legend).map(function (s) { return s.textContent.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+      if (legendParts.length) lines.push(legendParts.join(' → '));
+    }
+    if (!lines.length) lines.push(box.textContent.replace(/\s+/g, ' ').trim());
+    lines.push('');
+    lines.push('Calculated with SaveGrow Lab: ' + location.href.split('?')[0].split('#')[0]);
+    return lines.join('\n');
+  }
+  function copyResultText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  function setupResultTools() {
+    $$('[data-tool]').forEach(function (form) {
+      var box = $('[data-result]', form);
+      if (!box || box.parentNode.querySelector('[data-copy-result]')) return;
+      var bar = document.createElement('div');
+      bar.className = 'result-tools';
+      bar.innerHTML = '<button type="button" class="btn ghost sm" data-copy-result>⧉ Copy result</button>';
+      box.parentNode.insertBefore(bar, box.nextSibling);
+      var btn = $('[data-copy-result]', bar);
+      btn.addEventListener('click', function () {
+        var empty = box.hidden || box.classList.contains('error') || !box.textContent.trim();
+        if (empty) { toast('Enter your numbers first, then copy the result.'); return; }
+        copyResultText(resultSummary(box)).then(function () { toast('Result copied.'); }, function () { toast('Could not copy automatically — select the result text and copy it.'); });
+      });
+    });
+  }
+
   /* ---------- money health check ---------- */
   function setupQuiz() {
     var form = $('[data-quiz]');
@@ -1890,7 +1988,7 @@
       var missing = fieldsets.filter(function (f) { return !f.querySelector('input:checked'); });
       if (missing.length) {
         toast('Answer all six questions — it takes about a minute.');
-        missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        scrollSoft(missing[0]);
         return;
       }
       var score = fieldsets.reduce(function (sum, f) {
@@ -1912,7 +2010,7 @@
         '<a href="/savemoney/">Build a savings plan</a>' +
         '<a href="/guides/payday-routine.html">Set up a payday routine</a>' +
         '</div>';
-      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      scrollSoft(result);
       store.set('health', { score: pct, band: band, date: dateKey() });
     });
   }
@@ -2011,7 +2109,7 @@
       var subject = encodeURIComponent('SaveGrow Lab enquiry from ' + name.value.trim());
       var body = encodeURIComponent(message.value.trim() + '\n\nFrom: ' + name.value.trim() + ' <' + email.value.trim() + '>');
       window.location.href = 'mailto:services@digitalinfohub.net?subject=' + subject + '&body=' + body;
-      if (success) { success.classList.add('open'); success.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      if (success) { success.classList.add('open'); scrollSoft(success); }
       toast('Opening your email app…');
     });
   }
@@ -2152,6 +2250,7 @@
     renderPlan();
     setupPenny();
     setupTools();
+    setupResultTools();
     setupQuiz();
     setupGlossary();
     setupChecklists();
