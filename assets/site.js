@@ -161,7 +161,7 @@
   var TIPS = [
     'Move <strong>1% of your pay</strong> to savings the day it lands. One percent is invisible in your spending but real in your account.',
     'A subscription you have forgotten about still charges you. Cancel one today and put the amount toward your goal.',
-    'Before any non-essential over £30, wait <strong>24 hours</strong>. The urge usually fades; the money stays.',
+    'Before any non-essential over £30, wait <strong>48 hours</strong>. The urge usually fades; the money stays.',
     'Name your savings account after the thing you want. “Holiday fund” is harder to raid than “Savings”.',
     'Rounding up purchases is a nice bonus, but a <strong>standing order</strong> is what actually builds the balance.',
     'Check your bank app for one recurring charge you do not recognise. That is found money.',
@@ -201,7 +201,8 @@
       for (var i = 6; i >= 0; i--) {
         var d = new Date(Date.now() - i * 86400000);
         var k = dateKey(d);
-        var done = k === dateKey() || (s.done || []).indexOf(k) !== -1;
+        var doneList = Array.isArray(s.done) ? s.done : [];
+        var done = k === dateKey() || doneList.indexOf(k) !== -1;
         days.push('<span class="streak-day' + (done ? ' done' : '') + (i === 0 ? ' today' : '') + '" title="' + k + '">' +
           ['S', 'M', 'T', 'W', 'T', 'F', 'S'][d.getDay()] + '</span>');
       }
@@ -218,7 +219,7 @@
       btn.addEventListener('click', function () {
         var today = dateKey();
         var s2 = store.get('streak', { count: 0, best: 0, last: null, done: [] });
-        s2.done = s2.done || [];
+        s2.done = Array.isArray(s2.done) ? s2.done : [];
         if (s2.done.indexOf(today) === -1) s2.done.push(today);
         store.set('streak', s2);
         btn.disabled = true;
@@ -363,7 +364,7 @@
     },
     {
       id: 'privacy', kw: ['privacy', 'data', 'cookie', 'tracking', 'safe', 'store my'],
-      reply: 'No account, no upload: calculator numbers never leave your device. Your saved plan and streak live in your browser’s local storage, and you can clear them any time. Adverts are served by Google AdSense, and they only load if you accept advertising cookies in the banner.',
+      reply: 'No account, no upload: calculator numbers never leave your device. Your saved plan and streak live in your browser’s local storage, and you can clear them any time. Advertising comes from Google AdSense, which shows a consent message, and a second network that serves ads from bauval.org — the privacy policy explains the cookies and your choices.',
       links: [{ label: 'Read the privacy policy', href: '/privacy-policy.html' }],
       chips: []
     },
@@ -469,7 +470,10 @@
         if (pay <= bal * rate) {
           return { text: 'At ' + gbp0(pay) + ' a month the interest alone is ' + gbp0(bal * rate) + ', so the balance never falls. Even £25 more a month changes the outcome.', links: [{ label: 'Open the debt payoff planner', href: '/debt-payoff/' }], chips: ['Try a bigger payment'] };
         }
-        while (bal > 0 && months < 720) { var add = bal * rate; interest += add; bal = bal + add - pay; months++; }
+        while (bal > 0.01 && months < 720) { var add = bal * rate; interest += add; bal = bal + add - pay; months++; }
+        if (bal > 0.01) {
+          return { text: 'At ' + gbp0(pay) + ' a month, this balance would take more than 60 years to clear. A bigger monthly payment cuts both the time and the interest sharply.', links: [{ label: 'Open the debt payoff planner', href: '/debt-payoff/' }], chips: ['Try a bigger payment'] };
+        }
         return {
           text: 'Debt-free in about <strong>' + months + ' months</strong>, paying <strong>' + gbp0(interest) + '</strong> in interest along the way. Adding even £50 a month cuts both numbers sharply.',
           links: [
@@ -625,7 +629,7 @@
         'plan my debt payoff': ['debt']
       };
       if (lower === 'just looking') {
-        bot({ text: 'That is allowed. Here is the least effortful place to start: the money health check takes about a minute and tells you the one thing worth fixing first.', links: [{ label: 'Take the money health check', href: '/money-health-check/' }, { label: 'See all ten tools', href: '/tools/' }], chips: ['Build my plan', 'Emergency fund', 'Budget my pay'] });
+        bot({ text: 'That is allowed. Here is the least effortful place to start: the money health check takes about a minute and tells you the one thing worth fixing first.', links: [{ label: 'Take the money health check', href: '/money-health-check/' }, { label: 'See all the free tools', href: '/tools/' }], chips: ['Build my plan', 'Emergency fund', 'Budget my pay'] });
         return;
       }
       if (shortcuts[lower]) {
@@ -841,8 +845,11 @@
     var touched = false;
     params.forEach(function (value, key) {
       if (key === 'label') return;
-      var input = form.querySelector('[name="' + key + '"]');
-      if (input && value !== '') { input.value = value; touched = true; }
+      var input = form.elements ? form.elements.namedItem(key) : null;
+      if (input && typeof input.value === 'string' && input.type !== 'submit' && input.type !== 'button' && value !== '') {
+        input.value = value;
+        touched = true;
+      }
     });
     var note = document.querySelector('[data-prefill-note]');
     if (note && touched) {
@@ -858,12 +865,17 @@
       applyQuery(form);
       function calc() {
         var target = readField(form, 'target');
-        var saved = readField(form, 'saved') || 0;
+        var savedRaw = readField(form, 'saved');
+        var saved = Number.isFinite(savedRaw) ? savedRaw : 0;
         var months = readField(form, 'months');
         var monthly = readField(form, 'monthly');
-        var rate = readField(form, 'rate') || 0;
+        var rateRaw = readField(form, 'rate');
+        var rate = Number.isFinite(rateRaw) ? rateRaw : 0;
         if (!Number.isFinite(target) || target <= 0) return errorBox(box, 'Enter a savings target above £0.');
-        if (!Number.isFinite(months) || months < 1) return errorBox(box, 'Enter how many months you have (at least 1).');
+        if (saved < 0) return errorBox(box, 'Already saved cannot be negative — enter £0 if you are starting fresh.');
+        if (!Number.isFinite(months) || months < 1 || months > 1200) return errorBox(box, 'Enter how many months you have (between 1 and 1200).');
+        if (Number.isFinite(monthly) && monthly < 0) return errorBox(box, 'Monthly saving cannot be negative.');
+        if (rate < 0 || rate > 50) return errorBox(box, 'Enter an annual interest rate between 0% and 50%.');
         months = Math.max(1, Math.round(months));
         if (saved >= target) {
           headingText(box, 'Goal already funded', gbp(target), 'Your balance already meets the target. Name the next goal so the money keeps a purpose.',
@@ -876,6 +888,7 @@
         if (mRate > 0) needed = (target - saved * Math.pow(1 + mRate, months)) * mRate / (Math.pow(1 + mRate, months) - 1);
         else needed = (target - saved) / months;
         needed = Math.max(0, needed);
+        if (!Number.isFinite(needed)) return errorBox(box, 'Those numbers are too large to calculate. Try a smaller target or rate.');
         var remaining = target - saved;
         var monthsAtPace = Number.isFinite(monthly) && monthly > 0
           ? (mRate > 0 ? Math.ceil(Math.log((monthly + (target * mRate)) / ((saved * mRate) + monthly)) / Math.log(1 + mRate)) : Math.ceil(remaining / monthly))
@@ -923,10 +936,13 @@
       function calc() {
         var saved = readField(form, 'saved');
         var costs = readField(form, 'costs');
-        var target = readField(form, 'target') || 3;
+        var targetRaw = readField(form, 'target');
+        var target = Number.isFinite(targetRaw) ? targetRaw : 3;
         var monthly = readField(form, 'monthly');
         if (!Number.isFinite(costs) || costs <= 0) return errorBox(box, 'Enter your essential monthly costs above £0.');
         if (!Number.isFinite(saved) || saved < 0) return errorBox(box, 'Enter what you currently have saved (0 is fine).');
+        if (target < 1 || target > 60) return errorBox(box, 'Choose a target of between 1 and 60 months.');
+        if (Number.isFinite(monthly) && monthly < 0) return errorBox(box, 'Monthly saving cannot be negative.');
         var coverage = saved / costs;
         var goal = costs * target;
         var gap = Math.max(0, goal - saved);
@@ -950,9 +966,11 @@
         var elecRate = readField(form, 'elecRate');
         var gasRate = readField(form, 'gasRate');
         var standing = readField(form, 'standing');
-        var rise = readField(form, 'rise') || 0;
+        var riseRaw = readField(form, 'rise');
+        var rise = Number.isFinite(riseRaw) ? riseRaw : 0;
         if (!Number.isFinite(elec) || elec < 0 || !Number.isFinite(gas) || gas < 0) return errorBox(box, 'Enter your monthly usage in kWh — 0 is fine for a fuel you do not use.');
-        if (!Number.isFinite(elecRate) || !Number.isFinite(gasRate) || !Number.isFinite(standing)) return errorBox(box, 'Enter your unit rates and standing charge in pence.');
+        if (!Number.isFinite(elecRate) || !Number.isFinite(gasRate) || !Number.isFinite(standing) || elecRate < 0 || gasRate < 0 || standing < 0) return errorBox(box, 'Enter unit rates and a standing charge of 0p or more.');
+        if (rise < 0 || rise > 200) return errorBox(box, 'Enter a price rise between 0% and 200%.');
         var days = 365 / 12;
         var usage = (elec * elecRate + gas * gasRate) / 100;
         var fixed = standing / 100 * days;
@@ -976,10 +994,12 @@
         var balance = readField(form, 'balance');
         var rate = readField(form, 'rate');
         var years = readField(form, 'years');
-        var extra = readField(form, 'extra') || 0;
+        var extraRaw = readField(form, 'extra');
+        var extra = Number.isFinite(extraRaw) ? extraRaw : 0;
         if (!Number.isFinite(balance) || balance <= 0) return errorBox(box, 'Enter the mortgage balance you still owe.');
-        if (!Number.isFinite(rate) || rate < 0) return errorBox(box, 'Enter an interest rate of 0% or more.');
-        if (!Number.isFinite(years) || years < 1) return errorBox(box, 'Enter the years left on the term (at least 1).');
+        if (!Number.isFinite(rate) || rate < 0 || rate > 25) return errorBox(box, 'Enter an interest rate between 0% and 25%.');
+        if (!Number.isFinite(years) || years < 1 || years > 40) return errorBox(box, 'Enter the years left on the term (between 1 and 40).');
+        if (extra < 0) return errorBox(box, 'An overpayment cannot be negative.');
         years = Math.min(40, years);
         var r = rate / 100 / 12;
         var n = Math.round(years * 12);
@@ -1018,14 +1038,17 @@
       var tabs = $$('[data-mode]', form);
       applyQuery(form);
       function calc() {
-        var principal = readField(form, 'principal') || 0;
-        var monthly = readField(form, 'monthly') || 0;
+        var principalRaw = readField(form, 'principal');
+        var principal = Number.isFinite(principalRaw) ? principalRaw : 0;
+        var monthlyRaw = readField(form, 'monthly');
+        var monthly = Number.isFinite(monthlyRaw) ? monthlyRaw : 0;
         var rate = readField(form, 'rate');
         var years = readField(form, 'years');
         var mode = form.querySelector('[data-mode].active');
         mode = mode ? mode.getAttribute('data-mode') : 'compound';
-        if (!Number.isFinite(rate) || rate < 0) return errorBox(box, 'Enter an annual interest rate of 0% or more.');
-        if (!Number.isFinite(years) || years < 1) return errorBox(box, 'Enter a number of years (at least 1).');
+        if (principal < 0 || monthly < 0) return errorBox(box, 'Starting amount and monthly contribution cannot be negative.');
+        if (!Number.isFinite(rate) || rate < 0 || rate > 50) return errorBox(box, 'Enter an annual interest rate between 0% and 50%.');
+        if (!Number.isFinite(years) || years < 1 || years > 60) return errorBox(box, 'Enter a number of years between 1 and 60.');
         years = Math.min(60, years);
         var months = Math.round(years * 12);
         var total = principal;
@@ -1043,6 +1066,7 @@
           }
         }
         var contributed = principal + monthly * months;
+        if (!Number.isFinite(total) || !Number.isFinite(contributed)) return errorBox(box, 'Those numbers are too large to project. Try a smaller amount, rate or term.');
         var growth = total - contributed;
         var max = Math.max.apply(null, points) || 1;
         var bars = points.map(function (p, idx) {
@@ -1083,10 +1107,13 @@
         var food = readField(form, 'food') || 0;
         var days = readField(form, 'days');
         var activities = readField(form, 'activities') || 0;
-        var people = readField(form, 'people') || 1;
+        var peopleRaw = readField(form, 'people');
+        var people = Number.isFinite(peopleRaw) ? peopleRaw : 1;
         var bufferPct = readField(form, 'buffer');
-        if (!Number.isFinite(days) || days < 1) return errorBox(box, 'Enter how many days the trip lasts.');
-        if (!Number.isFinite(bufferPct) || bufferPct < 0) return errorBox(box, 'Enter a buffer percentage (10–15% is sensible).');
+        if (transport < 0 || accommodation < 0 || food < 0 || activities < 0) return errorBox(box, 'Costs cannot be negative.');
+        if (!Number.isFinite(days) || days < 1 || days > 365) return errorBox(box, 'Enter how many days the trip lasts (1 to 365).');
+        if (people < 1) return errorBox(box, 'Enter at least one traveller.');
+        if (!Number.isFinite(bufferPct) || bufferPct < 0 || bufferPct > 100) return errorBox(box, 'Enter a buffer percentage between 0% and 100% (10–15% is sensible).');
         people = Math.max(1, people);
         var foodTotal = food * days * people;
         var base = transport + accommodation + foodTotal + activities;
@@ -1123,9 +1150,12 @@
         if (mode === 'split') {
           var total = readField(form, 'bill');
           var people = readField(form, 'people');
-          var tip = readField(form, 'tip') || 0;
+          var tipRaw = readField(form, 'tip');
+          var tip = Number.isFinite(tipRaw) ? tipRaw : 0;
           if (!Number.isFinite(total) || total <= 0) return errorBox(box, 'Enter the bill total.');
           if (!Number.isFinite(people) || people < 1) return errorBox(box, 'Enter at least one person.');
+          if (tip < 0 || tip > 100) return errorBox(box, 'Enter a tip between 0% and 100%.');
+          people = Math.max(1, Math.round(people));
           var tipAmt = total * tip / 100;
           var withTip = total + tipAmt;
           headingText(box, 'Each person pays', gbp(withTip / people),
@@ -1134,9 +1164,11 @@
         } else if (mode === 'discount') {
           var price = readField(form, 'price');
           var off = readField(form, 'off');
-          var extra = readField(form, 'extra') || 0;
+          var extraRaw = readField(form, 'extra');
+          var extra = Number.isFinite(extraRaw) ? extraRaw : 0;
           if (!Number.isFinite(price) || price <= 0) return errorBox(box, 'Enter the original price.');
           if (!Number.isFinite(off) || off < 0 || off > 100) return errorBox(box, 'Enter a discount between 0 and 100%.');
+          if (extra < 0 || extra > 100) return errorBox(box, 'Enter the extra discount between 0% and 100%.');
           var afterFirst = price * (1 - off / 100);
           var final = afterFirst * (1 - extra / 100);
           headingText(box, 'You pay', gbp(final),
@@ -1181,10 +1213,12 @@
         var balance = readField(form, 'balance');
         var apr = readField(form, 'apr');
         var payment = readField(form, 'payment');
-        var extra = readField(form, 'extra') || 0;
+        var extraRaw = readField(form, 'extra');
+        var extra = Number.isFinite(extraRaw) ? extraRaw : 0;
         if (!Number.isFinite(balance) || balance <= 0) return errorBox(box, 'Enter the balance you want to clear.');
-        if (!Number.isFinite(apr) || apr < 0) return errorBox(box, 'Enter an APR of 0% or more.');
+        if (!Number.isFinite(apr) || apr < 0 || apr > 200) return errorBox(box, 'Enter an APR between 0% and 200%.');
         if (!Number.isFinite(payment) || payment <= 0) return errorBox(box, 'Enter what you can pay each month.');
+        if (extra < 0) return errorBox(box, 'The extra payment cannot be negative.');
         var base = simulate(balance, apr, payment);
         if (!base.cleared) return errorBox(box, 'At ' + gbp(payment) + ' a month the interest is ' + gbp(balance * apr / 100 / 12) + ', so the balance never falls. Increase the payment.');
         var boost = simulate(balance, apr, payment + extra);
@@ -1204,17 +1238,19 @@
       var box = $('[data-result]', form);
       var rows = $('[data-pace-rows]', form);
       var addBtn = $('[data-add-row]', form);
+      var rowSeq = 0;
       function rowTemplate(name, target, months) {
         var div = document.createElement('div');
+        var id = 'paceRow' + (++rowSeq);
         div.className = 'dyn-row';
         div.setAttribute('data-pace-row', '');
         div.innerHTML =
-          '<div class="field"><label>Goal name</label><input type="text" name="name" value="' + esc(name) + '" maxlength="30"></div>' +
-          '<div class="field"><label>Target (£)</label><input type="number" name="target" min="0" step="10" inputmode="decimal" value="' + target + '"></div>' +
-          '<div class="field"><label>Saved (£)</label><input type="number" name="saved" min="0" step="10" inputmode="decimal" value="0"></div>' +
-          '<div class="field"><label>Months</label><input type="number" name="months" min="1" step="1" inputmode="numeric" value="' + months + '"></div>' +
-          '<div class="field"><label>Rate %</label><input type="number" name="rate" min="0" step="0.1" inputmode="decimal" value="0"></div>' +
-          '<button type="button" class="btn secondary sm remove" data-remove-row>Remove</button>';
+          '<div class="field"><label for="' + id + 'Name">Goal name</label><input id="' + id + 'Name" type="text" name="name" value="' + esc(name) + '" maxlength="30"></div>' +
+          '<div class="field"><label for="' + id + 'Target">Target (£)</label><input id="' + id + 'Target" type="number" name="target" min="0" step="10" inputmode="decimal" value="' + target + '"></div>' +
+          '<div class="field"><label for="' + id + 'Saved">Saved (£)</label><input id="' + id + 'Saved" type="number" name="saved" min="0" step="10" inputmode="decimal" value="0"></div>' +
+          '<div class="field"><label for="' + id + 'Months">Months</label><input id="' + id + 'Months" type="number" name="months" min="1" step="1" inputmode="numeric" value="' + months + '"></div>' +
+          '<div class="field"><label for="' + id + 'Rate">Rate %</label><input id="' + id + 'Rate" type="number" name="rate" min="0" step="0.1" inputmode="decimal" value="0"></div>' +
+          '<button type="button" class="btn secondary sm remove" data-remove-row aria-label="Remove ' + esc(name) + ' goal">Remove</button>';
         return div;
       }
       function addRow() {
@@ -1233,24 +1269,29 @@
       rows.appendChild(rowTemplate('Emergency top-up', 1000, 8));
       rows.appendChild(rowTemplate('Car repairs', 900, 6));
 
-      bindSubmit(form, function () {
+            function calc() {
         var budget = readField(form, 'budget');
         if (!Number.isFinite(budget) || budget <= 0) return errorBox(box, 'Enter how much you can save each month.');
         var goals = [];
-        $$('[data-pace-row]', rows).forEach(function (row) {
+        var rowEls = $$('[data-pace-row]', rows);
+        for (var ri = 0; ri < rowEls.length; ri++) {
+          var row = rowEls[ri];
           var name = row.querySelector('[name="name"]').value.trim() || 'Goal';
           var target = toNum(row.querySelector('[name="target"]').value);
           var saved = toNum(row.querySelector('[name="saved"]').value) || 0;
           var months = toNum(row.querySelector('[name="months"]').value);
           var rate = toNum(row.querySelector('[name="rate"]').value) || 0;
-          if (!Number.isFinite(target) || target <= 0 || !Number.isFinite(months) || months < 1) return;
+          if (!Number.isFinite(target) || target <= 0 || !Number.isFinite(months) || months < 1 || months > 600) return errorBox(box, 'Check goal ' + (ri + 1) + ': enter a target above £0 and a timeline of 1 to 600 months.');
+          if (saved < 0) return errorBox(box, 'Check goal ' + (ri + 1) + ': saved cannot be negative.');
+          if (rate < 0 || rate > 50) return errorBox(box, 'Check goal ' + (ri + 1) + ': enter a rate between 0% and 50%.');
+          months = Math.round(months);
           var remaining = Math.max(0, target - saved);
           var mRate = rate / 100 / 12;
           var monthly = mRate > 0
             ? remaining * mRate / (1 - Math.pow(1 + mRate, -months))
             : remaining / months;
           goals.push({ name: name, target: target, saved: saved, months: months, monthly: Math.max(0, monthly) });
-        });
+        }
         if (!goals.length) return errorBox(box, 'Add at least one goal with a target and a timeline.');
         var total = goals.reduce(function (sum, g) { return sum + g.monthly; }, 0);
         var over = total - budget;
@@ -1267,22 +1308,26 @@
           '<div class="result-meta">Against a budget of ' + gbp(budget) + '. ' + verdict + ' Biggest commitment: ' + esc(biggest.name) + '.</div>' +
           '<div class="result-grid">' + rowsHtml + '</div>' +
           '<div class="next-step">Fund in order: emergency buffer first, then deadlines. <a href="/guides/how-to-save-money.html">Build the habit</a>.</div>';
-      });
+      }
+      bindSubmit(form, calc);
+      calc();
     },
 
     subscriptions: function (form) {
       var box = $('[data-result]', form);
       var rows = $('[data-sub-rows]', form);
       var addBtn = $('[data-add-sub]', form);
+      var subSeq = 0;
       function rowTemplate(name, cost, cycle) {
         var div = document.createElement('div');
+        var id = 'subRow' + (++subSeq);
         div.className = 'dyn-row';
         div.setAttribute('data-sub-row', '');
         div.innerHTML =
-          '<div class="field"><label>Subscription</label><input type="text" name="name" value="' + esc(name) + '" maxlength="30"></div>' +
-          '<div class="field"><label>Cost (£)</label><input type="number" name="cost" min="0" step="0.01" inputmode="decimal" value="' + cost + '"></div>' +
-          '<div class="field"><label>Billing</label><select name="cycle"><option value="month"' + (cycle === 'month' ? ' selected' : '') + '>Per month</option><option value="year"' + (cycle === 'year' ? ' selected' : '') + '>Per year</option></select></div>' +
-          '<button type="button" class="btn secondary sm remove" data-remove-sub>Remove</button>';
+          '<div class="field"><label for="' + id + 'Name">Subscription</label><input id="' + id + 'Name" type="text" name="name" value="' + esc(name) + '" maxlength="30"></div>' +
+          '<div class="field"><label for="' + id + 'Cost">Cost (£)</label><input id="' + id + 'Cost" type="number" name="cost" min="0" step="0.01" inputmode="decimal" value="' + cost + '"></div>' +
+          '<div class="field"><label for="' + id + 'Cycle">Billing</label><select id="' + id + 'Cycle" name="cycle"><option value="month"' + (cycle === 'month' ? ' selected' : '') + '>Per month</option><option value="year"' + (cycle === 'year' ? ' selected' : '') + '>Per year</option></select></div>' +
+          '<button type="button" class="btn secondary sm remove" data-remove-sub aria-label="Remove ' + esc(name) + ' subscription">Remove</button>';
         return div;
       }
       if (addBtn) addBtn.addEventListener('click', function () { rows.appendChild(rowTemplate('New subscription', 10, 'month')); });
@@ -1294,7 +1339,7 @@
       rows.appendChild(rowTemplate('Music', 11.99, 'month'));
       rows.appendChild(rowTemplate('Cloud storage', 79.99, 'year'));
 
-      bindSubmit(form, function () {
+      function calc() {
         var items = [];
         $$('[data-sub-row]', rows).forEach(function (row) {
           var name = row.querySelector('[name="name"]').value.trim() || 'Subscription';
@@ -1305,7 +1350,7 @@
         });
         if (!items.length) return errorBox(box, 'Add at least one subscription with a cost.');
         var monthly = items.reduce(function (s, i) { return s + i.monthly; }, 0);
-        var yearly = monthly * 12;
+        var yearly = items.reduce(function (s, i) { return s + i.yearly; }, 0);
         var biggest = items.slice().sort(function (a, b) { return b.monthly - a.monthly; })[0];
         var tenYears = yearly * 10;
         box.className = 'result';
@@ -1318,7 +1363,9 @@
           '<div class="result-stat"><b>' + gbp0(tenYears) + '</b><span>over 10 years</span></div>' +
           '</div>' +
           '<div class="next-step">Cancel one you would not buy again today, then send the saving to your goal. <a href="/guides/subscription-audit-guide.html">Run the full audit</a>.</div>';
-      });
+      }
+      bindSubmit(form, calc);
+      calc();
     },
 
     autopilot: function (form) {
@@ -1334,17 +1381,23 @@
       function calc() {
         var income = readField(form, 'income');
         var essentials = readField(form, 'essentials');
-        var debt = readField(form, 'debt') || 0;
-        var apr = readField(form, 'apr') || 0;
-        var debtpay = readField(form, 'debtpay') || 0;
-        var saved = readField(form, 'saved') || 0;
+        var debtRaw = readField(form, 'debt');
+        var debt = Number.isFinite(debtRaw) ? debtRaw : 0;
+        var aprRaw = readField(form, 'apr');
+        var apr = Number.isFinite(aprRaw) ? aprRaw : 0;
+        var debtpayRaw = readField(form, 'debtpay');
+        var debtpay = Number.isFinite(debtpayRaw) ? debtpayRaw : 0;
+        var savedRaw = readField(form, 'saved');
+        var saved = Number.isFinite(savedRaw) ? savedRaw : 0;
         var target = readField(form, 'target');
         var months = readField(form, 'months');
 
         if (!Number.isFinite(income) || income <= 0) return errorBox(box, 'Enter your monthly take-home pay above £0.');
         if (!Number.isFinite(essentials) || essentials <= 0) return errorBox(box, 'Enter your essential monthly costs — rent or mortgage, bills, food, travel.');
+        if (debt < 0 || debtpay < 0 || saved < 0) return errorBox(box, 'Debt, debt payment and savings cannot be negative — enter 0 instead.');
+        if (apr < 0 || apr > 200) return errorBox(box, 'Enter a debt APR between 0% and 200%.');
         if (!Number.isFinite(target) || target <= 0) return errorBox(box, 'Enter what you are saving towards, even roughly.');
-        if (!Number.isFinite(months) || months < 1) return errorBox(box, 'Enter how many months you have until you need the money.');
+        if (!Number.isFinite(months) || months < 1 || months > 600) return errorBox(box, 'Enter how many months you have until you need the money (1 to 600).');
         months = Math.round(months);
 
         var surplus = income - essentials;
@@ -1519,7 +1572,8 @@
 
       function calc() {
         var monthly = readField(form, 'monthly');
-        var existing = readField(form, 'existing') || 0;
+        var existingRaw = readField(form, 'existing');
+        var existing = Number.isFinite(existingRaw) ? existingRaw : 0;
         var years = readField(form, 'years');
         var fee = readField(form, 'fee');
         var answers = ['q1', 'q2', 'q3', 'q4', 'q5'].map(function (n) {
@@ -1527,9 +1581,10 @@
           return el ? Number(el.value) : 0;
         });
         if (!Number.isFinite(monthly) || monthly < 0) return errorBox(box, 'Enter a monthly amount of £0 or more.');
-        if (!Number.isFinite(years) || years < 1) return errorBox(box, 'Enter a time horizon of at least one year.');
+        if (existing < 0) return errorBox(box, 'An existing pot cannot be negative — enter £0 if you are starting fresh.');
+        if (!Number.isFinite(years) || years < 1 || years > 45) return errorBox(box, 'Enter a time horizon between 1 and 45 years.');
         if (!Number.isFinite(fee) || fee < 0 || fee > 3) return errorBox(box, 'Enter total annual costs between 0% and 3% — platform plus fund charges.');
-        years = Math.min(45, Math.round(years));
+        years = Math.round(years);
 
         var riskScore = answers.reduce(function (s, v) { return s + (Number.isFinite(v) ? v : 0); }, 0);
         var profile, alloc, mid;
@@ -1611,6 +1666,7 @@
         var amounts = build(target, weeks, style);
         var key = 'c' + Math.round(target) + '-' + weeks + '-' + style;
         var savedState = store.get('challenge_' + key, []);
+        if (!Array.isArray(savedState)) savedState = [];
         var doneMap = {};
         savedState.forEach(function (n) { doneMap[n] = true; });
         var savedSoFar = amounts.reduce(function (s, a, idx) { return s + (doneMap[idx] ? a : 0); }, 0);
@@ -1795,6 +1851,7 @@
       var boxes = $$('input[data-check]', root);
       if (!boxes.length) return;
       var done = store.get(key, []);
+      if (!Array.isArray(done)) done = [];
       var bar = $('[data-check-bar]', root);
       var count = $('[data-check-count]', root);
       function refresh() {
