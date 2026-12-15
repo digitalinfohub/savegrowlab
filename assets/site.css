@@ -845,3 +845,6 @@ body.nudge-visible .penny-fab{opacity:0;pointer-events:none}
   .tool-panel[data-tool="invest"] .calc-output .result,
   .tool-panel[data-tool="inflation"] .calc-output .result{margin-top:0}
 }
+
+/* Keep the site-wide ad container centred and clear of surrounding content */
+#container-ff378c140590be6a6f2b3f9be9aba36b{width:min(var(--max),92vw);margin:20px auto}
