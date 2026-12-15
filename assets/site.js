@@ -183,47 +183,63 @@
     var start = new Date(d.getFullYear(), 0, 0);
     return Math.floor((d - start) / 86400000);
   }
-  function checkIn() {
-    var today = dateKey();
-    var s = store.get('streak', { count: 0, best: 0, last: null, done: [] });
-    if (s.last === today) return s;
-    var yesterday = dateKey(new Date(Date.now() - 86400000));
-    s.count = s.last === yesterday ? (s.count || 0) + 1 : 1;
-    s.best = Math.max(s.best || 0, s.count);
-    s.last = today;
-    store.set('streak', s);
-    return s;
+  function streakDates(s) {
+    var list = s && Array.isArray(s.done) ? s.done.slice() : [];
+    return list.filter(function (k, i) {
+      return typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k) && list.indexOf(k) === i;
+    }).sort();
+  }
+  function streakCount(doneList) {
+    var set = {};
+    doneList.forEach(function (k) { set[k] = true; });
+    var cursor = new Date();
+    if (!set[dateKey(cursor)]) cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
+    var count = 0;
+    while (set[dateKey(cursor)]) {
+      count++;
+      cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
+    }
+    return count;
   }
   function renderStreak() {
-    var s = checkIn();
+    var s = store.get('streak', { best: 0, done: [] });
+    if (!s || typeof s !== 'object') s = { best: 0, done: [] };
+    var doneList = streakDates(s);
+    var today = dateKey();
+    var count = streakCount(doneList);
+    var best = Math.max(s.best || 0, count);
     $$('[data-streak]').forEach(function (box) {
       var days = [];
       for (var i = 6; i >= 0; i--) {
         var d = new Date(Date.now() - i * 86400000);
         var k = dateKey(d);
-        var doneList = Array.isArray(s.done) ? s.done : [];
-        var done = k === dateKey() || doneList.indexOf(k) !== -1;
+        var done = doneList.indexOf(k) !== -1;
         days.push('<span class="streak-day' + (done ? ' done' : '') + (i === 0 ? ' today' : '') + '" title="' + k + '">' +
           ['S', 'M', 'T', 'W', 'T', 'F', 'S'][d.getDay()] + '</span>');
       }
       box.innerHTML =
         '<div class="streak-top"><div><div class="small muted">Your saving streak</div>' +
-        '<div class="streak-count">' + s.count + ' day' + (s.count === 1 ? '' : 's') + '</div></div>' +
-        '<span class="pill">Best: ' + s.best + '</span></div>' +
+        '<div class="streak-count">' + count + ' day' + (count === 1 ? '' : 's') + '</div></div>' +
+        '<span class="pill">Best: ' + best + '</span></div>' +
         '<div class="streak-days" aria-label="Last seven days">' + days.join('') + '</div>';
     });
     $$('[data-money-tip]').forEach(function (box) {
       box.innerHTML = '<b>Money minute:</b> ' + TIPS[dayOfYear(new Date()) % TIPS.length];
     });
     $$('[data-mark-minute]').forEach(function (btn) {
+      var logged = doneList.indexOf(today) !== -1;
+      btn.disabled = logged;
+      btn.textContent = logged ? 'Logged for today ✓' : "I did today's money minute";
+      if (btn._streakBound) return;
+      btn._streakBound = true;
       btn.addEventListener('click', function () {
-        var today = dateKey();
-        var s2 = store.get('streak', { count: 0, best: 0, last: null, done: [] });
-        s2.done = Array.isArray(s2.done) ? s2.done : [];
-        if (s2.done.indexOf(today) === -1) s2.done.push(today);
-        store.set('streak', s2);
-        btn.disabled = true;
-        btn.textContent = 'Logged for today ✓';
+        var s2 = store.get('streak', { best: 0, done: [] });
+        if (!s2 || typeof s2 !== 'object') s2 = { best: 0, done: [] };
+        var list = streakDates(s2);
+        if (list.indexOf(dateKey()) === -1) list.push(dateKey());
+        var c = streakCount(list);
+        store.set('streak', { done: list, count: c, best: Math.max(s2.best || 0, c), last: dateKey() });
+        renderStreak();
         toast('Nice. One small money action beats a perfect plan.');
       });
     });
@@ -547,7 +563,9 @@
     return best;
   }
 
+  var pennySeq = 0;
   function chatTemplate() {
+    var inputId = 'pennyInput' + (++pennySeq);
     return '' +
       '<div class="penny-head">' +
       '<span class="penny-avatar"><img src="/assets/icons/icon-192.png" alt="" width="34" height="34" loading="lazy"></span>' +
@@ -557,8 +575,8 @@
       '</div>' +
       '<div class="penny-log" data-penny-log role="log" aria-live="polite"></div>' +
       '<form class="penny-form" data-penny-form>' +
-      '<label class="sr-only" for="pennyInput">Ask Penny a question</label>' +
-      '<input class="penny-input" data-penny-input placeholder="Ask me anything about money…" autocomplete="off">' +
+      '<label class="sr-only" for="' + inputId + '">Ask Penny a question</label>' +
+      '<input class="penny-input" id="' + inputId + '" name="message" data-penny-input placeholder="Ask me anything about money…" autocomplete="off">' +
       '<button class="penny-send" type="submit">Send</button>' +
       '</form>' +
       '<div class="penny-note">Penny runs in your browser and gives general guidance, not regulated financial advice. Your answers are saved only on this device.</div>';
@@ -1202,10 +1220,11 @@
         var people = Number.isFinite(peopleRaw) ? peopleRaw : 1;
         var bufferPct = readField(form, 'buffer');
         if (transport < 0 || accommodation < 0 || food < 0 || activities < 0) return errorBox(box, 'Costs cannot be negative.');
-        if (!Number.isFinite(days) || days < 1 || days > 365) return errorBox(box, 'Enter how many days the trip lasts (1 to 365).');
-        if (people < 1) return errorBox(box, 'Enter at least one traveller.');
+        if (!Number.isFinite(days) || days < 1 || days > 365 || Math.abs(days - Math.round(days)) > 0.0001) return errorBox(box, 'Enter the trip length in whole days (1 to 365).');
+        if (!Number.isFinite(people) || people < 1 || people > 50 || Math.abs(people - Math.round(people)) > 0.0001) return errorBox(box, 'Enter the number of travellers as a whole number (1 to 50).');
         if (!Number.isFinite(bufferPct) || bufferPct < 0 || bufferPct > 100) return errorBox(box, 'Enter a buffer percentage between 0% and 100% (10–15% is sensible).');
-        people = Math.max(1, people);
+        people = Math.round(people);
+        days = Math.round(days);
         var foodTotal = food * days * people;
         var base = transport + accommodation + foodTotal + activities;
         if (base <= 0) return errorBox(box, 'Add at least one cost so there is something to estimate.');
@@ -1270,6 +1289,7 @@
           var pA = readField(form, 'priceA'); var qA = readField(form, 'qtyA');
           var pB = readField(form, 'priceB'); var qB = readField(form, 'qtyB');
           if (!Number.isFinite(pA) || !Number.isFinite(qA) || qA <= 0 || !Number.isFinite(pB) || !Number.isFinite(qB) || qB <= 0) return errorBox(box, 'Enter both prices and both quantities.');
+          if (pA < 0 || pB < 0) return errorBox(box, 'Prices cannot be negative.');
           var uA = pA / qA, uB = pB / qB;
           var cheaper = uA === uB ? 'Both are the same value' : (uA < uB ? 'Option A is cheaper per unit' : 'Option B is cheaper per unit');
           var diff = Math.abs(uA - uB);
@@ -1311,7 +1331,12 @@
         if (!Number.isFinite(payment) || payment <= 0) return errorBox(box, 'Enter what you can pay each month.');
         if (extra < 0) return errorBox(box, 'The extra payment cannot be negative.');
         var base = simulate(balance, apr, payment);
-        if (!base.cleared) return errorBox(box, 'At ' + gbp(payment) + ' a month the interest is ' + gbp(balance * apr / 100 / 12) + ', so the balance never falls. Increase the payment.');
+        if (!base.cleared) {
+          var monthlyInterest = balance * apr / 100 / 12;
+          return errorBox(box, payment <= monthlyInterest
+            ? 'At ' + gbp(payment) + ' a month the interest is ' + gbp(monthlyInterest) + ', so the balance never falls. Increase the payment.'
+            : 'At ' + gbp(payment) + ' a month this balance would take more than 60 years to clear. Increase the payment.');
+        }
         var boost = simulate(balance, apr, payment + extra);
         var monthsSaved = Math.max(0, base.months - boost.months);
         var interestSaved = Math.max(0, base.interest - boost.interest);
@@ -1432,13 +1457,16 @@
 
       function calc() {
         var items = [];
+        var badName = null;
         $$('[data-sub-row]', rows).forEach(function (row) {
           var name = row.querySelector('[name="name"]').value.trim() || 'Subscription';
           var cost = toNum(row.querySelector('[name="cost"]').value);
           var cycle = row.querySelector('[name="cycle"]').value;
+          if (Number.isFinite(cost) && cost < 0) { badName = name; return; }
           if (!Number.isFinite(cost) || cost <= 0) return;
           items.push({ name: name, monthly: cycle === 'year' ? cost / 12 : cost, yearly: cycle === 'year' ? cost : cost * 12 });
         });
+        if (badName) return errorBox(box, 'Check “' + badName + '”: the cost cannot be negative. Enter £0 or remove the row.');
         if (!items.length) return errorBox(box, 'Add at least one subscription with a cost.');
         var monthly = items.reduce(function (s, i) { return s + i.monthly; }, 0);
         var yearly = items.reduce(function (s, i) { return s + i.yearly; }, 0);
