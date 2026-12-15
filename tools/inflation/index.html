@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06110d">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SaveGrow">
+  <meta name="format-detection" content="telephone=no">
+  <title>Inflation Calculator UK — Purchasing Power | SaveGrow Lab</title>
+  <meta name="description" content="See what inflation does to your savings. Enter a sum, a number of years and an inflation rate to find future costs and the real purchasing power.">
+  <meta name="author" content="Ryan, SaveGrow Lab">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://savegrowlab.co.uk/tools/inflation/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SaveGrow Lab">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://savegrowlab.co.uk/tools/inflation/">
+  <meta property="og:title" content="Inflation Calculator UK — Purchasing Power | SaveGrow Lab">
+  <meta property="og:description" content="See what inflation does to your savings. Enter a sum, a number of years and an inflation rate to find future costs and the real purchasing power.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&amp;w=1200&amp;h=630&amp;auto=format&amp;fit=crop">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fresh produce on a supermarket shelf">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inflation Calculator UK — Purchasing Power | SaveGrow Lab">
+  <meta name="twitter:description" content="See what inflation does to your savings. Enter a sum, a number of years and an inflation rate to find future costs and the real purchasing power.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&amp;w=1200&amp;h=630&amp;auto=format&amp;fit=crop">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Inflation and Purchasing Power Calculator UK",
+  "url": "https://savegrowlab.co.uk/tools/inflation/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "description": "See what inflation does to your savings. Enter a sum, a number of years and an inflation rate to find future costs and the real purchasing power.",
+  "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&h=630&auto=format&fit=crop",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SaveGrow Lab",
+    "url": "https://savegrowlab.co.uk/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://savegrowlab.co.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://savegrowlab.co.uk/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Inflation calculator",
+      "item": "https://savegrowlab.co.uk/tools/inflation/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the inflation calculator",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Enter the amount",
+      "text": "Type in the lump sum or target you want to test, such as £10,000."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Choose the years and inflation rate",
+      "text": "Pick how many years ahead to look and an average inflation rate. The default is 3%."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Add savings interest if you want it",
+      "text": "Enter the AER on your savings account to see whether it keeps pace, or leave it at 0 for cash with no interest."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Read the real value",
+      "text": "Compare the future cost of today’s basket, the buying power left and the real gain or loss on savings."
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What inflation rate should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no single right number. The Government sets the Bank of England a 2% target for CPI inflation, and the ONS publishes the latest monthly figure. The calculator starts at 3% as a round planning figure. Test a lower and a higher rate to see a range instead of one answer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this the same as the Bank of England inflation calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The Bank of England calculator looks backwards at how prices have changed since 1209 using CPI data. This tool looks forwards: it projects a sum you enter at a constant inflation rate you choose. Use it for planning, not for official historical figures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it include tax on savings interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Interest is shown gross. Interest outside an ISA may be taxed above your Personal Savings Allowance, so the real gain on taxable savings is smaller than shown. Inside a cash ISA, interest is free of UK tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does £10,000 buy less even if the balance stays the same?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because inflation raises prices. If prices rise 3% a year, £10,000 in ten years buys roughly what £7,441 buys today. Keeping pace needs a return above inflation after tax and fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can inflation be negative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inflation can slow or briefly turn negative (deflation), but this calculator only accepts 0% to 25% a year for a forward projection. For a no-inflation scenario, enter 0%."
+      }
+    }
+  ]
+}
+  </script>  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5443646750699471"
+     crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-5443646750699471">
+</head>
+<body data-penny-context="inflation">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="SaveGrow Lab home"><img class="brand-logo" src="/assets/SGLOGO.png" width="120" height="60" alt="SaveGrow Lab" fetchpriority="high"><span class="brand-name">SaveGrow Lab</span></a>
+      <nav class="nav-desktop" aria-label="Main navigation"><a href="/tools/">Tools</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/assistant.html">Ask Penny</a><a href="/#install">Install app</a><a href="/glossary.html">Glossary</a><a href="/about.html">About</a></nav>
+      <div class="header-actions">
+        <a class="header-cta" href="/savemoney/">Start saving</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer"><span aria-hidden="true">☰</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-drawer" id="navDrawer">
+    <div class="nav-sheet" role="dialog" aria-modal="true" aria-label="Site menu">
+      <div class="nav-sheet-head">
+        <a class="brand" href="/"><img class="brand-logo" src="/assets/SGLOGO.png" width="120" height="60" alt="SaveGrow Lab" fetchpriority="high"></a>
+        <button class="menu-btn" id="navClose" type="button" aria-label="Close menu">✕</button>
+      </div>
+      <a class="nav-item" href="/">🏡 Home</a>
+      <a class="nav-item" href="/tools/">🧮 All tools</a>
+      <div class="nav-sep"></div>
+      <a class="nav-item" href="/autopilot/">🚀 Money autopilot</a><a class="nav-item" href="/invest/">📈 Investing starter</a><a class="nav-item" href="/challenges/">🏆 Savings challenges</a><a class="nav-item" href="/savemoney/">Savings goal</a><a class="nav-item" href="/budget/">Budget planner</a><a class="nav-item" href="/emergency-fund/">Emergency fund</a><a class="nav-item" href="/compound-interest/">Compound interest</a><a class="nav-item" href="/trip-budget/">Holiday budget</a><a class="nav-item" href="/quickmaths/">Quick maths</a>
+      <a class="nav-item" href="/tools/">See all 16 tools →</a>
+      <div class="nav-sep"></div>
+      <a class="nav-item" href="/guides/">📚 Guides</a><a class="nav-item" href="/blog/">✍️ Blog</a>
+      <a class="nav-item" href="/assistant.html">💬 Ask Penny</a>
+      <a class="nav-item" href="/money-health-check/">✅ Money health check</a>
+      <a class="nav-item" href="/glossary.html">📖 Money glossary</a>
+      <a class="nav-item" href="/#install">📲 Install the app</a>
+      <div class="nav-sep"></div>
+      <a class="nav-item" href="/about.html">About us</a>
+      <a class="nav-item" href="/editorial-standards.html">Editorial standards</a>
+      <a class="nav-item" href="/updates.html">Site updates</a>
+      <a class="nav-item" href="/contact.html">Contact</a>
+      <a class="nav-item" href="/privacy-policy.html">Privacy policy</a>
+      <a class="nav-item" href="/terms-and-conditions.html">Terms &amp; conditions</a>
+      <p class="nav-note">Free tools, no account. Penny runs on your device — nothing you type is uploaded.</p>
+    </div>
+  </div>
+  
+  <main id="main">
+    <div class="wrap">
+      <section class="page-hero">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/tools/">Tools</a><span aria-hidden="true">›</span><span style="margin:0">Inflation calculator</span></nav>
+        <span class="eyebrow"><i></i>Inflation calculator</span>
+        <h1>What will your money be worth?</h1>
+        <p class="hero-copy">Prices rarely stand still. Enter a sum, a number of years and an inflation rate to see what today’s money will buy in the future — and whether keeping it in savings keeps pace.</p>
+        <div class="tool-points"><span class="chip">✓ Real value in today’s money</span><span class="chip">✓ Any inflation rate</span><span class="chip">✓ Optional savings interest</span></div>
+      </section>
+      <div class="tool-page">
+
+      <form class="tool-panel" data-tool="inflation" novalidate>
+        <div class="calc-layout">
+          <div class="calc-inputs">
+<div class="prefill-note" data-prefill-note></div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="infAmount">Amount today (£)</label>
+            <input id="infAmount" name="amount" type="number" min="0" step="100" inputmode="decimal" value="10000">
+          </div>
+          <div class="field">
+            <label for="infYears">Years ahead</label>
+            <input id="infYears" name="years" type="number" min="1" max="60" step="1" inputmode="numeric" value="10">
+          </div>
+          <div class="field">
+            <label for="infRate">Inflation rate (% a year)</label>
+            <input id="infRate" name="inflation" type="number" min="0" max="25" step="0.1" inputmode="decimal" value="3">
+          </div>
+          <div class="field">
+            <label for="infAer">Savings interest (AER %, optional)</label>
+            <input id="infAer" name="aer" type="number" min="0" max="25" step="0.1" inputmode="decimal" value="4">
+          </div>
+        </div>
+        <div class="calc-actions">
+          <span class="subtle">The defaults are a planning example, not a forecast. Change any number to test your own case.</span>
+          <button class="btn primary" type="submit">Show the real value</button>
+        </div>
+          </div>
+          <div class="calc-output">
+            <div class="result" data-result role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="disclaimer">Estimates only. Inflation changes from year to year, and your own spending may rise at a different rate. Interest is shown gross, before tax and fees.</p>
+      </form>
+
+        <article class="article-page" id="guide" style="padding-top:14px">
+          <div class="kicker">The guide behind the tool</div>
+          <div class="byline"><span>By <a href="/about.html">Ryan</a>, founder and editor</span><span>Last updated 15 December 2026</span><span><a href="/editorial-standards.html">How we check this page</a></span></div>
+
+          <h2 id="why">Why £10,000 does not stay £10,000</h2>
+          <p>Inflation is the rate at which prices rise across the economy. When it runs at 3% a year, a basket of goods that costs £100 today costs £103 next year — so the same £100 buys slightly less. Your bank balance has not changed, but its buying power has.</p>
+          <p>That matters most for money sitting in cash. A savings account paying 4% looks like a gain, and in pounds it is. But if inflation is 3%, the real return is only about 1% before tax. If the account pays 2% while prices rise 3%, the balance grows while you quietly get poorer in real terms. This calculator makes that gap visible.</p>
+
+          <h2 id="example">What £10,000 buys later</h2>
+          <p>At 3% inflation a year, here is what £10,000 in today’s money can buy at different points in the future — alongside the amount you would need to buy the same basket then.</p>
+          <table class="article-table">
+            <thead><tr><th>Years ahead</th><th>Future cost of today’s basket</th><th>Buying power of £10,000</th><th>Value lost</th></tr></thead>
+            <tbody>
+              <tr><td>5 years</td><td>£11,593</td><td>£8,626</td><td>13.7%</td></tr>
+              <tr><td>10 years</td><td>£13,439</td><td>£7,441</td><td>25.6%</td></tr>
+              <tr><td>20 years</td><td>£18,061</td><td>£5,537</td><td>44.6%</td></tr>
+              <tr><td>30 years</td><td>£24,273</td><td>£4,120</td><td>58.8%</td></tr>
+            </tbody>
+          </table>
+          <p>Over 30 years, 3% inflation removes nearly three-fifths of the buying power of cash that earns nothing. At the Bank of England’s 2% target it would still fall to about £5,521 in today’s money over 30 years. Lower inflation helps, but it never stands still.</p>
+
+          <h2 id="how">How the calculator works</h2>
+          <p>Three formulas do all the work, applied once a year for the number of years you choose:</p>
+          <ul>
+            <li><strong>Future cost of today’s basket</strong> = amount × (1 + inflation rate)<sup>years</sup></li>
+            <li><strong>Buying power of today’s cash</strong> = amount ÷ (1 + inflation rate)<sup>years</sup></li>
+            <li><strong>Real return on savings</strong> ≈ (1 + savings rate) ÷ (1 + inflation rate) − 1</li>
+          </ul>
+          <p><strong>Worked example.</strong> £10,000 for 10 years at 3% inflation. The future cost is £10,000 × 1.03<sup>10</sup> = £13,439. The buying power of the untouched £10,000 is £10,000 ÷ 1.03<sup>10</sup> = £7,441, a loss of 25.6%. Left in an account paying 4% AER, the balance grows to £10,000 × 1.04<sup>10</sup> = £14,802, which is worth £11,014 in today’s money — a real gain of £1,014, or about 1.0% a year before tax.</p>
+          <ol>
+            <li><strong>Enter the amount.</strong> Use a lump sum you already hold, or a target you are saving towards.</li>
+            <li><strong>Choose the years and inflation rate.</strong> Start with 3% or your own guess, then test a higher and a lower rate to see a range.</li>
+            <li><strong>Add savings interest if you want it.</strong> Enter the AER on your account to see whether it keeps pace; leave it at 0 to see cash with no interest.</li>
+            <li><strong>Read the result.</strong> Compare the future cost, the buying power left and the real gain or loss on savings.</li>
+          </ol>
+
+          <h2 id="uk">Inflation in the UK right now</h2>
+          <p>The Government sets the Bank of England a target of keeping CPI inflation at 2% a year. The Office for National Statistics publishes the latest figure each month: in the 12 months to October 2026, CPI rose by 3.6% (CPIH, which includes owner-occupiers’ housing costs, rose by 3.7%).</p>
+          <p>The calculator starts at 3% because it sits between the 2% target and the recent headline rate — a round number for planning, not a prediction. Nobody knows what inflation will average over the next 10 or 30 years. Use a range: run the sums at 2%, 3% and 5% and plan around the middle.</p>
+
+          <h2 id="savings">What this means for your savings</h2>
+          <ul>
+            <li><strong>Cash is for money you need soon.</strong> An emergency fund or a bill due in two years should stay in cash even if inflation nibbles at it. The point of that money is certainty, not growth.</li>
+            <li><strong>To beat inflation, savings need a return above it.</strong> A cash ISA shelters interest from tax, but it does not change the rate. Compare the AER with the inflation rate you expect, then subtract any tax and fees.</li>
+            <li><strong>Long-term savings usually need some growth.</strong> Over decades, investments can outpace inflation — but they can also fall, so never invest money you need in the next few years. Read <a href="/guides/investing-for-beginners-uk.html">investing for beginners</a> before starting.</li>
+            <li><strong>Your pay needs to keep pace too.</strong> A pay rise below inflation is a real-terms cut. The <a href="/guides/earn-more-uk-side-income.html">pay-rise guide</a> has a script for that conversation.</li>
+          </ul>
+          <p>Inflation is also why a <a href="/savemoney/">savings goal</a> for something years away needs a higher target than the price on the label today — and why <a href="/compound-interest/">compound growth</a> matters more over long periods.</p>
+
+          <h2 id="limits">What the calculator leaves out</h2>
+          <ul>
+            <li><strong>One constant rate.</strong> Real inflation moves every month; prices can spike and fall.</li>
+            <li><strong>One average basket.</strong> The CPI basket is not your basket. Your personal inflation depends on what you spend on: rent, food, fuel, childcare, travel.</li>
+            <li><strong>Tax on interest.</strong> Interest outside an ISA may be taxed above your Personal Savings Allowance (£1,000 a year for basic-rate taxpayers, £500 for higher-rate taxpayers, £0 for additional-rate taxpayers). That makes the real gain smaller than shown.</li>
+            <li><strong>Fees and changing rates.</strong> Savings rates move and investments charge fees. Today’s AER is not guaranteed for 10 or 30 years.</li>
+          </ul>
+
+          <h2 id="faq">Frequently asked questions</h2>
+          <div class="faq">
+            <details class="faq-item"><summary>What inflation rate should I use?</summary><p>There is no single right number. The Government sets the Bank of England a 2% target for CPI inflation, and the ONS publishes the latest monthly figure. The calculator starts at 3% as a round planning figure. Test a lower and a higher rate to see a range instead of one answer.</p></details>
+            <details class="faq-item"><summary>Is this the same as the Bank of England inflation calculator?</summary><p>No. The Bank of England calculator looks backwards at how prices have changed since 1209 using CPI data. This tool looks forwards: it projects a sum you enter at a constant inflation rate you choose. Use it for planning, not for official historical figures.</p></details>
+            <details class="faq-item"><summary>Does it include tax on savings interest?</summary><p>No. Interest is shown gross. Interest outside an ISA may be taxed above your Personal Savings Allowance, so the real gain on taxable savings is smaller than shown. Inside a cash ISA, interest is free of UK tax.</p></details>
+            <details class="faq-item"><summary>Why does £10,000 buy less even if the balance stays the same?</summary><p>Because inflation raises prices. If prices rise 3% a year, £10,000 in ten years buys roughly what £7,441 buys today. Keeping pace needs a return above inflation after tax and fees.</p></details>
+            <details class="faq-item"><summary>Can inflation be negative?</summary><p>Inflation can slow or briefly turn negative (deflation), but this calculator only accepts 0% to 25% a year for a forward projection. For a no-inflation scenario, enter 0%.</p></details>
+          </div>
+
+          <h2 id="sources">Sources and further reading</h2>
+          <p>The rules and figures on this page are published by these official sources. Rates and thresholds change, so confirm the current figure before you act.</p>
+          <ol>
+            <li><a href="https://www.bankofengland.co.uk/monetary-policy/inflation" target="_blank" rel="noopener noreferrer">Bank of England — Inflation and the 2% target</a> — what inflation is and the target the Government sets.</li>
+            <li><a href="https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/latest" target="_blank" rel="noopener noreferrer">Office for National Statistics — Consumer price inflation, UK</a> — the latest monthly CPI and CPIH figures.</li>
+            <li><a href="https://www.gov.uk/tax-on-savings-interest" target="_blank" rel="noopener noreferrer">GOV.UK — Tax on savings interest</a> — the Personal Savings Allowance and when interest is taxed.</li>
+            <li><a href="https://www.gov.uk/individual-savings-accounts/how-isas-work" target="_blank" rel="noopener noreferrer">GOV.UK — How ISAs work</a> — tax-free savings limits and rules.</li>
+          </ol>
+          <p class="review-note">Written and edited by <a href="/about.html">Ryan</a> · <a href="/editorial-standards.html">How we research and check pages</a> · <a href="/contact.html">Report an error</a> · Figures checked 15 December 2026.</p>
+
+          <h2>Related tools and guides</h2>
+          <div class="link-grid"><a href="/compound-interest/">Compound interest calculator</a><a href="/savemoney/">Savings goal calculator</a><a href="/guides/compound-interest-explained.html">Guide: compound interest explained</a><a href="/guides/isa-vs-savings-account-uk.html">Guide: ISA vs savings account</a></div>
+          <div class="share-row">
+            <span class="label">Send this tool to someone</span>
+            <button class="share-btn" type="button" data-share="native">↗ Share</button>
+            <button class="share-btn" type="button" data-share="copy">⧉ Copy link</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/assets/SGLOGO.png" width="120" height="60" alt="SaveGrow Lab" loading="lazy">
+          <p>Free, private money tools and plain-English UK guides. Save smarter, grow steadily.</p>
+          <div class="btn-row" style="margin-top:12px">
+            <button class="btn secondary sm" type="button" data-install-app>📲 Install app</button>
+            <button class="btn secondary sm" type="button" data-open-penny>💬 Ask Penny</button>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Popular tools</h4><a href="/autopilot/">Money autopilot</a><a href="/savemoney/">Savings goal</a><a href="/budget/">Budget planner</a><a href="/emergency-fund/">Emergency fund</a><a href="/compound-interest/">Compound interest</a><a href="/trip-budget/">Holiday budget</a></div>
+        <div class="footer-col"><h4>Learn</h4><a href="/guides/">All guides</a><a href="/blog/">The blog</a><a href="/money-health-check/">Money health check</a><a href="/glossary.html">Glossary</a><a href="/assistant.html">Ask Penny</a><a href="/#install">Install as app</a></div>
+        <div class="footer-col"><h4>Site</h4><a href="/about.html">About us</a><a href="/editorial-standards.html">Editorial standards</a><a href="/updates.html">Site updates</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy policy</a><a href="/terms-and-conditions.html">Terms &amp; conditions</a></div>
+      </div>
+      <div class="footer-bottom">
+        <div>
+          &copy; <span data-year>2026</span> SaveGrow Lab (Digital Infohub). All rights reserved.<br>
+          Advertising comes from two networks: Google AdSense, which shows a consent message and only uses advertising cookies where you agree, and a second network that serves ads from bauval.org — <button type="button" class="link-btn" data-consent-open>your Google ad consent choices</button>.
+        </div>
+        <div class="fineprint">
+          <strong>Disclaimer:</strong> SaveGrow Lab provides general educational information and planning tools, not personalised financial advice. Investments can fall as well as rise. Calculator results are estimates based on rounded assumptions and the figures you enter. Check current tax rules with HMRC and the FCA before making significant decisions. See our <a href="/terms-and-conditions.html">terms</a>.
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/ff378c140590be6a6f2b3f9be9aba36b"></script>
+  <div id="container-ff378c140590be6a6f2b3f9be9aba36b"></div>
+
+<nav class="tabbar" aria-label="Quick navigation">
+    <a href="/"> <b aria-hidden="true">🏡</b> Home</a>
+    <a href="/tools/"> <b aria-hidden="true">🧮</b> Tools</a>
+    <a href="/guides/"> <b aria-hidden="true">📚</b> Guides</a>
+    <a href="/blog/"> <b aria-hidden="true">✍️</b> Blog</a><a href="/assistant.html"> <b aria-hidden="true">💬</b> Penny</a>
+  </nav>
+  <script src="/assets/ads.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

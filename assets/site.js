@@ -288,6 +288,12 @@
 
   var RULES = [
     {
+      id: 'inflation', kw: ['inflation', 'purchasing power', 'cost of living', 'prices rising', 'prices rise', 'real value', 'buying power', 'cpi', 'erosion', 'worth less'],
+      reply: 'Inflation quietly shrinks what each pound buys. At 3% a year, £10,000 buys about £7,441 worth of today’s goods in ten years. Put your own rate and timeline into the calculator to see the gap.',
+      links: [{ label: 'Open the inflation calculator', href: TOOL_PAGES.inflation }, { label: 'Guide: compound interest explained', href: '/guides/compound-interest-explained.html' }],
+      chips: []
+    },
+    {
       id: 'savings', kw: ['save', 'saving', 'savings', 'goal', 'holiday', 'target', 'deposit', 'wedding', 'laptop', 'phone', 'car'],
       reply: 'Let’s turn that into a monthly figure. I’ll ask three quick questions — or you can jump straight to the calculator.',
       links: [{ label: 'Open the savings goal calculator', href: TOOL_PAGES.savings }, { label: 'Guide: how to save money consistently', href: '/guides/how-to-save-money.html' }],
@@ -1046,6 +1052,67 @@
           'You would clear the mortgage ' + savedMonths + ' months earlier — about ' + (savedMonths / 12).toFixed(1) + ' years — and pay ' + gbp0(withExtra.interest) + ' in interest instead of ' + gbp0(base.interest) + ' at ' + rate + '%.',
           [stat('Interest saved', gbp0(savedInterest)), stat('Months saved', String(savedMonths)), stat('New term', (withExtra.months / 12).toFixed(1) + ' yrs')],
           'Check the early repayment charge before paying extra — <a href="/guides/mortgage-overpayments-uk.html">the overpayment guide</a> explains the allowance.');
+      }
+      bindSubmit(form, calc);
+      calc();
+    },
+
+    inflation: function (form) {
+      var box = $('[data-result]', form);
+      applyQuery(form);
+      function calc() {
+        var amount = readField(form, 'amount');
+        var yearsRaw = readField(form, 'years');
+        var infl = readField(form, 'inflation');
+        var aerRaw = readField(form, 'aer');
+        var aer = Number.isFinite(aerRaw) ? aerRaw : 0;
+        if (!Number.isFinite(amount) || amount <= 0) return errorBox(box, 'Enter an amount above £0.');
+        if (!Number.isFinite(yearsRaw) || yearsRaw < 1 || yearsRaw > 60) return errorBox(box, 'Enter a number of years between 1 and 60.');
+        if (!Number.isFinite(infl) || infl < 0 || infl > 25) return errorBox(box, 'Enter an inflation rate between 0% and 25%.');
+        if (aer < 0 || aer > 25) return errorBox(box, 'Enter a savings rate between 0% and 25%, or leave it blank.');
+        var years = Math.round(yearsRaw);
+        var growth = Math.pow(1 + infl / 100, years);
+        var futureCost = amount * growth;
+        var realValue = amount / growth;
+        var lostPct = (1 - 1 / growth) * 100;
+        var savedFuture = amount * Math.pow(1 + aer / 100, years);
+        var realSaved = savedFuture / growth;
+        var realGain = realSaved - amount;
+        var realRate = ((1 + aer / 100) / (1 + infl / 100) - 1) * 100;
+        if (!Number.isFinite(futureCost) || !Number.isFinite(savedFuture)) return errorBox(box, 'Those numbers are too large to project. Try a smaller amount, rate or term.');
+        var steps = Math.min(10, years);
+        var points = [];
+        for (var i = 0; i <= steps; i++) {
+          var yr = years * i / steps;
+          points.push({ y: yr, v: amount / Math.pow(1 + infl / 100, yr) });
+        }
+        var bars = points.map(function (p, idx) {
+          return '<i style="height:' + Math.max(6, (p.v / amount) * 100) + '%" title="Year ' + (Math.round(p.y * 10) / 10) + ': ' + gbp0(p.v) + '" class="' + (idx === points.length - 1 ? 'hi' : '') + '"></i>';
+        }).join('');
+        var yearWord = years === 1 ? ' year' : ' years';
+        var pace;
+        if (aer <= 0) {
+          pace = (amount - realValue) < 0.5 ? 'With no interest and 0% inflation, the balance keeps its value.' : 'With no interest, the balance stays at ' + gbp0(amount) + ' but its buying power falls by ' + gbp0(amount - realValue) + '.';
+        } else if (Math.abs(realGain) < 0.5) {
+          pace = 'In savings at ' + aer + '% AER it roughly keeps pace with inflation — a real return of ' + realRate.toFixed(1) + '% a year before tax.';
+        } else if (realGain > 0) {
+          pace = 'In savings at ' + aer + '% AER the balance reaches ' + gbp0(savedFuture) + ', worth ' + gbp0(realSaved) + ' in today’s money — a real gain of ' + gbp0(realGain) + ' (' + realRate.toFixed(1) + '% a year before tax).';
+        } else {
+          pace = 'In savings at ' + aer + '% AER the balance reaches ' + gbp0(savedFuture) + ', worth ' + gbp0(realSaved) + ' in today’s money — a real loss of ' + gbp0(Math.abs(realGain)) + ' (' + realRate.toFixed(1) + '% a year before tax).';
+        }
+        box.className = 'result';
+        box.innerHTML = '<div class="result-label">Buying power of ' + gbp0(amount) + ' in ' + years + yearWord + '</div>' +
+          '<div class="result-value">' + gbp0(realValue) + '</div>' +
+          '<div class="result-meta">In today’s money. At ' + infl + '% inflation a year, the same basket of goods that costs ' + gbp0(amount) + ' today would cost ' + gbp0(futureCost) + ' in ' + years + yearWord + '. ' + pace + '</div>' +
+          '<div class="result-grid">' +
+          '<div class="result-stat"><b>' + gbp0(futureCost) + '</b><span>future cost</span></div>' +
+          '<div class="result-stat"><b>' + lostPct.toFixed(1) + '%</b><span>value lost</span></div>' +
+          '<div class="result-stat"><b>' + (aer > 0 ? (realGain >= 0 ? '+' : '−') + gbp0(Math.abs(realGain)) : '—') + '</b><span>real change in savings</span></div>' +
+          '</div>' +
+          '<div class="chart" aria-hidden="true">' + bars + '</div>' +
+          '<div class="chart-legend"><span>Today: ' + gbp0(amount) + '</span><span>Year ' + years + ': ' + gbp0(realValue) + '</span></div>' +
+          '<div class="mini-note">Purchasing power of ' + gbp0(amount) + ' in today’s money' + (aer > 0 ? '. Savings interest is shown gross, before tax and fees.' : '. No interest assumed.') + '</div>' +
+          '<div class="next-step">Inflation is why long-term savings need growth: <a href="/guides/compound-interest-explained.html">how compound interest works</a>, or check <a href="/guides/isa-vs-savings-account-uk.html">ISA vs savings account</a>.</div>';
       }
       bindSubmit(form, calc);
       calc();
