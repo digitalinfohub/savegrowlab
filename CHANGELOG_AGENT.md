@@ -2,6 +2,12 @@
 
 A compact record of each improvement cycle so future work does not repeat topics or undo earlier fixes. Newest first.
 
+## Ad networks named on editorial standards and home FAQ — 16 December 2026
+
+- Replaced the single-network funding line on `editorial-standards.html` with the two-network wording used on the About page, footer and privacy policy: Google AdSense (with its consent message) and a second network serving ads from bauval.org, with a link to the privacy policy advertising section. Updated the visible date and `dateModified` to 16 December 2026.
+- Updated the home page FAQ answer in both visible text and FAQPage JSON-LD to name both networks and link to the privacy policy advertising section. Updated the home page “Last updated” date to 16 December 2026.
+- Added the editorial standards and home FAQ change to `updates.html`.
+
 ## Funding note corrected on About page — 16 December 2026
 
 - Replaced the About page line saying SaveGrow Lab uses no other advertising network with the two-network wording used in the footer and privacy policy: Google AdSense plus a second network that serves ads from bauval.org, with a link to the privacy policy advertising section. Updated the visible date and `dateModified` to 16 December 2026.
