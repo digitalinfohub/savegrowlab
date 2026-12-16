@@ -2,6 +2,12 @@
 
 A compact record of each improvement cycle so future work does not repeat topics or undo earlier fixes. Newest first.
 
+## Funding note corrected on About page — 16 December 2026
+
+- Replaced the About page line saying SaveGrow Lab uses no other advertising network with the two-network wording used in the footer and privacy policy: Google AdSense plus a second network that serves ads from bauval.org, with a link to the privacy policy advertising section. Updated the visible date and `dateModified` to 16 December 2026.
+- Added a matching entry to `updates.html` and its date.
+- Checked the live site on savegrowlab.co.uk: homepage, About, privacy policy, credit-score guide and 404 page, plus `assets/site.css` and `sw.js`, confirm the Digital Infohub footer credit and promo are deployed; the 404 page has the credit and no promo.
+
 ## Digital Infohub credit and publisher promo — 16 December 2026
 
 - Made the publisher credit explicit in the footer on all 74 content pages: the brand column has a “A site by Digital Infohub” badge linking to digitalinfohub.net, and the copyright line now reads “SaveGrow Lab is made and published by Digital Infohub” with a link. The 11 old redirect stubs were left untouched.
