@@ -229,14 +229,14 @@
         <table class="article-table">
           <thead><tr><th>Plan and salary</th><th>Monthly pay</th><th>The maths</th><th>Deduction</th></tr></thead>
           <tbody>
-            <tr><td>Plan 1, £33,000 a year</td><td>£2,750.00</td><td>9% of (£2,750 − £2,241) = £45.81</td><td>£45</td></tr>
-            <tr><td>Plan 2, £35,000 a year</td><td>£2,916.67</td><td>9% of (£2,916.67 − £2,448) = £42.18</td><td>£42</td></tr>
-            <tr><td>Plan 4, £36,000 a year</td><td>£3,000.00</td><td>9% of (£3,000 − £2,816) = £16.56</td><td>£16</td></tr>
-            <tr><td>Plan 5, £28,000 a year</td><td>£2,333.33</td><td>9% of (£2,333.33 − £2,083) = £22.53</td><td>£22</td></tr>
-            <tr><td>Postgraduate, £24,000 a year</td><td>£2,000.00</td><td>6% of (£2,000 − £1,750) = £15.00</td><td>£15</td></tr>
+            <tr><td>Plan 1, £33,000 a year</td><td>£2,750.00</td><td><span data-tax-figure="studentLoans.plans.plan1.rate" data-tax-format="pct">9%</span> of (£2,750 − <span data-tax-figure="studentLoans.plans.plan1.monthlyThreshold" data-tax-format="gbp0">£2,241</span>) = £45.81</td><td>£45</td></tr>
+            <tr><td>Plan 2, £35,000 a year</td><td>£2,916.67</td><td><span data-tax-figure="studentLoans.plans.plan2.rate" data-tax-format="pct">9%</span> of (£2,916.67 − <span data-tax-figure="studentLoans.plans.plan2.monthlyThreshold" data-tax-format="gbp0">£2,448</span>) = £42.18</td><td>£42</td></tr>
+            <tr><td>Plan 4, £36,000 a year</td><td>£3,000.00</td><td><span data-tax-figure="studentLoans.plans.plan4.rate" data-tax-format="pct">9%</span> of (£3,000 − <span data-tax-figure="studentLoans.plans.plan4.monthlyThreshold" data-tax-format="gbp0">£2,816</span>) = £16.56</td><td>£16</td></tr>
+            <tr><td>Plan 5, £28,000 a year</td><td>£2,333.33</td><td><span data-tax-figure="studentLoans.plans.plan5.rate" data-tax-format="pct">9%</span> of (£2,333.33 − <span data-tax-figure="studentLoans.plans.plan5.monthlyThreshold" data-tax-format="gbp0">£2,083</span>) = £22.53</td><td>£22</td></tr>
+            <tr><td>Postgraduate, £24,000 a year</td><td>£2,000.00</td><td><span data-tax-figure="studentLoans.plans.postgrad.rate" data-tax-format="pct">6%</span> of (£2,000 − <span data-tax-figure="studentLoans.plans.postgrad.monthlyThreshold" data-tax-format="gbp0">£1,750</span>) = £15.00</td><td>£15</td></tr>
           </tbody>
         </table>
-        <p>Because the calculation is per pay period, the annual total is close to, but not always exactly, 9% of your yearly pay above the yearly threshold. On £35,000, a Plan 2 borrower repays £42 a month under payroll rounding, which is £504 a year; the annual calculation of 9% of £5,615 gives £505.35. The <a href="/tools/take-home-pay/">take-home pay calculator</a> uses the annual figure and shows it alongside Income Tax and National Insurance, so expect a small difference from your payslip.</p>
+        <p>Because the calculation is per pay period, the annual total is close to, but not always exactly, <span data-tax-figure="studentLoans.plans.plan2.rate" data-tax-format="pct">9%</span> of your yearly pay above the yearly threshold. On £35,000, a Plan 2 borrower repays £42 a month under payroll rounding, which is £504 a year; the annual calculation of <span data-tax-figure="studentLoans.plans.plan2.rate" data-tax-format="pct">9%</span> of £5,615 gives £505.35. The <a href="/tools/take-home-pay/">take-home pay calculator</a> uses the annual figure and shows it alongside Income Tax and National Insurance, so expect a small difference from your payslip.</p>
         <p>If you are paid weekly, fortnightly or four-weekly, your employer uses the matching weekly or monthly threshold. GOV.UK lists weekly thresholds of <span data-tax-figure="studentLoans.plans.plan1.weeklyThreshold" data-tax-format="gbp0">£517</span> for Plan 1, <span data-tax-figure="studentLoans.plans.plan2.weeklyThreshold" data-tax-format="gbp0">£565</span> for Plan 2, <span data-tax-figure="studentLoans.plans.plan4.weeklyThreshold" data-tax-format="gbp0">£649</span> for Plan 4, <span data-tax-figure="studentLoans.plans.plan5.weeklyThreshold" data-tax-format="gbp0">£480</span> for Plan 5 and <span data-tax-figure="studentLoans.plans.postgrad.weeklyThreshold" data-tax-format="gbp0">£403</span> for a Postgraduate Loan.</p>
 
         <h2 id="bonus">Bonuses, part-time work and two jobs</h2>
@@ -266,8 +266,8 @@
             <tr><td>Postgraduate Loan</td><td><span data-tax-figure="studentLoans.plans.postgrad.interest">6%</span></td></tr>
             <tr><td>Plan 2 while studying (and until the April after you leave, with part-time exceptions)</td><td>Usually RPI plus 3%, capped at <span data-tax-figure="studentLoans.plans.plan2.capRate" data-tax-format="pct">6%</span> until <span data-tax-figure="studentLoans.plans.plan2.capUntil">31 August 2027</span></td></tr>
             <tr><td>Plan 2 after leaving, income <span data-tax-figure="studentLoans.plans.plan2.threshold" data-tax-format="gbp0">£29,385</span> or less</td><td><span data-tax-figure="studentLoans.plans.plan2.interestLow">4.1%</span></td></tr>
-            <tr><td>Plan 2 after leaving, income £29,386 to £52,884</td><td>4.1% plus up to 1.9%, rising with income</td></tr>
-            <tr><td>Plan 2 after leaving, income £52,885 or more</td><td><span data-tax-figure="studentLoans.plans.plan2.capRate" data-tax-format="pct">6%</span> (capped until <span data-tax-figure="studentLoans.plans.plan2.capUntil">31 August 2027</span>)</td></tr>
+            <tr><td>Plan 2 after leaving, income <span data-tax-figure="studentLoans.plans.plan2.interestBandFrom" data-tax-format="gbp0">£29,386</span> to <span data-tax-figure="studentLoans.plans.plan2.interestBandTo" data-tax-format="gbp0">£52,884</span></td><td><span data-tax-figure="studentLoans.plans.plan2.interestLow">4.1%</span> plus up to <span data-tax-figure="studentLoans.plans.plan2.interestExtra">1.9%</span>, rising with income</td></tr>
+            <tr><td>Plan 2 after leaving, income <span data-tax-figure="studentLoans.plans.plan2.interestBandHighFrom" data-tax-format="gbp0">£52,885</span> or more</td><td><span data-tax-figure="studentLoans.plans.plan2.capRate" data-tax-format="pct">6%</span> (capped until <span data-tax-figure="studentLoans.plans.plan2.capUntil">31 August 2027</span>)</td></tr>
           </tbody>
         </table>
         <p>Interest rates are reviewed each September and can change during the year. Plan 1 and Plan 4 use the lower of RPI or the Bank of England base rate plus 1%; Plan 5 uses RPI. Your annual statement in the online account shows the interest applied and your current balance. Treat the balance as a moving number, not a fixed debt you must clear at all costs.</p>
@@ -308,7 +308,7 @@
         <p>Before overpaying, make sure your emergency fund covers three to six months of essentials, any higher-interest debt is cleared and you are claiming your full employer pension match. For most borrowers those come first. See the <a href="/guides/emergency-fund-uk.html">emergency fund guide</a> and the <a href="/guides/workplace-pension-employer-match.html">employer pension match guide</a>.</p>
 
         <div class="cta-panel">
-          <div><h3>See what student loan does to take-home pay.</h3><p>Enter your salary, region and student loan plan to see the 2026/27 deduction alongside tax and National Insurance.</p></div>
+          <div><h3>See what student loan does to take-home pay.</h3><p>Enter your salary, region and student loan plan to see the <span data-tax-figure="year">2026/27</span> deduction alongside tax and National Insurance.</p></div>
           <a class="btn primary" href="/tools/take-home-pay/">Open the take-home pay calculator</a>
         </div>
 
@@ -338,11 +338,11 @@
           <p>The rules and figures on this page are published by these official sources. Rates and thresholds change each year, so confirm the current figure before you act.</p>
           <ol>
             <li><a href="https://www.gov.uk/repaying-your-student-loan/which-repayment-plan-you-are-on" target="_blank" rel="noopener noreferrer">GOV.UK — Which repayment plan you’re on</a> — plan eligibility by nation, course and start date.</li>
-            <li><a href="https://www.gov.uk/repaying-your-student-loan/what-you-pay" target="_blank" rel="noopener noreferrer">GOV.UK — How much you repay</a> — 2026/27 thresholds, 9% and 6% rates, rounding, multiple plans and interest by plan.</li>
+            <li><a href="https://www.gov.uk/repaying-your-student-loan/what-you-pay" target="_blank" rel="noopener noreferrer">GOV.UK — How much you repay</a> — <span data-tax-figure="year">2026/27</span> thresholds, <span data-tax-figure="studentLoans.plans.plan1.rate" data-tax-format="pct">9%</span> and <span data-tax-figure="studentLoans.plans.postgrad.rate" data-tax-format="pct">6%</span> rates, rounding, multiple plans and interest by plan.</li>
             <li><a href="https://www.gov.uk/repaying-your-student-loan/when-you-start-repaying" target="_blank" rel="noopener noreferrer">GOV.UK — When you start repaying</a> — repayment start dates and early repayment rules.</li>
             <li><a href="https://www.gov.uk/repaying-your-student-loan/getting-a-refund" target="_blank" rel="noopener noreferrer">GOV.UK — Getting a refund</a> — refund grounds, timing and final-year overpayments.</li>
             <li><a href="https://www.gov.uk/repaying-your-student-loan/when-your-student-loan-gets-written-off-or-cancelled" target="_blank" rel="noopener noreferrer">GOV.UK — When your student loan gets written off or cancelled</a> — write-off periods for each plan.</li>
-            <li><a href="https://www.gov.uk/government/publications/student-loans-a-guide-to-terms-and-conditions/student-loans-a-guide-to-terms-and-conditions-2026-to-2027" target="_blank" rel="noopener noreferrer">GOV.UK — Student loans: a guide to terms and conditions 2026 to 2027</a> — full plan rules, including the 6% interest cap from 1 September 2026 to 31 August 2027.</li>
+            <li><a href="https://www.gov.uk/government/publications/student-loans-a-guide-to-terms-and-conditions/student-loans-a-guide-to-terms-and-conditions-2026-to-2027" target="_blank" rel="noopener noreferrer">GOV.UK — Student loans: a guide to terms and conditions 2026 to 2027</a> — full plan rules, including the <span data-tax-figure="studentLoans.plans.plan2.capRate" data-tax-format="pct">6%</span> interest cap from <span data-tax-figure="studentLoans.plans.plan2.capFrom">1 September 2026</span> to <span data-tax-figure="studentLoans.plans.plan2.capUntil">31 August 2027</span>.</li>
           </ol>
           <p class="review-note">Written and edited by <a href="/about.html">Ryan</a> · <a href="/editorial-standards.html">How we research and check pages</a> · <a href="/contact.html">Report an error</a> · Figures checked <span data-tax-figure="checked">15 December 2026</span>.</p>
         </section>

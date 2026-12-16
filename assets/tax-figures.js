@@ -16,10 +16,12 @@
    Checked against GOV.UK on 15 December 2026.
 
    To update for a new tax year:
-   1. Change the figures here and update `checked`.
-   2. Review worked examples, FAQs, sources and JSON-LD on the tax pages.
-   3. Run `node scripts/check-tax-figures.js` to verify labels, tables and
-      key worked examples.
+   1. Change `year`, the figures here and `checked`; boundary dates and
+      carry-forward years derive from `year`.
+   2. Review worked examples, FAQs, sources, JSON-LD and head metadata on
+      the tax pages.
+   3. Run `node scripts/check-tax-figures.js` to verify labels, tables,
+      FAQs, metadata and key worked examples.
    4. Bump CACHE in /sw.js.
    ========================================================================== */
 (function (root) {
@@ -34,10 +36,6 @@
 
   var tax = {
     year: '2026/27',
-    nextYear: '2027/28',
-    starts: '6 April 2026',
-    ends: '5 April 2027',
-    nextStarts: '6 April 2027',
     checked: '15 December 2026',
     standardTaxCode: '1257L',
 
@@ -103,6 +101,11 @@
           weeklyThreshold: 565,
           rate: 9,
           interestLow: '4.1%',
+          interestExtra: '1.9%',
+          interestBandFrom: 29386,
+          interestBandTo: 52884,
+          interestBandHighFrom: 52885,
+          capFrom: '1 September 2026',
           capRate: 6,
           capUntil: '31 August 2027',
           writeOffYears: 30
@@ -145,6 +148,7 @@
 
     allowances: {
       isa: 20000,
+      cancelledCashIsaLimit: 12000, // planned under-65 cut, cancelled at Autumn Budget 2026
       lifetimeIsa: 4000,
       juniorIsa: 9000,
       lifetimeIsaBonusRate: 25,
@@ -192,7 +196,6 @@
     },
 
     future: {
-      from: '6 April 2027',
       savingsRates: futureRates,
       propertyRates: futureRates,
       propertyScope: 'England, Wales and Northern Ireland'
@@ -220,6 +223,21 @@
   // Derived from the Personal Allowance and taper, so it cannot drift.
   tax.incomeTax.taper.zeroAt = tax.incomeTax.taper.threshold
     + tax.incomeTax.personalAllowance / tax.incomeTax.taper.reductionPerPound;
+
+  // Derived tax years and boundary dates, so only `year` and the backdate
+  // count need editing at rollover.
+  function yearOffset(offset) {
+    var start = parseInt(tax.year.slice(0, 4), 10) + offset;
+    return start + '/' + ('0' + ((start + 1) % 100)).slice(-2);
+  }
+  var startYear = parseInt(tax.year.slice(0, 4), 10);
+  tax.nextYear = yearOffset(1);
+  tax.starts = '6 April ' + startYear;
+  tax.ends = '5 April ' + (startYear + 1);
+  tax.nextStarts = '6 April ' + (startYear + 1);
+  tax.future.from = tax.nextStarts;
+  tax.carryForwardYears = [-3, -2, -1].map(yearOffset);
+  tax.allowances.marriageAllowance.backdateStart = yearOffset(-tax.allowances.marriageAllowance.backdateYears);
 
   function value(path) {
     return String(path).split('.').reduce(function (obj, key) {

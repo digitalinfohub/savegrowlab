@@ -8,12 +8,18 @@
       node scripts/check-tax-figures.js
 
   It checks:
-  - every [data-tax-figure] label and [data-tax-band-rates] label;
+  - every [data-tax-figure] label (plain text only) and [data-tax-bands] table;
   - the student loan tables and plan select;
-  - the main take-home worked examples and FAQ JSON-LD;
-  - the student loan guide worked examples and weekly thresholds;
+  - FAQPage JSON-LD matches the visible FAQ after whitespace and
+    punctuation normalisation, with no unlabelled tax years in body text;
+  - the main take-home worked examples and JSON-LD;
+  - the student loan guide worked examples, weekly thresholds and Article JSON-LD;
   - key tax-year-end checklist figures in visible text and JSON-LD;
-  - basic internal relationships (LISA bonus, Marriage Allowance, taper).
+  - every title/description/og/twitter field on the take-home, student loan,
+    tax-year-end, energy and side-income pages, plus energy JSON-LD;
+  - internal relationships (LISA bonus, Marriage Allowance, taper,
+    Plan 2 interest bands and cap, derived tax years and boundary dates,
+    workplace pension).
 */
 
 const fs = require('fs');
@@ -23,7 +29,7 @@ const Tax = require('../assets/tax-figures.js');
 const root = path.resolve(__dirname, '..');
 const figures = Tax.figures;
 const errors = [];
-const counts = { spans: 0, tables: 0, selects: 0 };
+const counts = { spans: 0, tables: 0, selects: 0, faqPages: 0, faqQuestions: 0 };
 
 function fail(message) { errors.push(message); }
 
@@ -39,8 +45,16 @@ function decode(s) {
     .replace(/&#0*39;|&#x0*27;/gi, "'");
 }
 
-function norm(s) { return decode(s).replace(/\s+/g, ' ').trim(); }
+function norm(s) {
+  return decode(s)
+    .replace(/\s+/g, ' ')
+    .replace(/\(\s+/g, '(')
+    .replace(/\s+\)/g, ')')
+    .replace(/\s+([,.;:?!\/])/g, '$1')
+    .trim();
+}
 function stripTags(s) { return s.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]*>/g, ' '); }
+function stripLabels(s) { return s.replace(/<([a-z][a-z0-9]*)\b[^>]*\bdata-tax-figure="[^"]+"[^>]*>[\s\S]*?<\/\1>/gi, ' '); }
 
 function plain(rel) {
   const html = read(rel)
@@ -49,20 +63,122 @@ function plain(rel) {
   return norm(stripTags(html));
 }
 
-function jsonLd(rel) {
+function collectStrings(value, out) {
+  if (typeof value === 'string') out.push(value);
+  else if (Array.isArray(value)) value.forEach(function (entry) { collectStrings(entry, out); });
+  else if (value && typeof value === 'object') Object.values(value).forEach(function (entry) { collectStrings(entry, out); });
+  return out;
+}
+
+function jsonLdItems(rel) {
   const html = read(rel);
   const blocks = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   const strings = [];
-  function walk(value) {
-    if (typeof value === 'string') strings.push(value);
-    else if (Array.isArray(value)) value.forEach(walk);
-    else if (value && typeof value === 'object') Object.values(value).forEach(walk);
-  }
+  const items = [];
   blocks.forEach(function (block) {
-    try { walk(JSON.parse(block[1])); }
-    catch (e) { fail(rel + ': invalid JSON-LD: ' + e.message); }
+    let data;
+    try { data = JSON.parse(block[1]); }
+    catch (e) { fail(rel + ': invalid JSON-LD: ' + e.message); return; }
+    (Array.isArray(data) ? data : [data]).forEach(function (item) {
+      if (item && typeof item === 'object') items.push(item);
+    });
+    collectStrings(data, strings);
+  });
+  return { items: items, text: norm(strings.join(' ')) };
+}
+
+function jsonLd(rel) { return jsonLdItems(rel).text; }
+
+function jsonLdTypeText(rel, type) {
+  const strings = [];
+  jsonLdItems(rel).items.forEach(function (item) {
+    if (item['@type'] === type) collectStrings(item, strings);
   });
   return norm(strings.join(' '));
+}
+
+function metaFields(rel) {
+  const html = read(rel);
+  const fields = [];
+  for (const m of html.matchAll(/<title[^>]*>([\s\S]*?)<\/title>/gi)) {
+    fields.push({ key: 'title', content: norm(decode(stripTags(m[1]))) });
+  }
+  for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const tag = m[0];
+    const key = tag.match(/\b(?:name|property)="([^"]+)"/i);
+    if (!key || !/^(description|og:description|og:title|twitter:description|twitter:title)$/i.test(key[1])) continue;
+    const content = tag.match(/\bcontent="([^"]*)"/i);
+    if (content) fields.push({ key: key[1].toLowerCase(), content: norm(decode(content[1])) });
+  }
+  return fields;
+}
+
+/* Checks every copy of the named head fields, so a stale og: or twitter:
+   copy cannot hide behind a correct <meta name="description">. */
+function expectMetaFields(rel, keys, needle, label) {
+  const wanted = norm(needle);
+  const fields = metaFields(rel);
+  keys.forEach(function (key) {
+    const matches = fields.filter(function (field) { return field.key === key; });
+    if (!matches.length) { fail(rel + ': missing ' + key + ' metadata for ' + label); return; }
+    matches.forEach(function (field) {
+      if (!field.content.includes(wanted)) {
+        fail(rel + ': ' + key + ' metadata missing ' + label + ' -> "' + wanted + '"');
+      }
+    });
+  });
+}
+
+function visibleFaq(rel) {
+  const html = read(rel);
+  const items = [];
+  for (const m of html.matchAll(/<details[^>]*class="[^"]*faq-item[^"]*"[^>]*>([\s\S]*?)<\/details>/gi)) {
+    const inner = m[1];
+    const q = inner.match(/<summary[^>]*>([\s\S]*?)<\/summary>/i);
+    if (!q) continue;
+    items.push({
+      q: norm(stripTags(q[1])),
+      a: norm(stripTags(inner.slice(q.index + q[0].length)))
+    });
+  }
+  return items;
+}
+
+/* FAQPage data must match the visible FAQ after whitespace and punctuation
+   normalisation. Tax figures in visible answers use [data-tax-figure], so
+   this keeps the FAQ JSON-LD tied to the same checked labels. */
+function checkFaq(rel) {
+  const faqs = jsonLdItems(rel).items.filter(function (item) { return item['@type'] === 'FAQPage'; });
+  const visible = visibleFaq(rel);
+  if (!faqs.length) {
+    if (visible.length) fail(rel + ': visible FAQ has no FAQPage JSON-LD');
+    return;
+  }
+  counts.faqPages++;
+  const questions = [];
+  faqs.forEach(function (faq) {
+    const entities = Array.isArray(faq.mainEntity) ? faq.mainEntity : (faq.mainEntity ? [faq.mainEntity] : []);
+    entities.forEach(function (item) {
+      if (!item || item['@type'] !== 'Question') return;
+      const answer = item.acceptedAnswer && typeof item.acceptedAnswer === 'object' ? item.acceptedAnswer.text : '';
+      questions.push({ q: norm(stripTags(String(item.name || ''))), a: norm(stripTags(String(answer || ''))) });
+    });
+  });
+  questions.forEach(function (question) {
+    counts.faqQuestions++;
+    const index = visible.findIndex(function (item) { return item.q === question.q; });
+    if (index === -1) {
+      fail(rel + ': FAQ question in JSON-LD has no matching visible FAQ -> "' + question.q + '"');
+      return;
+    }
+    if (visible[index].a !== question.a) {
+      fail(rel + ': FAQ answer in JSON-LD differs from the visible FAQ -> "' + question.q + '"');
+    }
+    visible.splice(index, 1);
+  });
+  visible.forEach(function (item) {
+    fail(rel + ': visible FAQ item missing from FAQPage JSON-LD -> "' + item.q + '"');
+  });
 }
 
 function htmlFiles(dir, prefix) {
@@ -124,8 +240,19 @@ htmlFiles(root, '').forEach(function (rel) {
     const fmtMatch = attrs.match(/\bdata-tax-format="([^"]+)"/);
     const val = Tax.value(p);
     if (val === undefined) { fail(rel + ': unknown data-tax-figure "' + p + '"'); continue; }
+    if (/<[a-z!\/]/i.test(m[4])) fail(rel + ': data-tax-figure "' + p + '" must contain plain text, not nested tags');
     const expected = Tax.format(val, fmtMatch ? fmtMatch[1] : '');
     if (inner !== expected) fail(rel + ': fallback "' + inner + '" != "' + expected + '" for ' + p);
+  }
+
+  /* Tax years in visible body text must use a label; updates.html is a
+     historical log and intentionally keeps the years it records. */
+  if (rel !== 'updates.html') {
+    const main = stripLabels((html.match(/<main\b[\s\S]*?<\/main>/i) || [''])[0]
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' '));
+    const years = [...new Set(norm(stripTags(main)).match(/\b20\d\d\/\d\d\b/g) || [])];
+    if (years.length) fail(rel + ': unlabelled tax year in page text -> ' + years.join(', '));
   }
 
   for (const m of html.matchAll(plansRe)) {
@@ -155,12 +282,21 @@ htmlFiles(root, '').forEach(function (rel) {
       fail(rel + ': plan select fallback options no longer match tax-figures.js');
     }
   }
+
+  checkFaq(rel);
 });
 
 /* 2. Take-home calculator worked examples and FAQ JSON-LD. */
 const takeRel = 'tools/take-home-pay/index.html';
 const takeP = plain(takeRel);
 const takeJ = jsonLd(takeRel);
+const takeApp = jsonLdTypeText(takeRel, 'WebApplication');
+const takeHow = jsonLdTypeText(takeRel, 'HowTo');
+expectIn(takeRel, takeApp, 'Take-Home Pay Calculator UK ' + figures.year, 'WebApplication JSON-LD name');
+expectIn(takeRel, takeApp, 'See what a UK salary pays after tax in ' + figures.year + '.', 'WebApplication JSON-LD description');
+expectIn(takeRel, takeHow, 'take-home pay calculator with ' + figures.year + ' UK Income Tax', 'HowTo JSON-LD description');
+expectMetaFields(takeRel, ['title', 'og:title', 'twitter:title'], 'Take-Home Pay Calculator UK ' + figures.year, 'tax year');
+expectMetaFields(takeRel, ['description', 'og:description', 'twitter:description'], 'pays after tax in ' + figures.year + '.', 'tax year');
 const it = figures.incomeTax;
 const allowance = it.personalAllowance;
 const basicRate = it.rUK.bands[0].rate;
@@ -256,6 +392,10 @@ expectIn(slRel, slJ, 'Plan 2 loans are written off ' + p2.writeOffYears + ' year
 expectIn(slRel, slJ, 'Plan 5 after ' + p5.writeOffYears + ' years', 'FAQ JSON-LD write-off Plan 5');
 expectIn(slRel, slJ, 'Plan 1 after ' + p1.writeOffYears + ' years', 'FAQ JSON-LD write-off Plan 1');
 expectIn(slRel, slJ, 'Plan 4 after ' + p4.writeOffYears + ' years', 'FAQ JSON-LD write-off Plan 4');
+const slArticle = jsonLdTypeText(slRel, 'Article');
+expectIn(slRel, slArticle, 'How UK student loan repayment works in ' + figures.year + ': thresholds for every plan, ' + Tax.pct(p2.rate) + ' and ' + Tax.pct(figures.studentLoans.plans.postgrad.rate) + ' rates', 'Article JSON-LD description');
+expectMetaFields(slRel, ['title', 'og:title', 'twitter:title'], 'Student Loan Repayment UK ' + figures.year, 'tax year');
+expectMetaFields(slRel, ['description', 'og:description', 'twitter:description'], 'student loan repayment works in ' + figures.year + ': thresholds for every plan, ' + Tax.pct(p2.rate) + ' and ' + Tax.pct(figures.studentLoans.plans.postgrad.rate) + ' rates', 'description');
 
 /* 4. Tax-year-end checklist key figures in visible text and FAQ JSON-LD. */
 const tyRel = 'post/tax-year-end-money-checklist.html';
@@ -274,6 +414,19 @@ const a = figures.allowances;
   expectIn(tyRel, tyP, token, 'visible tax-year-end figure');
   expectIn(tyRel, tyJ, token, 'FAQ JSON-LD tax-year-end figure');
 });
+expectIn(tyRel, jsonLdTypeText(tyRel, 'BlogPosting'), 'Ten jobs to do before ' + figures.ends + ':', 'BlogPosting JSON-LD description');
+expectMetaFields(tyRel, ['title', 'og:title', 'twitter:title'], 'Tax Year End Checklist ' + figures.year, 'tax year');
+expectMetaFields(tyRel, ['description', 'og:description', 'twitter:description'], 'Ten jobs to do before ' + figures.ends + ':', 'end date');
+
+/* 4b. Energy tool VAT in head metadata and JSON-LD. */
+const energyRel = 'tools/energy-cost/index.html';
+const energyVat = Tax.format(figures.vat.domesticEnergyRate, 'pct');
+expectIn(energyRel, jsonLdTypeText(energyRel, 'WebApplication'), 'including the standing charge and ' + energyVat + ' VAT', 'WebApplication JSON-LD description');
+expectMetaFields(energyRel, ['description', 'og:description', 'twitter:description'], 'including the standing charge and ' + energyVat + ' VAT', 'VAT');
+
+/* 4c. Side-income guide head metadata keeps the trading allowance tied to the module. */
+const earnRel = 'guides/earn-more-uk-side-income.html';
+expectMetaFields(earnRel, ['description', 'og:description', 'twitter:description'], 'the ' + money0(a.tradingAllowance) + ' trading allowance', 'trading allowance');
 
 /* 5. Internal relationships that must hold in the data. */
 if (a.lifetimeIsaBonusMax !== a.lifetimeIsa * a.lifetimeIsaBonusRate / 100) {
@@ -292,10 +445,50 @@ if (Tax.calcTakeHome(it.taper.zeroAt, 0, 'ruk', 'none').allowance !== 0) {
   fail('Personal Allowance is not zero at taper.zeroAt');
 }
 
+function pctNumber(s) { return parseFloat(String(s).replace('%', '')); }
+if (Math.abs(pctNumber(p2.interestLow) + pctNumber(p2.interestExtra) - p2.capRate) > 1e-9) {
+  fail('Plan 2 interest low plus extra does not equal the cap rate');
+}
+if (p2.interestBandFrom !== p2.threshold + 1) {
+  fail('Plan 2 interest band does not start just above the repayment threshold');
+}
+if (p2.interestBandHighFrom !== p2.interestBandTo + 1) {
+  fail('Plan 2 higher-interest band does not start at the next pound');
+}
+
+function yearLabel(start) {
+  return start + '/' + ('0' + ((start + 1) % 100)).slice(-2);
+}
+const yearStart = parseInt(figures.year.slice(0, 4), 10);
+if (!/^\d{4}\/\d{2}$/.test(figures.year) || figures.nextYear !== yearLabel(yearStart + 1)) {
+  fail('nextYear is not the tax year after year');
+}
+if (figures.starts !== '6 April ' + yearStart || figures.ends !== '5 April ' + (yearStart + 1) || figures.nextStarts !== '6 April ' + (yearStart + 1)) {
+  fail('Tax-year boundary dates do not match year');
+}
+if (figures.future.from !== figures.nextStarts) {
+  fail('future.from does not match nextStarts');
+}
+if (JSON.stringify(figures.carryForwardYears) !== JSON.stringify([-3, -2, -1].map(function (o) { return yearLabel(yearStart + o); }))) {
+  fail('carryForwardYears is not the previous three tax years derived from year');
+}
+if (a.marriageAllowance.backdateStart !== yearLabel(yearStart - a.marriageAllowance.backdateYears)) {
+  fail('Marriage Allowance backdateStart is not derived from backdateYears');
+}
+if (a.personalSavingsAllowance.basic < a.personalSavingsAllowance.higher || a.personalSavingsAllowance.higher < a.personalSavingsAllowance.additional) {
+  fail('Personal Savings Allowance thresholds are not in basic >= higher >= additional order');
+}
+if (a.workplacePension.totalMin !== a.workplacePension.employerMin + a.workplacePension.employeeMin) {
+  fail('Workplace pension minimum total does not equal employer plus employee minimum');
+}
+if (!(a.cancelledCashIsaLimit > 0 && a.cancelledCashIsaLimit < a.isa)) {
+  fail('Cancelled cash ISA limit is not below the ISA allowance');
+}
+
 if (errors.length) {
   console.error('Tax figure checks failed (' + errors.length + '):');
   errors.forEach(function (e) { console.error('  - ' + e); });
   process.exit(1);
 }
 
-console.log('Tax figures OK (' + figures.year + '): ' + counts.spans + ' labels, ' + counts.tables + ' tables, ' + counts.selects + ' plan select, plus worked examples and JSON-LD.');
+console.log('Tax figures OK (' + figures.year + '): ' + counts.spans + ' labels, ' + counts.tables + ' tables, ' + counts.selects + ' plan select, ' + counts.faqPages + ' FAQ pages (' + counts.faqQuestions + ' questions), plus worked examples and JSON-LD.');

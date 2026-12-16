@@ -2,6 +2,13 @@
 
 A compact record of each improvement cycle so future work does not repeat topics or undo earlier fixes. Newest first.
 
+## Tax figures centralised in page text and FAQ data — 16 December 2026
+
+- Completed the label pass on the remaining hard-coded statutory figures and tax years: Personal Savings Allowance and starting-rate figures in the compound interest, emergency fund and inflation pages; the ISA/LISA wrapper table on the investing page; the Lifetime ISA overview bullet in the house-deposit guide; the trading allowance card on the pay-rise script; the `Figures checked` date on the inflation tool; and the remaining source-line and FAQ values in the ISA and student loan guides.
+- Added new module fields for the cancelled £12,000 cash ISA limit, Plan 2 interest bands, cap and cap date, and derived `nextYear`, `starts`, `ends`, `nextStarts`, `future.from`, `carryForwardYears` and `marriageAllowance.backdateStart` from `year` and `backdateYears` instead of storing tax years and boundaries by hand.
+- Extended `scripts/check-tax-figures.js`: FAQPage JSON-LD must match the visible FAQ after whitespace and punctuation normalisation (59 pages, 260 questions); labels must contain plain text only; unlabelled tax years in page body text fail the check (historical entries in `updates.html` are skipped); every title/description/og/twitter copy on the take-home, student loan, tax-year-end, energy and side-income pages is tied to module values, as is non-FAQ JSON-LD; Plan 2 interest bands/cap, derived tax years and boundary dates, PSA ordering, workplace pension minimum and cancelled cash ISA limit have internal relationship checks.
+- Verified with `node --check`, the tax checker (472 labels, 3 tables, 1 select, 59 FAQ pages/260 questions) and a hydration pass over the edited pages. Service worker cache bumped to `sgl-v22`.
+
 ## Tax figures centralised — 15 December 2026
 
 - Merged cycle 2 into `main` (`d22af3a`) and pushed it live.
