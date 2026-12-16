@@ -333,6 +333,69 @@
   var NAME = 'Penny';
   var GREETING = "Hi, I'm Penny — your money-saving assistant. I ask a few quick questions, then turn your answers into a monthly number you can actually use. What are you saving for?";
 
+  var PENNY_LINES = {
+    home: [
+      "Hi, I'm Penny. Tap me for a quick money plan.",
+      'What are you saving for? I can turn it into a monthly amount.',
+      'Small steps add up. Ask me where to start.'
+    ],
+    tools: [
+      'Stuck on the numbers? Tap me for a plain-English answer.',
+      'I can point you to the right calculator.',
+      'Want a quick plan before you fill in the form?'
+    ],
+    guides: [
+      'Reading this guide? I can turn the idea into a monthly amount.',
+      'Have a money question? Tap me and ask.',
+      'I know this site. Ask me where to go next.'
+    ],
+    post: [
+      'Any question from the post? I can help.',
+      'Turn the idea into a plan in three questions.',
+      'Tap me if you want the next step.'
+    ],
+    challenges: [
+      'Keep the streak alive. I can help you pick a target.',
+      'Small weekly amounts beat big intentions.',
+      'Need a number for your challenge? Tap me.'
+    ],
+    autopilot: [
+      'Want the whole plan in order? Tap me.',
+      'Start with one month of essentials. I can show you how.',
+      'I can sequence buffer, debt and goal.'
+    ],
+    invest: [
+      'New to investing? Ask me where to start.',
+      'Fees and risk matter more than hype. Tap me to talk it through.',
+      'I can explain the ISA basics in plain English.'
+    ],
+    takehome: [
+      'Curious what lands after tax? I can explain take-home pay.',
+      'Pension or student loan? Tap me and ask how it changes your pay.'
+    ],
+    energy: [
+      'Paying too much for energy? Ask me what to check first.',
+      'Standing charge or unit rate? Tap me and I will explain.'
+    ],
+    inflation: [
+      'Inflation eats into savings. Ask me what your money might buy later.',
+      'Wondering if your savings keep pace? Tap me.'
+    ],
+    overpayment: [
+      'Thinking about overpaying your mortgage? Ask me about the trade-offs.',
+      'Overpayments cut interest first. Tap me to see how it works.'
+    ],
+    quiz: [
+      'How healthy are your money habits? Tap me for a one-minute check.',
+      'Want one thing to fix first? Ask me about the money health check.'
+    ],
+    general: [
+      "Hi, I'm Penny. Tap me for a quick money plan.",
+      'Ask me a money question. I answer on this device.',
+      'Need a nudge? Tap me.'
+    ]
+  };
+
   var QUICK_CHIPS = ['Holiday', 'Emergency fund', 'Pay off debt', 'Budget my pay', 'Just looking'];
   var tradingAllowanceText = TAX ? gbp0(TAX.allowances.tradingAllowance) + ' ' : '';
   var energyVatText = TAX ? pctText(TAX.vat.domesticEnergyRate) + ' ' : '';
@@ -620,11 +683,44 @@
   }
 
   var pennySeq = 0;
+  function pennyCoinSvg() {
+    return '' +
+      '<svg class="penny-svg" viewBox="0 0 96 96" aria-hidden="true" focusable="false">' +
+        '<ellipse class="penny-shadow" cx="48" cy="88" rx="24" ry="4.5"/>' +
+        '<g class="penny-body">' +
+          '<g class="penny-legs">' +
+            '<path class="penny-leg penny-leg-l" d="M40 66 C39 72 37 78 33 83"/>' +
+            '<ellipse class="penny-foot penny-foot-l" cx="31" cy="84" rx="6.5" ry="3.2"/>' +
+            '<path class="penny-leg penny-leg-r" d="M56 66 C57 72 59 78 63 83"/>' +
+            '<ellipse class="penny-foot penny-foot-r" cx="65" cy="84" rx="6.5" ry="3.2"/>' +
+          '</g>' +
+          '<g class="penny-arms">' +
+            '<path class="penny-arm penny-arm-l" d="M20 44 C14 42 10 37 8 31"/>' +
+            '<circle class="penny-hand penny-hand-l" cx="7.5" cy="29.5" r="3.7"/>' +
+            '<path class="penny-arm penny-arm-r" d="M76 44 C82 48 87 53 89 59"/>' +
+            '<circle class="penny-hand penny-hand-r" cx="90" cy="61" r="3.7"/>' +
+          '</g>' +
+          '<circle class="penny-rim" cx="48" cy="42" r="29"/>' +
+          '<circle class="penny-coin" cx="48" cy="42" r="24.5"/>' +
+          '<circle class="penny-ring" cx="48" cy="42" r="21"/>' +
+          '<g class="penny-face">' +
+            '<g class="penny-eye penny-eye-l"><ellipse cx="39" cy="38" rx="3.2" ry="4.1"/><circle class="penny-glint" cx="40" cy="36.5" r="1.1"/></g>' +
+            '<g class="penny-eye penny-eye-r"><ellipse cx="57" cy="38" rx="3.2" ry="4.1"/><circle class="penny-glint" cx="58" cy="36.5" r="1.1"/></g>' +
+            '<path class="penny-smile" d="M41 49 Q48 55.5 55 49"/>' +
+            '<circle class="penny-cheek" cx="32.5" cy="47" r="2.4"/>' +
+            '<circle class="penny-cheek" cx="63.5" cy="47" r="2.4"/>' +
+          '</g>' +
+          '<text class="penny-denom" x="48" y="63" text-anchor="middle">1p</text>' +
+          '<path class="penny-shine" d="M31 25 Q38 17 49 15.5"/>' +
+        '</g>' +
+      '</svg>';
+  }
+
   function chatTemplate() {
     var inputId = 'pennyInput' + (++pennySeq);
     return '' +
       '<div class="penny-head">' +
-      '<span class="penny-avatar"><img src="/assets/icons/icon-192.png" alt="" width="34" height="34" loading="lazy"></span>' +
+      '<span class="penny-avatar">' + pennyCoinSvg() + '</span>' +
       '<div class="penny-id"><div class="penny-name">' + NAME + ' <span class="tag" style="font-size:9px">on-device</span></div>' +
       '<div class="penny-status"><i></i> Money-saving assistant</div></div>' +
       '<button class="penny-mini-btn" type="button" data-penny-close aria-label="Close assistant">✕</button>' +
@@ -818,7 +914,7 @@
   }
 
   /* Floating launcher + panel */
-  var panelRoot, panelPressed, panelLastFocus = null;
+  var panelRoot, panelPressed, panelLastFocus = null, hidePennySay = null, resumePennyBuddy = null;
   function ensurePanel() {
     if (panelRoot) return panelRoot;
     var panel = document.createElement('div');
@@ -843,8 +939,9 @@
     });
     var pop = $('.penny-pop.open');
     if (pop) pop.classList.remove('open');
+    if (hidePennySay) hidePennySay();
     panelRoot.classList.add('open');
-    document.body.classList.add('no-scroll');
+    document.body.classList.add('no-scroll', 'penny-open');
     setTimeout(function () {
       var input = $('[data-penny-input]', panelRoot);
       if (input) input.focus();
@@ -853,12 +950,262 @@
   function closePanel() {
     if (!panelRoot) return;
     panelRoot.classList.remove('open');
-    document.body.classList.remove('no-scroll');
+    document.body.classList.remove('no-scroll', 'penny-open');
     var back = panelLastFocus && document.contains(panelLastFocus) && typeof panelLastFocus.focus === 'function' ? panelLastFocus : null;
     if (back) back.focus();
+    if (document.activeElement !== back) {
+      var coin = $('.penny-fab', document);
+      if (coin) coin.focus();
+    }
+    if (resumePennyBuddy) resumePennyBuddy();
   }
   SG.openPenny = openPenny;
   SG.closePenny = closePanel;
+
+  /* The animated Penny that wanders the page and says short tips. */
+  function setupPennyBuddy() {
+    var roamer = document.createElement('div');
+    roamer.className = 'penny-roamer';
+    var fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'penny-fab penny-buddy';
+    fab.setAttribute('aria-label', 'Ask Penny, the SaveGrow money assistant');
+    fab.setAttribute('aria-haspopup', 'dialog');
+    fab.setAttribute('aria-describedby', 'penny-say-text');
+    fab.innerHTML = pennyCoinSvg() + '<span class="penny-buddy-tag" aria-hidden="true">Penny</span>';
+    fab.addEventListener('click', openPenny);
+
+    var say = document.createElement('div');
+    say.className = 'penny-say';
+    say.innerHTML = '<span class="penny-say-tab" aria-hidden="true">Penny says</span>' +
+      '<p class="penny-say-text" id="penny-say-text" data-penny-say-text role="status" aria-live="polite" aria-atomic="true"></p>' +
+      '<button class="penny-say-cta" type="button">Ask Penny →</button>' +
+      '<button class="penny-say-quiet" type="button" data-penny-quiet aria-label="Hide Penny tips for this visit">×</button>';
+    say.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-penny-quiet]')) {
+        e.stopPropagation();
+        setQuiet();
+        return;
+      }
+      openPenny();
+    });
+
+    roamer.appendChild(fab);
+    roamer.appendChild(say);
+    document.body.appendChild(roamer);
+
+    var section = nudgeSection();
+    var lines = PENNY_LINES[section];
+    if (!lines) {
+      var contextLine = CONTEXT_QUESTIONS[section];
+      lines = contextLine ? [contextLine] : PENNY_LINES.general;
+    }
+    lines = lines.slice();
+    var lineIndex = 0;
+    var quiet = false;
+    try { quiet = sessionStorage.getItem('sg_penny_quiet') === '1'; } catch (e) {}
+    var posX = null, posY = null, lastSpot = 0;
+    var moveTimer = null, walkTimer = null, sayHideTimer = null, greetTimer = null;
+    var over = false, focused = false;
+    var walking = false;
+
+    function nextLine() {
+      var line = lines[lineIndex % lines.length];
+      lineIndex++;
+      return line;
+    }
+    function bounds() {
+      var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+      var w = roamer.offsetWidth || 68;
+      var h = roamer.offsetHeight || 68;
+      var header = document.querySelector('.site-header');
+      var headerH = header ? header.getBoundingClientRect().height : 0;
+      var minX = 12;
+      var maxX = Math.max(minX, vw - w - 12);
+      var minY = Math.max(12, Math.round(headerH + 14));
+      var bottomLimit = vh - 10;
+      var tabbar = document.querySelector('.tabbar');
+      if (tabbar && window.getComputedStyle(tabbar).display !== 'none') {
+        var tabRect = tabbar.getBoundingClientRect();
+        if (tabRect.height > 0 && tabRect.top > 0) bottomLimit = Math.min(bottomLimit, Math.round(tabRect.top - 8));
+      }
+      var maxY = Math.max(minY, bottomLimit - h - 5);
+      return { vw: vw, vh: vh, w: w, h: h, minX: minX, maxX: maxX, minY: minY, maxY: maxY, bottomLimit: bottomLimit };
+    }
+    function spotsFor(b) {
+      var need = 120;
+      var topY = b.minY + 8;
+      if (topY - 14 < need && b.bottomLimit - (topY + b.h + 6) - 4 < need) {
+        topY = Math.min(b.maxY, Math.max(topY, need + 14));
+      }
+      return [
+        { x: b.maxX, y: b.maxY },
+        { x: b.minX, y: b.maxY },
+        { x: b.maxX, y: Math.round(b.minY + (b.maxY - b.minY) * 0.38) },
+        { x: b.minX, y: Math.round(b.minY + (b.maxY - b.minY) * 0.60) },
+        { x: b.maxX, y: topY },
+        { x: b.minX, y: topY }
+      ];
+    }
+    function placeSay(b) {
+      b = b || bounds();
+      roamer.classList.toggle('say-right', posX > b.vw * 0.5);
+      var sayH = say.offsetHeight || 96;
+      var spaceAbove = posY - 14;
+      var spaceBelow = b.bottomLimit - (posY + b.h + 6) - 4;
+      var below = spaceAbove < sayH && spaceBelow >= spaceAbove;
+      roamer.classList.toggle('say-below', below);
+      return (below ? spaceBelow : spaceAbove) >= sayH;
+    }
+    function setPosition(x, y, animate) {
+      var b = bounds();
+      posX = clamp(Math.round(x), b.minX, b.maxX);
+      posY = clamp(Math.round(y), b.minY, b.maxY);
+      if (!animate) roamer.classList.add('is-placing');
+      roamer.style.transform = 'translate3d(' + posX + 'px,' + posY + 'px,0)';
+      if (!placeSay(b) && say.classList.contains('show')) hideSay();
+      if (!animate) {
+        void roamer.offsetWidth;
+        roamer.classList.remove('is-placing');
+      }
+    }
+    function positionDefault() {
+      var b = bounds();
+      setPosition(b.maxX, b.maxY, false);
+    }
+    function pickSpot() {
+      var b = bounds();
+      var spots = spotsFor(b);
+      var options = [];
+      for (var i = 0; i < spots.length; i++) {
+        if (i === lastSpot) continue;
+        var dx = spots[i].x - (posX == null ? 0 : posX);
+        var dy = spots[i].y - (posY == null ? 0 : posY);
+        if (Math.sqrt(dx * dx + dy * dy) >= 110) options.push(i);
+      }
+      if (!options.length) {
+        for (var j = 0; j < spots.length; j++) if (j !== lastSpot) options.push(j);
+      }
+      if (!options.length) options = [0];
+      var pick = options[Math.floor(Math.random() * options.length)];
+      lastSpot = pick;
+      return spots[pick];
+    }
+    function hideSay() {
+      clearTimeout(sayHideTimer);
+      say.classList.remove('show');
+    }
+    hidePennySay = hideSay;
+    function showSay(text, duration) {
+      if (quiet) return;
+      if (posX == null) positionDefault();
+      $('[data-penny-say-text]', say).textContent = text;
+      if (!placeSay()) return;
+      say.classList.add('show');
+      clearTimeout(sayHideTimer);
+      sayHideTimer = setTimeout(hideSay, duration || 7600);
+    }
+    function sayNext() {
+      if (quiet) return;
+      showSay(nextLine());
+    }
+    function keyboardFocused(el) {
+      if (!el || !el.matches) return false;
+      try { return el.matches(':focus-visible'); } catch (e) { return true; }
+    }
+    function busy() {
+      if (document.hidden) return true;
+      if (over || focused) return true;
+      if (document.body.classList.contains('nudge-visible')) return true;
+      if (document.body.classList.contains('penny-open')) return true;
+      if (document.querySelector('.penny-panel.open, .penny-pop.open')) return true;
+      var active = document.activeElement;
+      return !!(active && roamer.contains(active) && keyboardFocused(active));
+    }
+    function clearMove() {
+      clearTimeout(moveTimer);
+      clearTimeout(walkTimer);
+      moveTimer = walkTimer = null;
+      walking = false;
+      roamer.classList.remove('is-walking');
+    }
+    function scheduleWander(delay) {
+      clearTimeout(moveTimer);
+      if (quiet || reduceMotion) return;
+      var wait = typeof delay === 'number' ? delay : 12000 + Math.random() * 7000;
+      moveTimer = setTimeout(function () {
+        if (over || focused) return;
+        if (busy()) { scheduleWander(3500); return; }
+        roam();
+      }, wait);
+    }
+    function roam() {
+      if (quiet || reduceMotion || walking || busy()) return;
+      clearTimeout(moveTimer);
+      moveTimer = null;
+      if (posX == null) positionDefault();
+      hideSay();
+      var target = pickSpot();
+      walking = true;
+      roamer.classList.add('is-walking');
+      setPosition(target.x, target.y, true);
+      clearTimeout(walkTimer);
+      walkTimer = setTimeout(function () {
+        walking = false;
+        walkTimer = null;
+        roamer.classList.remove('is-walking');
+        if (!quiet && !reduceMotion && !busy()) sayNext();
+        scheduleWander();
+      }, 2100);
+    }
+    function setQuiet() {
+      quiet = true;
+      try { sessionStorage.setItem('sg_penny_quiet', '1'); } catch (e) {}
+      clearTimeout(greetTimer);
+      clearMove();
+      hideSay();
+    }
+    function resume() {
+      if (quiet || reduceMotion || walking) return;
+      scheduleWander(9000);
+    }
+    resumePennyBuddy = function () {
+      if (quiet || reduceMotion || walking) return;
+      scheduleWander(2500);
+    };
+    function startCycle() {
+      if (quiet) return;
+      if (busy()) { greetTimer = setTimeout(startCycle, 3000); return; }
+      sayNext();
+      if (!reduceMotion) scheduleWander(8500);
+    }
+
+    roamer.addEventListener('pointerenter', function () { over = true; });
+    roamer.addEventListener('pointerleave', function () { over = false; resume(); });
+    roamer.addEventListener('focusin', function (e) { focused = keyboardFocused(e.target); });
+    roamer.addEventListener('focusout', function () { focused = false; resume(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { clearMove(); hideSay(); }
+      else if (!quiet && !reduceMotion) scheduleWander(5000);
+    });
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        if (posX == null) positionDefault(); else setPosition(posX, posY, false);
+      }, 120);
+    });
+
+    positionDefault();
+    if (!quiet) greetTimer = setTimeout(startCycle, 2200);
+    SG.pennyBuddy = {
+      roam: roam,
+      say: sayNext,
+      quiet: setQuiet,
+      isQuiet: function () { return quiet; }
+    };
+  }
 
   function setupPenny() {
     document.addEventListener('keydown', function (e) {
@@ -880,13 +1227,7 @@
     });
     if (document.body.getAttribute('data-penny') === 'off') return;
 
-    var fab = document.createElement('button');
-    fab.type = 'button';
-    fab.className = 'penny-fab';
-    fab.setAttribute('aria-label', 'Ask Penny, the SaveGrow money assistant');
-    fab.innerHTML = '<span class="fab-dot"></span> Ask ' + NAME;
-    fab.addEventListener('click', openPenny);
-    document.body.appendChild(fab);
+    setupPennyBuddy();
 
     var pop = document.createElement('div');
     pop.className = 'penny-pop';
@@ -908,6 +1249,7 @@
       if (shown) return;
       try { if (sessionStorage.getItem('sg_pop')) return; } catch (e) {}
       shown = true;
+      if (hidePennySay) hidePennySay();
       var content = kind === 'exit'
         ? '<b>Before you go:</b> the 7-day saving challenge is free and takes two minutes a day.' +
           '<div class="penny-pop-actions"><a class="btn primary sm" href="/guides/no-spend-challenge.html">Start the challenge</a>' +

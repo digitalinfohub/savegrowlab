@@ -2,6 +2,14 @@
 
 A compact record of each improvement cycle so future work does not repeat topics or undo earlier fixes. Newest first.
 
+## Animated Penny assistant — 16 December 2026
+
+- Replaced the floating “Ask Penny” pill with an animated penny-coin character drawn as inline SVG (face, arms, legs, “1p” and a small Penny tag). It idles, blinks and waves, and waddles and steps while travelling.
+- Penny roams between safe spots around the viewport and pauses while hovered, keyboard-focused, on a hidden tab, during nudges or chat, or with reduced motion enabled. Spots and bubble placement use the measured tab bar and viewport, so the coin and bubble stay clear of the tab bar on short landscape screens and inside the viewport on mobile.
+- Her speech bubble has a “Penny says” tab, a polite live region, a real “Ask Penny” button and a quiet button. It cycles short page-aware lines (including the take-home, energy, inflation, mortgage overpayment and money health check pages, with a fallback to the page context prompt), opens the chat on click, and can be quieted for the visit (`sg_penny_quiet`); the coin stays available.
+- Chat header avatars now use the same coin character. Opening the chat hides the roamer (`penny-open`, including hidden from keyboard focus) and closing it restores focus and roaming.
+- Verified with `node --check` and browser checks on desktop, mobile and 568×320 landscape: greeting bubble, roaming between spots with in-viewport bubbles clear of the tab bar, tool-page lines, keyboard and pointer chat open/close with roaming resumed, quiet toggle and reload persistence, nudge hiding and non-focusable state, assistant page without a roamer, reduced-motion lock and no page errors. Service worker cache bumped to `sgl-v23`.
+
 ## Tax figures centralised in page text and FAQ data — 16 December 2026
 
 - Completed the label pass on the remaining hard-coded statutory figures and tax years: Personal Savings Allowance and starting-rate figures in the compound interest, emergency fund and inflation pages; the ISA/LISA wrapper table on the investing page; the Lifetime ISA overview bullet in the house-deposit guide; the trading allowance card on the pay-rise script; the `Figures checked` date on the inflation tool; and the remaining source-line and FAQ values in the ISA and student loan guides.
