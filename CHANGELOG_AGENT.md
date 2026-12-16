@@ -2,6 +2,13 @@
 
 A compact record of each improvement cycle so future work does not repeat topics or undo earlier fixes. Newest first.
 
+## Digital Infohub credit and publisher promo — 16 December 2026
+
+- Made the publisher credit explicit in the footer on all 74 content pages: the brand column has a “A site by Digital Infohub” badge linking to digitalinfohub.net, and the copyright line now reads “SaveGrow Lab is made and published by Digital Infohub” with a link. The 11 old redirect stubs were left untouched.
+- Added a Digital Infohub promo block at the end of every content page except the 404 page (73 pages): a “From our publisher, Digital Infohub” kicker, a heading and paragraph describing digitalinfohub.net (free browser tools, software, plain-language tech guides, games, VR spaces, live market prices, tech/science/finance/world news and the Digi AI guide; no account, no paywall), a “Visit Digital Infohub” button and four short feature cards. Styles use the existing green palette and are responsive in two columns from 820px.
+- Linked existing “published/operated by Digital Infohub” mentions on the about, editorial standards, privacy policy and terms pages to digitalinfohub.net. Service worker cache bumped to `sgl-v24`.
+- Checked with the tax figure checker, `node --check sw.js` and a browser check of the footer and promo on desktop and mobile.
+
 ## Animated Penny assistant — 16 December 2026
 
 - Replaced the floating “Ask Penny” pill with an animated penny-coin character drawn as inline SVG (face, arms, legs, “1p” and a small Penny tag). It idles, blinks and waves, and waddles and steps while travelling.
