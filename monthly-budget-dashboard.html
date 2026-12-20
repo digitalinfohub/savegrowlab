@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06110d">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SaveGrow">
+  <meta name="format-detection" content="telephone=no">
+  <title>Monthly Budget Dashboard: Simple Expense Tracking | SaveGrow Lab</title>
+  <meta name="description" content="A plain-English look at the Monthly Budget Dashboard – Income &amp; Expense Tracker for Excel and Google Sheets: what it does and who it suits.">
+  <meta name="author" content="Ryan, SaveGrow Lab">
+  <meta name="google-adsense-account" content="ca-pub-5443646750699471">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://savegrowlab.co.uk/monthly-budget-dashboard.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SaveGrow Lab">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://savegrowlab.co.uk/monthly-budget-dashboard.html">
+  <meta property="og:title" content="Monthly Budget Dashboard: Simple Expense Tracking | SaveGrow Lab">
+  <meta property="og:description" content="A plain-English look at the Monthly Budget Dashboard – Income &amp; Expense Tracker for Excel and Google Sheets: what it does and who it suits.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1554224154-26032ffc0d07?q=80&amp;w=1200&amp;h=630&amp;auto=format&amp;fit=crop">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A budget spreadsheet, calculator and notebook on a desk">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Monthly Budget Dashboard: Simple Expense Tracking | SaveGrow Lab">
+  <meta name="twitter:description" content="A plain-English look at the Monthly Budget Dashboard – Income &amp; Expense Tracker for Excel and Google Sheets: what it does and who it suits.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1554224154-26032ffc0d07?q=80&amp;w=1200&amp;h=630&amp;auto=format&amp;fit=crop">
+  <meta name="twitter:image:alt" content="A budget spreadsheet, calculator and notebook on a desk">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Simple monthly budgeting and expense tracking with one dashboard",
+  "description": "A plain-English look at the Monthly Budget Dashboard – Income & Expense Tracker for Excel and Google Sheets: what it does and who it suits.",
+  "image": [
+    "https://images.unsplash.com/photo-1554224154-26032ffc0d07?q=80&w=1200&h=630&auto=format&fit=crop"
+  ],
+  "mainEntityOfPage": "https://savegrowlab.co.uk/monthly-budget-dashboard.html",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "articleSection": "Budgeting",
+  "inLanguage": "en-GB",
+  "author": {
+    "@type": "Person",
+    "name": "Ryan",
+    "jobTitle": "Founder and editor",
+    "url": "https://savegrowlab.co.uk/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SaveGrow Lab",
+    "url": "https://savegrowlab.co.uk/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://savegrowlab.co.uk/assets/SGLOGO.png"
+    }
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://savegrowlab.co.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Monthly Budget Dashboard",
+      "item": "https://savegrowlab.co.uk/monthly-budget-dashboard.html"
+    }
+  ]
+}
+  </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5443646750699471"
+     crossorigin="anonymous"></script>
+</head>
+<body data-penny-context="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="SaveGrow Lab home"><img class="brand-logo" src="/assets/SGLOGO.png" width="120" height="60" alt="SaveGrow Lab" fetchpriority="high"><span class="brand-name">SaveGrow Lab</span></a>
+      <nav class="nav-desktop" aria-label="Main navigation"><a href="/tools/">Tools</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/assistant.html">Ask Penny</a><a href="/#install">Install app</a><a href="/glossary.html">Glossary</a><a href="/about.html">About</a></nav>
+      <div class="header-actions">
+        <a class="header-cta" href="/savemoney/">Start saving</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer"><span aria-hidden="true">☰</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-drawer" id="navDrawer">
+    <div class="nav-sheet" role="dialog" aria-modal="true" aria-label="Site menu">
+      <div class="nav-sheet-head">
+        <a class="brand" href="/"><img class="brand-logo" src="/assets/SGLOGO.png" width="120" height="60" alt="SaveGrow Lab" fetchpriority="high"></a>
+        <button class="menu-btn" id="navClose" type="button" aria-label="Close menu">✕</button>
+      </div>
+      <a class="nav-item" href="/">🏡 Home</a>
+      <a class="nav-item" href="/tools/">🧮 All tools</a>
+      <div class="nav-sep"></div>
+      <a class="nav-item" href="/autopilot/">🚀 Money autopilot</a><a class="nav-item" href="/invest/">📈 Investing starter</a><a class="nav-item" href="/challenges/">🏆 Savings challenges</a><a class="nav-item" href="/savemoney/">🎯 Savings goal</a><a class="nav-item" href="/budget/">💷 Budget planner</a><a class="nav-item" href="/emergency-fund/">🛟 Emergency fund</a><a class="nav-item" href="/compound-interest/">📊 Compound interest</a><a class="nav-item" href="/trip-budget/">✈️ Holiday budget</a><a class="nav-item" href="/quickmaths/">🧮 Quick maths</a>
+      <a class="nav-item" href="/tools/">See all 17 tools →</a>
+      <div class="nav-sep"></div>
+      <a class="nav-item" href="/guides/">📚 Guides</a><a class="nav-item" href="/blog/">✍️ Blog</a>
+      <a class="nav-item" href="/assistant.html">💬 Ask Penny</a>
+      <a class="nav-item" href="/money-health-check/">✅ Money health check</a>
+      <a class="nav-item" href="/glossary.html">📖 Money glossary</a>
+      <a class="nav-item" href="/#install">📲 Install the app</a>
+      <div class="nav-sep"></div>
+      <a class="nav-item" href="/about.html">About us</a>
+      <a class="nav-item" href="/editorial-standards.html">Editorial standards</a>
+      <a class="nav-item" href="/updates.html">Site updates</a>
+      <a class="nav-item" href="/contact.html">Contact</a>
+      <a class="nav-item" href="/privacy-policy.html">Privacy policy</a>
+      <a class="nav-item" href="/terms-and-conditions.html">Terms &amp; conditions</a>
+      <p class="nav-note">Free tools, no account. Penny runs on your device — nothing you type is uploaded.</p>
+    </div>
+  </div>
+  <main id="main">
+    <div class="wrap">
+      <article class="article-page">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span style="margin:0">Monthly Budget Dashboard</span></nav>
+        <div class="article-meta">Recommendation · Budgeting · Updated 20 December 2026</div>
+        <h1>Simple monthly budgeting and expense tracking with one dashboard</h1>
+        <div class="byline"><span>By <a href="/about.html">Ryan</a>, founder and editor</span><span>Last updated 20 December 2026</span><span><a href="/editorial-standards.html">How we check this page</a></span></div>
+        <p class="lede">This page is for people who want a simple way to track income and expenses each month. It covers the Monthly Budget Dashboard – Income &amp; Expense Tracker, a spreadsheet tool for personal finance. If you already use Excel or Google Sheets and want a straightforward dashboard, this page shows what the tool does, who it suits and how to start.</p>
+        <div class="callout"><strong>Affiliate disclosure:</strong> SaveGrow Lab may earn a commission if you buy through the link on this page, at no extra cost to you.</div>
+
+        <h2 id="dashboard">Monthly Budget Dashboard – Income &amp; Expense Tracker</h2>
+        <h3>What it does</h3>
+        <p>The Monthly Budget Dashboard is a spreadsheet for personal finance. It gives you one place to record income and expenses for the month and see how they add up. It works in Excel and Google Sheets.</p>
+
+        <h3>Best for</h3>
+        <p>People who want a straightforward Excel or Google Sheets dashboard to track income and expenses. It suits you if you prefer a spreadsheet to a separate budgeting app.</p>
+
+        <h3>When to use it</h3>
+        <p>Use it when you want to plan a month, check your spending during the month, or review where your money went at the end of the month. It works best as a monthly habit: set it up at the start and update it as you go.</p>
+
+        <div class="cta-panel">
+          <div>
+            <h3>Ready to use the tracker?</h3>
+            <p>Affiliate link. Opens on Gumroad in a new tab.</p>
+          </div>
+          <a class="btn primary" href="https://excelsimplified1.gumroad.com/l/monthly-expenses-tracker?a=799878291" target="_blank" rel="noopener noreferrer sponsored">Get the Monthly Budget Dashboard on Gumroad</a>
+        </div>
+
+        <h2 id="setup">Quick setup and who should use it</h2>
+        <ul>
+          <li><strong>Start with one month.</strong> Open the dashboard in Excel or Google Sheets and add the income you expect to receive.</li>
+          <li><strong>Add regular bills first.</strong> Then list day-to-day expenses and update the tracker during the month so the totals stay current.</li>
+          <li><strong>Use it if you like spreadsheets.</strong> It gives the most value to people who want a simple monthly view of income and expenses and will keep the tracker up to date.</li>
+        </ul>
+
+        <div class="callout"><strong>Free option first:</strong> If you only need a percentage split, the <a href="/budget/">SaveGrow Lab budget planner</a> does that in your browser. Our <a href="/guides/budgeting-guide-uk.html">UK budgeting guide</a> explains how to turn a split into a monthly routine.</div>
+
+        <h2 id="method">How this recommendation is written</h2>
+        <p>This page describes the tool by its general purpose and format. It does not include test results, a rating or a performance claim. The editorial text is written before any commercial link is added.</p>
+
+        <h2>Related reading</h2>
+        <div class="link-grid"><a href="/guides/50-30-20-budget-rule.html">The 50/30/20 rule</a><a href="/guides/subscription-audit-guide.html">Subscription audit guide</a><a href="/about.html#funding">How SaveGrow Lab is funded</a></div>
+
+        <div class="share-row">
+          <span class="label">Share this page</span>
+          <button class="share-btn" type="button" data-share="native">↗ Share</button>
+          <button class="share-btn" type="button" data-share="copy">⧉ Copy link</button>
+        </div>
+      </article>
+    </div>
+
+    <section class="section tight">
+      <div class="wrap">
+        <aside class="di-promo" aria-labelledby="diPromoHeading">
+          <div class="di-promo-copy">
+            <span class="di-promo-kicker">From our publisher, Digital Infohub</span>
+            <h2 id="diPromoHeading">Digital Infohub: free tools, tech guides, news, games and VR in one hub</h2>
+            <p>Digital Infohub is a free, independent digital research hub for technology, tools and ideas. It brings together browser tools, free software, plain-language tech guides, games and VR spaces, live market prices, and news about tech, science, finance and the world. You can also ask Digi, its AI guide, a question in your own words. No account and no paywall.</p>
+            <div class="btn-row">
+              <a class="btn primary" href="https://www.digitalinfohub.net/">Visit Digital Infohub →</a>
+            </div>
+          </div>
+          <ul class="di-promo-list" aria-label="What you will find on Digital Infohub">
+            <li><span aria-hidden="true">🛠️</span><div><b>Free tools and software</b><span>Browser tools for files, photos, PDFs, invoices and more.</span></div></li>
+            <li><span aria-hidden="true">📰</span><div><b>News for the whole picture</b><span>Technology, science, finance and world stories.</span></div></li>
+            <li><span aria-hidden="true">🎮</span><div><b>Games and VR spaces</b><span>Quick browser games and walk-in VR rooms.</span></div></li>
+            <li><span aria-hidden="true">✨</span><div><b>Digi, the AI guide</b><span>Ask a question in your own words and get a plain answer.</span></div></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/assets/SGLOGO.png" width="120" height="60" alt="SaveGrow Lab" loading="lazy">
+          <p>Free, private money tools and plain-English UK guides. Save smarter, grow steadily.</p>
+          <p class="footer-made">A site by <a href="https://www.digitalinfohub.net/">Digital Infohub</a></p>
+          <div class="btn-row" style="margin-top:12px">
+            <button class="btn secondary sm" type="button" data-install-app>📲 Install app</button>
+            <button class="btn secondary sm" type="button" data-open-penny>💬 Ask Penny</button>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Popular tools</h4><a href="/autopilot/">Money autopilot</a><a href="/savemoney/">Savings goal</a><a href="/budget/">Budget planner</a><a href="/emergency-fund/">Emergency fund</a><a href="/compound-interest/">Compound interest</a><a href="/trip-budget/">Holiday budget</a></div>
+        <div class="footer-col"><h4>Learn</h4><a href="/guides/">All guides</a><a href="/blog/">The blog</a><a href="/money-health-check/">Money health check</a><a href="/glossary.html">Glossary</a><a href="/assistant.html">Ask Penny</a><a href="/#install">Install as app</a></div>
+        <div class="footer-col"><h4>Site</h4><a href="/about.html">About us</a><a href="/editorial-standards.html">Editorial standards</a><a href="/updates.html">Site updates</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy policy</a><a href="/terms-and-conditions.html">Terms &amp; conditions</a></div>
+      </div>
+      <div class="footer-bottom">
+        <div>
+          &copy; <span data-year>2026</span> SaveGrow Lab. All rights reserved. SaveGrow Lab is made and published by <a href="https://www.digitalinfohub.net/">Digital Infohub</a>.<br>
+          Advertising comes from two networks: Google AdSense, which shows a consent message and only uses advertising cookies where you agree, and a second network that serves ads from bauval.org — <button type="button" class="link-btn" data-consent-open>your Google ad consent choices</button>.
+        </div>
+        <div class="fineprint">
+          <strong>Disclaimer:</strong> SaveGrow Lab provides general educational information and planning tools, not personalised financial advice. Investments can fall as well as rise. Calculator results are estimates based on rounded assumptions and the figures you enter. Check current tax rules with HMRC and the FCA before making significant decisions. See our <a href="/terms-and-conditions.html">terms</a>.
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/ff378c140590be6a6f2b3f9be9aba36b"></script>
+  <div id="container-ff378c140590be6a6f2b3f9be9aba36b"></div>
+
+  <nav class="tabbar" aria-label="Quick navigation">
+    <a href="/"> <b aria-hidden="true">🏡</b> Home</a>
+    <a href="/tools/"> <b aria-hidden="true">🧮</b> Tools</a>
+    <a href="/guides/"> <b aria-hidden="true">📚</b> Guides</a>
+    <a href="/blog/"> <b aria-hidden="true">✍️</b> Blog</a><a href="/assistant.html"> <b aria-hidden="true">💬</b> Penny</a>
+  </nav>
+  <script src="/assets/ads.js" defer></script>
+  <script src="/assets/tax-figures.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

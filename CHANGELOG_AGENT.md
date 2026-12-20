@@ -2,6 +2,13 @@
 
 A compact record of each improvement cycle so future work does not repeat topics or undo earlier fixes. Newest first.
 
+## Monthly Budget Dashboard recommendation page — 20 December 2026
+
+- Added `monthly-budget-dashboard.html`, a standalone recommendation page for the Monthly Budget Dashboard – Income & Expense Tracker (Excel and Google Sheets). It follows the existing article template, shows an affiliate disclosure near the top, and uses the exact Gumroad affiliate link with `rel="noopener noreferrer sponsored"` and `target="_blank"`. The page describes only the tool’s general purpose and format: no price, rating, test result or performance claim.
+- Updated the About page, editorial standards, privacy policy, terms and contact page to explain affiliate links, the Gumroad external link and the continuing separation from advertising and editorial. Refined wording about recommending products to cover regulated financial products, not general budgeting tools. Fixed the terms advertising section to name both ad networks. Corrected the privacy note to match `rel="noreferrer"` and added a new-tab cue to the CTA. Updated dates to 20 December 2026.
+- Linked the page from `/budget/` and `/guides/budgeting-guide-uk.html`, added it to `sitemap.xml`, and recorded the change on `updates.html`.
+- No changes to navigation, CSS, JS or the service worker.
+
 ## Ad networks named on editorial standards and home FAQ — 16 December 2026
 
 - Replaced the single-network funding line on `editorial-standards.html` with the two-network wording used on the About page, footer and privacy policy: Google AdSense (with its consent message) and a second network serving ads from bauval.org, with a link to the privacy policy advertising section. Updated the visible date and `dateModified` to 16 December 2026.
